@@ -166,7 +166,7 @@ export const ShouldOpenClose = meta.story({
           y: canvasElement.clientHeight / 2,
         },
       });
-      await expect(await body.findByRole("menu")).toBeVisible();
+      await waitFor(() => expect(body.getByRole("menu")).toBeVisible());
     });
 
     await step("Choose Profile to dismiss the menu", async () => {
