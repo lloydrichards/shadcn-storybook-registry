@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import {
   CopyIcon,
   DownloadIcon,
@@ -41,7 +41,7 @@ import { Spinner } from "@/bases/aria/components/ui/spinner";
 /**
  * Lays out conversation messages with avatar, content, header, footer, and alignment.
  */
-const meta: Meta<typeof Message> = {
+const meta = preview.meta({
   id: "ui-aria-message",
   title: "ui/Message",
   component: Message,
@@ -63,11 +63,7 @@ const meta: Meta<typeof Message> = {
       <Story />
     </div>
   ),
-} satisfies Meta<typeof Message>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 function AvatarSlot() {
   return (
@@ -83,7 +79,7 @@ function AvatarSlot() {
 /**
  * The default message row wraps a bubble surface.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <Message {...args}>
       <MessageContent>
@@ -93,12 +89,12 @@ export const Default: Story = {
       </MessageContent>
     </Message>
   ),
-};
+});
 
 /**
  * Align a message to the end for current-user messages.
  */
-export const AlignedEnd: Story = {
+export const AlignedEnd = meta.story({
   args: {
     align: "end",
   },
@@ -111,12 +107,12 @@ export const AlignedEnd: Story = {
       </MessageContent>
     </Message>
   ),
-};
+});
 
 /**
  * Add an avatar beside a message.
  */
-export const WithAvatar: Story = {
+export const WithAvatar = meta.story({
   render: (args) => (
     <Message {...args}>
       <AvatarSlot />
@@ -129,12 +125,12 @@ export const WithAvatar: Story = {
       </MessageContent>
     </Message>
   ),
-};
+});
 
 /**
  * Group consecutive messages from the same sender.
  */
-export const Group: Story = {
+export const Group = meta.story({
   render: () => (
     <MessageGroup>
       <Message>
@@ -157,12 +153,12 @@ export const Group: Story = {
       </Message>
     </MessageGroup>
   ),
-};
+});
 
 /**
  * Use MessageHeader for sender names or concise context.
  */
-export const Header: Story = {
+export const Header = meta.story({
   render: (args) => (
     <Message {...args}>
       <AvatarSlot />
@@ -174,12 +170,12 @@ export const Header: Story = {
       </MessageContent>
     </Message>
   ),
-};
+});
 
 /**
  * Use MessageFooter for delivery state or timestamps.
  */
-export const Footer: Story = {
+export const Footer = meta.story({
   args: {
     align: "end",
   },
@@ -193,12 +189,12 @@ export const Footer: Story = {
       </MessageContent>
     </Message>
   ),
-};
+});
 
 /**
  * Place message-level actions in MessageFooter.
  */
-export const Actions: Story = {
+export const Actions = meta.story({
   render: (args) => (
     <Message {...args}>
       <MessageContent>
@@ -218,12 +214,12 @@ export const Actions: Story = {
       </MessageContent>
     </Message>
   ),
-};
+});
 
 /**
  * Add attachments inside message content.
  */
-export const WithAttachment: Story = {
+export const WithAttachment = meta.story({
   render: (args) => (
     <Message {...args}>
       <AvatarSlot />
@@ -250,12 +246,12 @@ export const WithAttachment: Story = {
       </MessageContent>
     </Message>
   ),
-};
+});
 
 /**
  * Use a status marker for in-progress message work.
  */
-export const WithStatus: Story = {
+export const WithStatus = meta.story({
   render: (args) => (
     <Message {...args}>
       <MessageContent>
@@ -268,12 +264,12 @@ export const WithStatus: Story = {
       </MessageContent>
     </Message>
   ),
-};
+});
 
 /**
  * Verify copy actions in the message footer are clickable.
  */
-export const CopyAction: Story = {
+export const CopyAction = meta.story({
   tags: ["!dev", "!autodocs"],
   render: () => (
     <Message>
@@ -296,12 +292,12 @@ export const CopyAction: Story = {
     await userEvent.click(button);
     expect(button).toHaveFocus();
   },
-};
+});
 
 /**
  * Verify retry actions in failed messages are clickable.
  */
-export const RetryAction: Story = {
+export const RetryAction = meta.story({
   tags: ["!dev", "!autodocs"],
   render: () => (
     <Message>
@@ -324,4 +320,4 @@ export const RetryAction: Story = {
     await userEvent.click(button);
     expect(button).toHaveFocus();
   },
-};
+});

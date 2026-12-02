@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { Button } from "@/bases/aria/components/ui/button";
 import { Label } from "@/bases/aria/components/ui/label";
@@ -8,7 +8,7 @@ import { Textarea } from "@/bases/aria/components/ui/textarea";
 /**
  * Displays a form textarea or a component that looks like a textarea.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-textarea",
   title: "ui/Textarea",
   component: Textarea,
@@ -18,44 +18,40 @@ const meta = {
     placeholder: "Type your message here.",
     disabled: false,
   },
-} satisfies Meta<typeof Textarea>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the textarea.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `disabled` prop to disable the textarea.
  */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
   },
-};
+});
 
 /**
  * Use the `Label` component to includes a clear, descriptive label above or
  * alongside the text area to guide users.
  */
-export const WithLabel: Story = {
+export const WithLabel = meta.story({
   render: (args) => (
     <div className="grid w-full gap-1.5">
       <Label htmlFor="message">Your message</Label>
       <Textarea {...args} id="message" />
     </div>
   ),
-};
+});
 
 /**
  * Use a text element below the text area to provide additional instructions
  * or information to users.
  */
-export const WithText: Story = {
+export const WithText = meta.story({
   render: (args) => (
     <div className="grid w-full gap-1.5">
       <Label htmlFor="message-2">Your Message</Label>
@@ -65,27 +61,27 @@ export const WithText: Story = {
       </p>
     </div>
   ),
-};
+});
 
 /**
  * Use the `Button` component to indicate that the text area can be submitted
  * or used to trigger an action.
  */
-export const WithButton: Story = {
+export const WithButton = meta.story({
   render: (args) => (
     <div className="grid w-full gap-2">
       <Textarea {...args} />
       <Button type="submit">Send Message</Button>
     </div>
   ),
-};
+});
 
 /** Enter a multiline message. */
-export const KeyboardInteraction: Story = {
+export const KeyboardInteraction = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const message = canvas.getByRole("textbox");
     await userEvent.type(message, "First line{Enter}Second line");
     await expect(message).toHaveValue("First line\nSecond line");
   },
-};
+});

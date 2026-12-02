@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { Plus } from "lucide-react";
 
 import {
@@ -14,7 +13,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
  * A popup that displays information related to an element when the element
  * receives keyboard focus or the mouse hovers over it.
  */
-const meta: Meta<typeof TooltipContent> = {
+const meta = preview.meta({
   id: "ui-base-tooltip",
   title: "ui/Tooltip",
   component: TooltipContent,
@@ -48,45 +47,41 @@ const meta: Meta<typeof TooltipContent> = {
       </Tooltip>
     </TooltipProvider>
   ),
-} satisfies Meta<typeof TooltipContent>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the tooltip.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `bottom` side to display the tooltip below the element.
  */
-export const Bottom: Story = {
+export const Bottom = meta.story({
   args: {
     side: "bottom",
   },
-};
+});
 
 /**
  * Use the `left` side to display the tooltip to the left of the element.
  */
-export const Left: Story = {
+export const Left = meta.story({
   args: {
     side: "left",
   },
-};
+});
 
 /**
  * Use the `right` side to display the tooltip to the right of the element.
  */
-export const Right: Story = {
+export const Right = meta.story({
   args: {
     side: "right",
   },
-};
+});
 
-export const ShouldShowOnHover: Story = {
+export const ShouldShowOnHover = meta.story({
   name: "when hovering over trigger, should show hover tooltip content",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -114,4 +109,4 @@ export const ShouldShowOnHover: Story = {
       });
     });
   },
-};
+});

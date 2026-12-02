@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import { Checkbox } from "@/bases/radix/components/ui/checkbox";
 import { Label } from "@/bases/radix/components/ui/label";
@@ -8,7 +7,7 @@ import { expect, userEvent, within } from "storybook/test";
 /**
  * A control that allows the user to toggle between checked and not checked.
  */
-const meta: Meta<typeof Checkbox> = {
+const meta = preview.meta({
   id: "ui-radix-checkbox",
   title: "ui/Checkbox",
   component: Checkbox,
@@ -27,28 +26,24 @@ const meta: Meta<typeof Checkbox> = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Checkbox>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the checkbox.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `disabled` prop to disable the checkbox.
  */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     id: "disabled-terms",
     disabled: true,
   },
-};
+});
 
-export const ShouldToggleCheck: Story = {
+export const ShouldToggleCheck = meta.story({
   name: "when the checkbox is clicked, should toggle between checked and not checked",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
@@ -61,4 +56,4 @@ export const ShouldToggleCheck: Story = {
     await userEvent.click(checkbox, { delay: 100 });
     expect(checkbox).toBeChecked();
   },
-};
+});

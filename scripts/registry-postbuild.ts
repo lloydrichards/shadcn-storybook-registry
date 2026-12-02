@@ -4,7 +4,7 @@ import { registryNames } from "@/lib/registries";
 import { rewriteRegistryImports } from "@/lib/registry-imports";
 
 const targets = registryNames.map((name) =>
-  join(process.cwd(), "public", "v3", name),
+  join(process.cwd(), "public", "v4", name),
 );
 
 const walk = (dir: string): string[] => {

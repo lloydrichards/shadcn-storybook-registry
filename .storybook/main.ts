@@ -1,11 +1,11 @@
-import type { StorybookConfig } from "@storybook/nextjs-vite";
+import { defineMain } from "@storybook/nextjs-vite/node";
 
 const registry = process.env.STORYBOOK_REGISTRY ?? "radix";
 if (registry !== "base" && registry !== "radix" && registry !== "aria") {
   throw new Error("STORYBOOK_REGISTRY must be base, radix, or aria");
 }
 
-const config: StorybookConfig = {
+export default defineMain({
   core: {
     allowedHosts: process.env.LAB_PREVIEW_HOST
       ? [process.env.LAB_PREVIEW_HOST]
@@ -16,17 +16,14 @@ const config: StorybookConfig = {
     "@storybook/addon-docs",
     "@storybook/addon-a11y",
     "@storybook/addon-vitest",
-    "storybook-addon-test-codegen",
   ],
   framework: {
     name: "@storybook/nextjs-vite",
     options: {},
   },
   docs: {},
-  // Next.js serves public assets. Copying public into an output below it recurses.
   viteFinal: async (config) => ({
     ...config,
-    publicDir: false,
     server: {
       ...config.server,
       hmr: process.env.LAB_PREVIEW_URL
@@ -46,8 +43,4 @@ const config: StorybookConfig = {
       include: [...(config.optimizeDeps?.include ?? []), "radix-ui"],
     },
   }),
-  typescript: {
-    reactDocgen: "react-docgen-typescript",
-  },
-};
-export default config;
+});

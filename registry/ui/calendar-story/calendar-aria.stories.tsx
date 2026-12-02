@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import * as React from "react";
 import {
   CalendarDate,
@@ -101,36 +101,34 @@ function CalendarBookedDates() {
 }
 
 /** Choose a date, multiple dates, or a range using the calendar grid. */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-calendar",
   title: "ui/Calendar",
   component: Calendar,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   render: () => <CalendarSingle />,
-} satisfies Meta<typeof Calendar>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Choose a date, multiple dates, or a range using the calendar grid. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Choose more than one date. */
-export const Multiple: Story = { render: () => <CalendarMultiple /> };
+export const Multiple = meta.story({ render: () => <CalendarMultiple /> });
 
 /** Select a start date and an end date. */
-export const Range: Story = { render: () => <CalendarRange /> };
+export const Range = meta.story({ render: () => <CalendarRange /> });
 
 /** Display adjacent months when selecting a range. */
-export const MultipleMonths: Story = {
+export const MultipleMonths = meta.story({
   render: () => <CalendarRangeMultipleMonths />,
-};
+});
 
 /** Block dates that are already booked. */
-export const Disabled: Story = { render: () => <CalendarBookedDates /> };
+export const Disabled = meta.story({ render: () => <CalendarBookedDates /> });
 
 /** Move forward one month and return to the original calendar grid. */
-export const ShouldNavigateMonthsWhenClicked: Story = {
+export const ShouldNavigateMonthsWhenClicked = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const navigationButton = (name: string) => {
@@ -152,4 +150,4 @@ export const ShouldNavigateMonthsWhenClicked: Story = {
       first,
     );
   },
-};
+});

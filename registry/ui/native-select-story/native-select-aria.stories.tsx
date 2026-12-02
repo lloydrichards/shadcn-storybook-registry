@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { useState } from "react";
 import { expect, userEvent } from "storybook/test";
 
@@ -10,7 +10,7 @@ import {
 } from "@/bases/aria/components/ui/native-select";
 
 /** A browser-native select for choosing one value from a list of options. */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-nativeselect",
   title: "ui/NativeSelect",
   component: NativeSelect,
@@ -29,22 +29,19 @@ const meta = {
       <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
     </NativeSelect>
   ),
-} satisfies Meta<typeof NativeSelect>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Choose a fruit using the browser's native option menu. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Use the small size in compact forms and toolbars. */
-export const Small: Story = { args: { size: "sm" } };
+export const Small = meta.story({ args: { size: "sm" } });
 
 /** Disable the select when its value cannot be changed. */
-export const Disabled: Story = { args: { disabled: true } };
+export const Disabled = meta.story({ args: { disabled: true } });
 
 /** Group related options and disable choices that are unavailable. */
-export const GroupedOptions: Story = {
+export const GroupedOptions = meta.story({
   render: (args) => (
     <NativeSelect {...args}>
       <NativeSelectOptGroup label="Fruit">
@@ -59,10 +56,10 @@ export const GroupedOptions: Story = {
       </NativeSelectOptGroup>
     </NativeSelect>
   ),
-};
+});
 
 /** Associate a visible label with the select. */
-export const WithLabel: Story = {
+export const WithLabel = meta.story({
   render: (args) => (
     <div className="grid gap-2">
       <Label htmlFor="native-select-fruit">Fruit</Label>
@@ -73,10 +70,10 @@ export const WithLabel: Story = {
       </NativeSelect>
     </div>
   ),
-};
+});
 
 /** Mark an invalid selection and explain how to correct it. */
-export const Invalid: Story = {
+export const Invalid = meta.story({
   args: { defaultValue: "", "aria-invalid": true },
   render: (args) => (
     <div className="grid gap-2">
@@ -99,10 +96,10 @@ export const Invalid: Story = {
       </p>
     </div>
   ),
-};
+});
 
 /** Keep the selected value in React state to update related content. */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: function Render(args) {
     const [fruit, setFruit] = useState("apple");
 
@@ -124,11 +121,11 @@ export const Controlled: Story = {
       </div>
     );
   },
-};
+});
 
 /** Changing an option updates both the select and the controlled state. */
-export const ShouldChangeValue: Story = {
-  ...Controlled,
+export const ShouldChangeValue = meta.story({
+  ...Controlled.input,
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const select = canvas.getByRole("combobox", { name: "Fruit" });
@@ -144,4 +141,4 @@ export const ShouldChangeValue: Story = {
       "Selected fruit: blueberry",
     );
   },
-};
+});

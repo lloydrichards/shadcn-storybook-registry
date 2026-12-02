@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import {
   ClockIcon,
   CopyIcon,
@@ -37,7 +37,7 @@ import { Spinner } from "@/bases/aria/components/ui/spinner";
 /**
  * Displays file and image attachments with metadata, states, and actions.
  */
-const meta: Meta<typeof Attachment> = {
+const meta = preview.meta({
   id: "ui-aria-attachment",
   title: "ui/Attachment",
   component: Attachment,
@@ -69,11 +69,7 @@ const meta: Meta<typeof Attachment> = {
       <Story />
     </div>
   ),
-} satisfies Meta<typeof Attachment>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 function FileAttachment({
   name = "sales-dashboard.pdf",
@@ -106,14 +102,14 @@ function FileAttachment({
 /**
  * The default attachment uses an icon, title, metadata, and an action.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <FileAttachment {...args} />,
-};
+});
 
 /**
  * Use image media and vertical orientation for image previews.
  */
-export const ImagePreview: Story = {
+export const ImagePreview = meta.story({
   args: {
     orientation: "vertical",
   },
@@ -139,12 +135,12 @@ export const ImagePreview: Story = {
       </AttachmentActions>
     </Attachment>
   ),
-};
+});
 
 /**
  * Use the uploading state for active file uploads.
  */
-export const Uploading: Story = {
+export const Uploading = meta.story({
   args: {
     state: "uploading",
   },
@@ -156,12 +152,12 @@ export const Uploading: Story = {
       icon={<Spinner />}
     />
   ),
-};
+});
 
 /**
  * Use the processing state after upload while a file is being prepared.
  */
-export const Processing: Story = {
+export const Processing = meta.story({
   args: {
     state: "processing",
   },
@@ -173,12 +169,12 @@ export const Processing: Story = {
       icon={<ClockIcon />}
     />
   ),
-};
+});
 
 /**
  * Use the error state when an attachment needs user attention.
  */
-export const ErrorState: Story = {
+export const ErrorState = meta.story({
   args: {
     state: "error",
   },
@@ -190,12 +186,12 @@ export const ErrorState: Story = {
       icon={<XIcon />}
     />
   ),
-};
+});
 
 /**
  * Use the small size for compact attachment rows.
  */
-export const Small: Story = {
+export const Small = meta.story({
   args: {
     size: "sm",
   },
@@ -206,12 +202,12 @@ export const Small: Story = {
       description="PDF · 1.4 MB"
     />
   ),
-};
+});
 
 /**
  * Use the extra small size for dense composer previews.
  */
-export const ExtraSmall: Story = {
+export const ExtraSmall = meta.story({
   args: {
     size: "xs",
   },
@@ -223,12 +219,12 @@ export const ExtraSmall: Story = {
       icon={<FileCodeIcon />}
     />
   ),
-};
+});
 
 /**
  * Group attachments in a horizontally scrollable row.
  */
-export const Group: Story = {
+export const Group = meta.story({
   render: () => (
     <AttachmentGroup tabIndex={0} role="group" aria-label="Attachments">
       <FileAttachment name="briefing-notes.pdf" description="PDF · 1.4 MB" />
@@ -244,12 +240,12 @@ export const Group: Story = {
       />
     </AttachmentGroup>
   ),
-};
+});
 
 /**
  * Add multiple icon actions when the attachment supports file operations.
  */
-export const WithActions: Story = {
+export const WithActions = meta.story({
   render: (args) => (
     <Attachment {...args}>
       <AttachmentMedia>
@@ -269,12 +265,12 @@ export const WithActions: Story = {
       </AttachmentActions>
     </Attachment>
   ),
-};
+});
 
 /**
  * Use AttachmentTrigger for card-level preview while keeping attachment actions separate.
  */
-export const Trigger: Story = {
+export const Trigger = meta.story({
   render: (args) => (
     <Attachment {...args}>
       <AttachmentMedia>
@@ -304,12 +300,12 @@ export const Trigger: Story = {
       </DialogTrigger>
     </Attachment>
   ),
-};
+});
 
 /**
  * Verify attachment actions are independently clickable.
  */
-export const ActionInteraction: Story = {
+export const ActionInteraction = meta.story({
   tags: ["!dev", "!autodocs"],
   render: () => <FileAttachment actionLabel="Remove sales-dashboard.pdf" />,
   play: async ({ canvasElement }) => {
@@ -321,14 +317,14 @@ export const ActionInteraction: Story = {
     await userEvent.click(button);
     expect(button).toHaveFocus();
   },
-};
+});
 
 /**
  * Verify triggers and actions remain separate interactive controls.
  */
-export const TriggerInteraction: Story = {
+export const TriggerInteraction = meta.story({
   tags: ["!dev", "!autodocs"],
-  render: Trigger.render,
+  render: Trigger.input.render,
   play: async ({ canvas, canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(
@@ -345,4 +341,4 @@ export const TriggerInteraction: Story = {
     );
     await userEvent.keyboard("{Escape}");
   },
-};
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { Info } from "lucide-react";
 
 import {
@@ -11,7 +11,7 @@ import { expect, userEvent } from "storybook/test";
 /**
  * An interactive component which expands/collapses a panel.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-collapsible",
   title: "ui/Collapsible",
   component: Collapsible,
@@ -36,27 +36,23 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Collapsible>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the collapsible.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `isDisabled` prop to disable the interaction.
  */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     isDisabled: true,
   },
-};
+});
 
-export const ShouldOpenClose: Story = {
+export const ShouldOpenClose = meta.story({
   name: "when collapsable trigger is clicked, should show content",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, step }) => {
@@ -73,4 +69,4 @@ export const ShouldOpenClose: Story = {
       expect(canvas.getByText(/yes/i)).not.toBeVisible();
     });
   },
-};
+});

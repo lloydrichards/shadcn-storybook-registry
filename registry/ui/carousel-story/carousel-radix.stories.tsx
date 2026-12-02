@@ -1,6 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent } from "storybook/test";
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import {
   Carousel,
@@ -13,7 +12,7 @@ import {
 /**
  * A carousel with motion and swipe built using Embla.
  */
-const meta: Meta<typeof Carousel> = {
+const meta = preview.meta({
   id: "ui-radix-carousel",
   title: "ui/Carousel",
   component: Carousel,
@@ -40,21 +39,17 @@ const meta: Meta<typeof Carousel> = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Carousel>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the carousel.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `basis` utility class to change the size of the carousel.
  */
-export const Size: Story = {
+export const Size = meta.story({
   render: (args) => (
     <Carousel {...args} className="mx-12 w-full max-w-xs">
       <CarouselContent>
@@ -73,9 +68,9 @@ export const Size: Story = {
   args: {
     className: "mx-12 w-full max-w-xs",
   },
-};
+});
 
-export const ShouldNavigate: Story = {
+export const ShouldNavigate = meta.story({
   name: "when clicking next/previous buttons, should navigate through slides",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, step }) => {
@@ -98,5 +93,5 @@ export const ShouldNavigate: Story = {
       }
     });
   },
-};
+});
 //

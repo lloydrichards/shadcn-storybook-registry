@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import { Checkbox } from "@/bases/aria/components/ui/checkbox";
 import { Label } from "@/bases/aria/components/ui/label";
@@ -7,7 +7,7 @@ import { expect, userEvent, within } from "storybook/test";
 /**
  * A control that allows the user to toggle between checked and not checked.
  */
-const meta: Meta<typeof Checkbox> = {
+const meta = preview.meta({
   id: "ui-aria-checkbox",
   title: "ui/Checkbox",
   component: Checkbox,
@@ -28,28 +28,24 @@ const meta: Meta<typeof Checkbox> = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Checkbox>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the checkbox.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `isDisabled` prop to disable the checkbox.
  */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     id: "disabled-terms",
     isDisabled: true,
   },
-};
+});
 
-export const ShouldToggleCheck: Story = {
+export const ShouldToggleCheck = meta.story({
   name: "when the checkbox is clicked, should toggle between checked and not checked",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
@@ -64,4 +60,4 @@ export const ShouldToggleCheck: Story = {
     await userEvent.click(checkbox, { delay: 100 });
     expect(checkbox).toBeChecked();
   },
-};
+});

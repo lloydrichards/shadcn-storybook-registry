@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { CheckIcon, InfoIcon, ThumbsUpIcon } from "lucide-react";
 import type * as React from "react";
 import { expect, userEvent, within } from "storybook/test";
@@ -20,7 +20,7 @@ import { Tooltip, TooltipTrigger } from "@/bases/aria/components/ui/tooltip";
 /**
  * Displays conversational content in a framed or unframed message bubble.
  */
-const meta: Meta<typeof Bubble> = {
+const meta = preview.meta({
   id: "ui-aria-bubble",
   title: "ui/Bubble",
   component: Bubble,
@@ -55,11 +55,7 @@ const meta: Meta<typeof Bubble> = {
       <Story />
     </div>
   ),
-} satisfies Meta<typeof Bubble>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 function BubbleExample({
   children,
@@ -75,18 +71,18 @@ function BubbleExample({
 /**
  * The default bubble is a strong primary surface for current-user messages.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <BubbleExample {...args}>
       I checked the registry output and removed the stale route.
     </BubbleExample>
   ),
-};
+});
 
 /**
  * Use the secondary variant for standard conversation content.
  */
-export const Secondary: Story = {
+export const Secondary = meta.story({
   args: {
     variant: "secondary",
   },
@@ -95,12 +91,12 @@ export const Secondary: Story = {
       The component JSON now lives under the UI registry.
     </BubbleExample>
   ),
-};
+});
 
 /**
  * Use the muted variant for quiet supporting content.
  */
-export const Muted: Story = {
+export const Muted = meta.story({
   args: {
     variant: "muted",
   },
@@ -109,12 +105,12 @@ export const Muted: Story = {
       This note has lower emphasis than the main reply.
     </BubbleExample>
   ),
-};
+});
 
 /**
  * Use the tinted variant for a softer primary treatment.
  */
-export const Tinted: Story = {
+export const Tinted = meta.story({
   args: {
     variant: "tinted",
   },
@@ -123,12 +119,12 @@ export const Tinted: Story = {
       I can preserve the chat tone without using the full primary color.
     </BubbleExample>
   ),
-};
+});
 
 /**
  * Use the outline variant for secondary rich content.
  */
-export const Outline: Story = {
+export const Outline = meta.story({
   args: {
     variant: "outline",
   },
@@ -137,12 +133,12 @@ export const Outline: Story = {
       Here is the command output you asked me to review.
     </BubbleExample>
   ),
-};
+});
 
 /**
  * Use the destructive variant for failed actions or error messages.
  */
-export const Destructive: Story = {
+export const Destructive = meta.story({
   args: {
     variant: "destructive",
   },
@@ -151,12 +147,12 @@ export const Destructive: Story = {
       Failed to send. Check your connection and try again.
     </BubbleExample>
   ),
-};
+});
 
 /**
  * Use the ghost variant for assistant text or markdown-like content.
  */
-export const Ghost: Story = {
+export const Ghost = meta.story({
   args: {
     variant: "ghost",
   },
@@ -166,24 +162,24 @@ export const Ghost: Story = {
       text instead of framed chat surfaces.
     </BubbleExample>
   ),
-};
+});
 
 /**
  * Align a bubble to the end for current-user messages.
  */
-export const AlignedEnd: Story = {
+export const AlignedEnd = meta.story({
   args: {
     align: "end",
   },
   render: (args) => (
     <BubbleExample {...args}>Sure. Hit me with your best demo.</BubbleExample>
   ),
-};
+});
 
 /**
  * Group consecutive bubbles from the same sender.
  */
-export const Group: Story = {
+export const Group = meta.story({
   render: () => (
     <BubbleGroup>
       <Bubble variant="secondary">
@@ -194,12 +190,12 @@ export const Group: Story = {
       </Bubble>
     </BubbleGroup>
   ),
-};
+});
 
 /**
  * Render bubble content as a button for quick replies.
  */
-export const ButtonBubble: Story = {
+export const ButtonBubble = meta.story({
   args: {
     variant: "muted",
   },
@@ -210,12 +206,12 @@ export const ButtonBubble: Story = {
       </BubbleContent>
     </Bubble>
   ),
-};
+});
 
 /**
  * Use reactions for emoji counts or compact quick actions.
  */
-export const Reactions: Story = {
+export const Reactions = meta.story({
   args: {
     variant: "secondary",
   },
@@ -230,12 +226,12 @@ export const Reactions: Story = {
       </BubbleReactions>
     </Bubble>
   ),
-};
+});
 
 /**
  * Compose long content with Collapsible for show more interactions.
  */
-export const CollapsibleBubble: Story = {
+export const CollapsibleBubble = meta.story({
   args: {
     variant: "secondary",
   },
@@ -260,12 +256,12 @@ export const CollapsibleBubble: Story = {
       </CollapsibleTrigger>
     </Collapsible>
   ),
-};
+});
 
 /**
  * Pair a bubble with Tooltip to reveal metadata on hover or focus.
  */
-export const TooltipBubble: Story = {
+export const TooltipBubble = meta.story({
   args: {
     variant: "secondary",
   },
@@ -279,12 +275,12 @@ export const TooltipBubble: Story = {
       <Tooltip>Read yesterday</Tooltip>
     </TooltipTrigger>
   ),
-};
+});
 
 /**
  * Pair a bubble with Popover to show additional detail on demand.
  */
-export const PopoverBubble: Story = {
+export const PopoverBubble = meta.story({
   args: {
     variant: "destructive",
   },
@@ -300,12 +296,12 @@ export const PopoverBubble: Story = {
       </Popover>
     </PopoverTrigger>
   ),
-};
+});
 
 /**
  * Verify quick-reply bubbles expose a clickable button.
  */
-export const ButtonInteraction: Story = {
+export const ButtonInteraction = meta.story({
   tags: ["!dev", "!autodocs"],
   args: {
     variant: "muted",
@@ -324,12 +320,12 @@ export const ButtonInteraction: Story = {
     await userEvent.click(button);
     expect(button).toHaveFocus();
   },
-};
+});
 
 /**
  * Verify collapsible bubble content can be expanded.
  */
-export const CollapsibleExpanded: Story = {
+export const CollapsibleExpanded = meta.story({
   tags: ["!dev", "!autodocs"],
   args: {
     variant: "secondary",
@@ -357,12 +353,12 @@ export const CollapsibleExpanded: Story = {
     await userEvent.click(canvas.getByRole("button", { name: /show more/i }));
     expect(canvas.getByText(/hidden implementation detail/i)).toBeVisible();
   },
-};
+});
 
 /**
  * Verify interactive reaction buttons have accessible labels.
  */
-export const AccessibleReactions: Story = {
+export const AccessibleReactions = meta.story({
   tags: ["!dev", "!autodocs"],
   args: {
     variant: "secondary",
@@ -397,4 +393,4 @@ export const AccessibleReactions: Story = {
       canvas.getByRole("button", { name: /thumbs up/i }),
     ).toBeInTheDocument();
   },
-};
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import {
   CodeBlock,
@@ -15,7 +15,7 @@ import { useHighlightedCode } from "@/bases/base/hooks/use-highlighted-code";
 const source = 'const message = "Hello, world!";\nconsole.log(message);';
 
 /** Display source code, terminal output, and diffs, with optional copying and syntax highlighting. */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-codeblock",
   title: "ui/CodeBlock",
   component: CodeBlock,
@@ -47,15 +47,12 @@ const meta = {
       </CodeBlockContent>
     </CodeBlock>
   ),
-} satisfies Meta<typeof CodeBlock>;
-export default meta;
-type Story = StoryObj<typeof meta>;
-
+});
 /** Show a plain code snippet with a title and copy action. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Add line numbers and choose the first number for a source excerpt. */
-export const LineNumbers: Story = {
+export const LineNumbers = meta.story({
   render: (args) => (
     <CodeBlock {...args}>
       <CodeBlockContent
@@ -68,10 +65,10 @@ export const LineNumbers: Story = {
       </CodeBlockContent>
     </CodeBlock>
   ),
-};
+});
 
 /** Wrap long output within the container on narrow screens. */
-export const Wrapped: Story = {
+export const Wrapped = meta.story({
   decorators: [
     (Story) => (
       <div className="w-full min-w-0 max-w-72">
@@ -99,10 +96,10 @@ export const Wrapped: Story = {
       output.clientWidth + 1,
     );
   },
-};
+});
 
 /** Present a terminal command and its deterministic output. */
-export const TerminalOutput: Story = {
+export const TerminalOutput = meta.story({
   render: (args) => (
     <CodeBlock {...args}>
       <CodeBlockHeader>
@@ -119,10 +116,10 @@ export const TerminalOutput: Story = {
       <CodeBlockFooter>Process exited with code 0</CodeBlockFooter>
     </CodeBlock>
   ),
-};
+});
 
 /** Mark removed and added lines when reviewing a change. */
-export const Diff: Story = {
+export const Diff = meta.story({
   render: (args) => (
     <CodeBlock {...args}>
       <CodeBlockHeader>
@@ -140,7 +137,7 @@ export const Diff: Story = {
       </CodeBlockContent>
     </CodeBlock>
   ),
-};
+});
 
 function HighlightedExample() {
   const lines = useHighlightedCode(source, "typescript");
@@ -163,7 +160,7 @@ function HighlightedExample() {
 }
 
 /** Load the optional Shiki highlighter, retaining plain text while the language loads. */
-export const SyntaxHighlighted: Story = {
+export const SyntaxHighlighted = meta.story({
   render: () => <HighlightedExample />,
   play: async ({ canvasElement }) => {
     const code = canvasElement.querySelector("code");
@@ -188,10 +185,10 @@ export const SyntaxHighlighted: Story = {
       { timeout: 10000 },
     );
   },
-};
+});
 
 /** Use the destructive variant for an error message or failed command. */
-export const ErrorOutput: Story = {
+export const ErrorOutput = meta.story({
   args: { variant: "destructive" },
   render: (args) => (
     <CodeBlock {...args}>
@@ -207,13 +204,13 @@ export const ErrorOutput: Story = {
       </CodeBlockContent>
     </CodeBlock>
   ),
-};
+});
 
 /** Use the small size for compact snippets. */
-export const Small: Story = { args: { size: "sm" } };
+export const Small = meta.story({ args: { size: "sm" } });
 
 /** Fit a narrow container with readable wrapped output and a large copy target. */
-export const NarrowScreen: Story = {
+export const NarrowScreen = meta.story({
   decorators: [
     (Story) => (
       <div className="w-full min-w-0 max-w-72">
@@ -263,10 +260,10 @@ export const NarrowScreen: Story = {
     await userEvent.tab();
     await expect(output).toHaveFocus();
   },
-};
+});
 
 /** Copy exact source text and announce success after the clipboard write resolves. */
-export const ShouldCopySource: Story = {
+export const ShouldCopySource = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -296,4 +293,4 @@ export const ShouldCopySource: Story = {
       else Reflect.deleteProperty(clipboard, "writeText");
     }
   },
-};
+});

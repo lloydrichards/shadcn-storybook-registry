@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { BellRing } from "lucide-react";
 
 import { Button } from "@/bases/radix/components/ui/button";
@@ -31,7 +30,7 @@ const notifications = [
 /**
  * Displays a card with header, content, and footer.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-card",
   title: "ui/Card",
   component: Card,
@@ -43,16 +42,12 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Card>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the card.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <Card {...args}>
       <CardHeader>
@@ -75,12 +70,12 @@ export const Default: Story = {
       </CardFooter>
     </Card>
   ),
-};
+});
 
 /**
  * Use the `CardAction` component to add interactive elements in the header.
  */
-export const WithCardAction: Story = {
+export const WithCardAction = meta.story({
   render: (args) => (
     <Card {...args}>
       <CardHeader>
@@ -101,12 +96,12 @@ export const WithCardAction: Story = {
       </CardFooter>
     </Card>
   ),
-};
+});
 
 /**
  * A minimal card with only content, no header or footer.
  */
-export const MinimalCard: Story = {
+export const MinimalCard = meta.story({
   render: (args) => (
     <Card {...args}>
       <CardContent>
@@ -117,12 +112,12 @@ export const MinimalCard: Story = {
       </CardContent>
     </Card>
   ),
-};
+});
 
 /**
  * A card with only a header section, no content or footer.
  */
-export const HeaderOnly: Story = {
+export const HeaderOnly = meta.story({
   render: (args) => (
     <Card {...args}>
       <CardHeader>
@@ -133,4 +128,4 @@ export const HeaderOnly: Story = {
       </CardHeader>
     </Card>
   ),
-};
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import {
   Bell,
   Cloud,
@@ -31,7 +31,7 @@ import { Kbd } from "@/bases/aria/components/ui/kbd";
 /**
  * Use the Empty component to display a empty state.
  */
-const meta: Meta<typeof Empty> = {
+const meta = preview.meta({
   id: "ui-aria-empty",
   title: "ui/Empty",
   component: Empty,
@@ -39,16 +39,12 @@ const meta: Meta<typeof Empty> = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Empty>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default empty state with icon media and actions.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     className: "border border-dashed",
   },
@@ -70,12 +66,12 @@ export const Default: Story = {
       </EmptyContent>
     </Empty>
   ),
-};
+});
 
 /**
  * Use the bg-* and bg-gradient-* utilities to add a background to the empty state.
  */
-export const Background: Story = {
+export const Background = meta.story({
   args: {
     className: "from-muted/50 to-background h-full bg-gradient-to-b from-30%",
   },
@@ -98,12 +94,12 @@ export const Background: Story = {
       </EmptyContent>
     </Empty>
   ),
-};
+});
 
 /**
  * Use the EmptyMedia component to display an avatar in the empty state.
  */
-export const WithAvatar: Story = {
+export const WithAvatar = meta.story({
   render: (args) => (
     <Empty {...args}>
       <EmptyHeader>
@@ -127,12 +123,12 @@ export const WithAvatar: Story = {
       </EmptyContent>
     </Empty>
   ),
-};
+});
 
 /**
  * Use the EmptyMedia component to display an avatar group in the empty state.
  */
-export const AvatarGroup: Story = {
+export const AvatarGroup = meta.story({
   render: (args) => (
     <Empty {...args}>
       <EmptyHeader>
@@ -171,12 +167,12 @@ export const AvatarGroup: Story = {
       </EmptyContent>
     </Empty>
   ),
-};
+});
 
 /**
  * You can add an InputGroup component to the EmptyContent component.
  */
-export const WithInputGroup: Story = {
+export const WithInputGroup = meta.story({
   render: (args) => (
     <Empty {...args}>
       <EmptyHeader>
@@ -202,4 +198,4 @@ export const WithInputGroup: Story = {
       </EmptyContent>
     </Empty>
   ),
-};
+});

@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Controller, useForm } from "react-hook-form";
 import { action } from "storybook/actions";
 import { expect, fn, userEvent, waitFor } from "storybook/test";
@@ -68,24 +68,20 @@ function ReactHookFormProfileForm({
 /**
  * Building forms with React Hook Form and Zod.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-form-react-hook-form",
   title: "ui/Form (React Hook Form)",
   component: ReactHookFormProfileForm,
   tags: ["autodocs"],
   args: { onSave: fn(action("onSubmit")) },
-} satisfies Meta<typeof ReactHookFormProfileForm>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the form.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldSucceedWhenValidInput: Story = {
+export const ShouldSucceedWhenValidInput = meta.story({
   name: "Submit the validated username",
   tags: ["!dev", "!autodocs"],
   play: async ({ args, canvas, step }) => {
@@ -105,9 +101,9 @@ export const ShouldSucceedWhenValidInput: Story = {
       );
     });
   },
-};
+});
 
-export const ShouldShowErrorWhenInvalidInput: Story = {
+export const ShouldShowErrorWhenInvalidInput = meta.story({
   name: "when typing a short username, should show an error message",
   tags: ["!dev", "!autodocs"],
   play: async ({ args, canvas, step }) => {
@@ -130,4 +126,4 @@ export const ShouldShowErrorWhenInvalidInput: Story = {
       expect(args.onSave).not.toHaveBeenCalled();
     });
   },
-};
+});

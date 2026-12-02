@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import {
   CircleAlertIcon,
   CircleCheckIcon,
@@ -20,7 +20,7 @@ import {
 } from "@/bases/base/components/ui/trace";
 
 /** Trace records agent steps, tool calls, and their results in expandable rows. */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-trace",
   title: "ui/Trace",
   component: Trace,
@@ -53,16 +53,13 @@ const meta = {
       </TraceCollapsible>
     </Trace>
   ),
-} satisfies Meta<typeof Trace>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Show completed work and let readers expand a tool result. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Describe running, pending, and failed work in text as well as color. */
-export const Statuses: Story = {
+export const Statuses = meta.story({
   render: (args) => (
     <Trace {...args}>
       <TraceLine status="running">
@@ -92,10 +89,10 @@ export const Statuses: Story = {
       </TraceCollapsible>
     </Trace>
   ),
-};
+});
 
 /** Expand a summary into steps, then expand a step into its output. */
-export const NestedSteps: Story = {
+export const NestedSteps = meta.story({
   render: (args) => (
     <Trace {...args}>
       <TraceCollapsible>
@@ -134,10 +131,10 @@ export const NestedSteps: Story = {
       </TraceCollapsible>
     </Trace>
   ),
-};
+});
 
 /** Open a result by pointer and close it with the keyboard. */
-export const ShouldExpandToolOutput: Story = {
+export const ShouldExpandToolOutput = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("button", {
@@ -155,11 +152,11 @@ export const ShouldExpandToolOutput: Story = {
       expect(canvas.queryByText("3 tests passed. No failures.")).toBeNull(),
     );
   },
-};
+});
 
 /** Reach nested steps with Tab and toggle each level with Enter or Space. */
-export const ShouldNavigateNestedSteps: Story = {
-  ...NestedSteps,
+export const ShouldNavigateNestedSteps = meta.story({
+  ...NestedSteps.input,
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const summary = canvas.getByRole("button", {
@@ -183,4 +180,4 @@ export const ShouldNavigateNestedSteps: Story = {
       expect(canvas.queryByText("No type errors found.")).toBeNull(),
     );
   },
-};
+});

@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { Button } from "@/bases/aria/components/ui/button";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import {
   Sheet,
@@ -16,7 +16,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
  * Extends the Dialog component to display content that complements the main
  * content of the screen.
  */
-const meta: Meta<typeof Sheet> = {
+const meta = preview.meta({
   id: "ui-aria-sheet",
   title: "ui/Sheet",
   component: Sheet,
@@ -31,11 +31,8 @@ const meta: Meta<typeof Sheet> = {
   },
   args: {
     side: "right",
-  },
-  render: (args) => (
-    <SheetTrigger>
-      <Button>Open</Button>
-      <Sheet {...args}>
+    children: (
+      <>
         <SheetHeader>
           <SheetTitle>Are you absolutely sure?</SheetTitle>
           <SheetDescription>
@@ -49,24 +46,26 @@ const meta: Meta<typeof Sheet> = {
             Submit
           </SheetClose>
         </SheetFooter>
-      </Sheet>
+      </>
+    ),
+  },
+  render: (args) => (
+    <SheetTrigger>
+      <Button>Open</Button>
+      <Sheet {...args} />
     </SheetTrigger>
   ),
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Sheet>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the sheet.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldOpenCloseWithSubmit: Story = {
+export const ShouldOpenCloseWithSubmit = meta.story({
   name: "when clicking Submit button, should close the sheet",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -91,9 +90,9 @@ export const ShouldOpenCloseWithSubmit: Story = {
       });
     });
   },
-};
+});
 
-export const ShouldOpenCloseWithCancel: Story = {
+export const ShouldOpenCloseWithCancel = meta.story({
   name: "when clicking Cancel button, should close the sheet",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -118,9 +117,9 @@ export const ShouldOpenCloseWithCancel: Story = {
       });
     });
   },
-};
+});
 
-export const ShouldOpenCloseWithClose: Story = {
+export const ShouldOpenCloseWithClose = meta.story({
   name: "when clicking Close icon, should close the sheet",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -145,4 +144,4 @@ export const ShouldOpenCloseWithClose: Story = {
       });
     });
   },
-};
+});

@@ -17,12 +17,15 @@ describe("consumer registry payloads", () => {
       { params: Promise.resolve({ registry, name }) },
     );
     const published = JSON.parse(
-      await readFile(`public/v3/${registry}/${name}.json`, "utf8"),
+      await readFile(`public/v4/${registry}/${name}.json`, "utf8"),
     );
 
     expect(response.status).toBe(200);
     const payload = await response.json();
     expect(payload).toEqual(published);
-    expect(JSON.stringify(payload)).not.toContain("@/bases/");
+    const content = JSON.stringify(payload);
+    expect(content).toContain("@/.storybook/preview");
+    expect(content).not.toContain("@/bases/");
+    expect(content).not.toContain("@storybook/nextjs-vite");
   });
 });

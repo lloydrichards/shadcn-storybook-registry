@@ -1,8 +1,10 @@
-import type { Preview } from "@storybook/nextjs-vite";
+import addonA11y from "@storybook/addon-a11y";
+import addonDocs from "@storybook/addon-docs";
+import { definePreview } from "@storybook/nextjs-vite";
 
 import "../app/globals.css";
 
-const preview: Preview = {
+export default definePreview({
   parameters: {
     controls: {
       matchers: {
@@ -20,6 +22,5 @@ const preview: Preview = {
   },
 
   tags: ["autodocs"],
-};
-
-export default preview;
+  addons: [addonDocs(), addonA11y()],
+});

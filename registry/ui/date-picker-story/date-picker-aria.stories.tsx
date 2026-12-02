@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import * as React from "react";
 import { CalendarDate, getLocalTimeZone } from "@internationalized/date";
 import type { DateRange } from "react-aria-components";
@@ -114,30 +114,28 @@ function DatePickerWithDropdowns() {
 }
 
 /** Choose a date from a calendar opened by a button. */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-datepicker",
   title: "ui/DatePicker",
   component: Calendar,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   render: () => <DatePickerSimple />,
-} satisfies Meta<typeof Calendar>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Choose a date from a calendar opened by a button. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Choose the start and end dates in one popover. */
-export const WithRange: Story = { render: () => <DatePickerWithRange /> };
+export const WithRange = meta.story({ render: () => <DatePickerWithRange /> });
 
 /** Select a month and year before choosing the day. */
-export const WithDropdowns: Story = {
+export const WithDropdowns = meta.story({
   render: () => <DatePickerWithDropdowns />,
-};
+});
 
 /** Choose a day and return to the date field with Escape. */
-export const ShouldSelectDate: Story = {
+export const ShouldSelectDate = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, canvas }) => {
     const trigger = canvas.getByRole("button");
@@ -157,4 +155,4 @@ export const ShouldSelectDate: Story = {
       selectedDate.toLocaleDateString(undefined, { dateStyle: "long" }),
     );
   },
-};
+});

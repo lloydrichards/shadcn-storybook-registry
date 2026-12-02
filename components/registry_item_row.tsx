@@ -16,7 +16,7 @@ export const RegistryItemRow: FC<{
   };
   registry: RegistryName;
 }> = ({ item, registry }) => {
-  const registryUrl = `${getBaseUrl()}/v3/${registry}/${item.name}.json`;
+  const registryUrl = `${getBaseUrl()}/v4/${registry}/${item.name}.json`;
   const storyUrl = `${getBaseUrl()}${getRegistryPreviewPath(item, registry)}`;
 
   return (
@@ -54,7 +54,7 @@ export const RegistryItemCard: FC<{
   };
   registry: RegistryName;
 }> = ({ item, registry }) => {
-  const registryUrl = `${getBaseUrl()}/v3/${registry}/${item.name}.json`;
+  const registryUrl = `${getBaseUrl()}/v4/${registry}/${item.name}.json`;
   const storyUrl = `${getBaseUrl()}${getRegistryPreviewPath(item, registry)}`;
 
   return (

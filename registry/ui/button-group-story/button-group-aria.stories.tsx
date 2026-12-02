@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { useState } from "react";
 import { expect, userEvent } from "storybook/test";
 import { Popover, PopoverTrigger } from "@/bases/aria/components/ui/popover";
@@ -255,39 +255,43 @@ function ButtonGroupPaginationSplit() {
 }
 
 /** Group related controls into a single row or column. */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-buttongroup",
   title: "ui/ButtonGroup",
   component: ButtonGroup,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   render: () => <ButtonGroupBasic />,
-} satisfies Meta<typeof ButtonGroup>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Group related controls into a single row or column. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Stack controls vertically. */
-export const Orientation: Story = { render: () => <ButtonGroupVertical /> };
+export const Orientation = meta.story({
+  render: () => <ButtonGroupVertical />,
+});
 
 /** Nest groups to separate related actions. */
-export const Nested: Story = { render: () => <ButtonGroupPaginationSplit /> };
+export const Nested = meta.story({
+  render: () => <ButtonGroupPaginationSplit />,
+});
 
 /** Place a text field alongside its action. */
-export const WithInput: Story = { render: () => <ButtonGroupWithInput /> };
+export const WithInput = meta.story({ render: () => <ButtonGroupWithInput /> });
 
 /** Keep the primary action visible and group secondary actions in a menu. */
-export const WithDropdownMenu: Story = {
+export const WithDropdownMenu = meta.story({
   render: () => <ButtonGroupWithDropdown />,
-};
+});
 
 /** Change the currency before entering an amount. */
-export const WithSelect: Story = { render: () => <ButtonGroupWithSelect /> };
+export const WithSelect = meta.story({
+  render: () => <ButtonGroupWithSelect />,
+});
 
 /** Split the primary action from its adjacent icon button. */
-export const Split: Story = {
+export const Split = meta.story({
   render: () => (
     <ButtonGroup>
       <Button variant="secondary">New file</Button>
@@ -297,10 +301,10 @@ export const Split: Story = {
       </Button>
     </ButtonGroup>
   ),
-};
+});
 
 /** Separate commands that act on the same selection. */
-export const WithSeparator: Story = {
+export const WithSeparator = meta.story({
   render: () => (
     <ButtonGroup>
       <Button variant="secondary">Copy</Button>
@@ -308,13 +312,15 @@ export const WithSeparator: Story = {
       <Button variant="secondary">Paste</Button>
     </ButtonGroup>
   ),
-};
+});
 
 /** Toggle voice mode to switch between text and audio input. */
-export const WithInputGroup: Story = { render: () => <MessageInputGroup /> };
+export const WithInputGroup = meta.story({
+  render: () => <MessageInputGroup />,
+});
 
 /** Open task details using the secondary half of the button group. */
-export const WithPopover: Story = {
+export const WithPopover = meta.story({
   render: () => (
     <ButtonGroup>
       <Button variant="outline">Tasks</Button>
@@ -328,11 +334,11 @@ export const WithPopover: Story = {
       </PopoverTrigger>
     </ButtonGroup>
   ),
-};
+});
 
 /** Verify that voice mode disables text entry and can be switched off. */
-export const ShouldToggleVoiceInput: Story = {
-  ...WithInputGroup,
+export const ShouldToggleVoiceInput = meta.story({
+  ...WithInputGroup.input,
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const toggle = canvas.getByRole("button", { name: "Voice mode" });
@@ -342,4 +348,4 @@ export const ShouldToggleVoiceInput: Story = {
     await userEvent.click(toggle);
     await expect(input).toBeEnabled();
   },
-};
+});

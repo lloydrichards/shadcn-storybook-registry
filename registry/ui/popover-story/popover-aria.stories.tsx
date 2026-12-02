@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { Button } from "@/bases/aria/components/ui/button";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { Popover, PopoverTrigger } from "@/bases/aria/components/ui/popover";
 import { expect, userEvent, waitFor, within } from "storybook/test";
@@ -7,7 +7,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 /**
  * Displays rich content in a portal, triggered by a button.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-popover",
   title: "ui/Popover",
   component: Popover,
@@ -25,18 +25,14 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Popover>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the popover.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldOpenClose: Story = {
+export const ShouldOpenClose = meta.story({
   name: "when clicking the trigger, should open and close the popover",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -56,4 +52,4 @@ export const ShouldOpenClose: Story = {
       });
     });
   },
-};
+});

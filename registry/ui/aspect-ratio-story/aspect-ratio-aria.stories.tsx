@@ -1,12 +1,12 @@
+import preview from "@/.storybook/preview";
 import Image from "next/image";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { AspectRatio } from "@/bases/aria/components/ui/aspect-ratio";
 
 /**
  * Displays content within a desired ratio.
  */
-const meta: Meta<typeof AspectRatio> = {
+const meta = preview.meta({
   id: "ui-aria-aspectratio",
   title: "ui/AspectRatio",
   component: AspectRatio,
@@ -30,44 +30,40 @@ const meta: Meta<typeof AspectRatio> = {
       </div>
     ),
   ],
-} satisfies Meta<typeof AspectRatio>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the aspect ratio.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     ratio: 16 / 9,
   },
-};
+});
 
 /**
  * Use the `1:1` aspect ratio to display a square image.
  */
-export const Square: Story = {
+export const Square = meta.story({
   args: {
     ratio: 1,
   },
-};
+});
 
 /**
  * Use the `4:3` aspect ratio to display a landscape image.
  */
-export const Landscape: Story = {
+export const Landscape = meta.story({
   args: {
     ratio: 4 / 3,
   },
-};
+});
 
 /**
  * Use the `2.35:1` aspect ratio to display a cinemascope image.
  */
-export const Cinemascope: Story = {
+export const Cinemascope = meta.story({
   args: {
     ratio: 2.35 / 1,
   },
-};
+});

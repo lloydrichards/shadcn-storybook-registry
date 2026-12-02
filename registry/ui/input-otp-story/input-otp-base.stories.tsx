@@ -1,6 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, fn, userEvent } from "storybook/test";
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 
 import {
@@ -13,7 +12,7 @@ import {
 /**
  * Accessible one-time password component with copy paste functionality.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-inputotp",
   title: "ui/InputOTP",
   component: InputOTP,
@@ -43,30 +42,26 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof InputOTP>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the InputOTP field.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * The number form of the InputOTP field.
  */
-export const OnlyNumbers: Story = {
+export const OnlyNumbers = meta.story({
   args: {
     pattern: REGEXP_ONLY_DIGITS,
   },
-};
+});
 
 /**
  * Use multiple groups to separate the input slots.
  */
-export const SeparatedGroup: Story = {
+export const SeparatedGroup = meta.story({
   render: (args) => (
     <InputOTP {...args} render={undefined}>
       <InputOTPGroup>
@@ -82,9 +77,9 @@ export const SeparatedGroup: Story = {
       </InputOTPGroup>
     </InputOTP>
   ),
-};
+});
 
-export const ShouldAcceptTextWhenTyping: Story = {
+export const ShouldAcceptTextWhenTyping = meta.story({
   name: "when typing text, should call onChange and onComplete",
   tags: ["!dev", "!autodocs"],
   play: async ({ args, canvas, step }) => {
@@ -101,10 +96,10 @@ export const ShouldAcceptTextWhenTyping: Story = {
       expect(args.onComplete).toHaveBeenCalledTimes(1);
     });
   },
-};
+});
 
-export const ShouldAcceptOnlyNumbersWhenRestricted: Story = {
-  ...OnlyNumbers,
+export const ShouldAcceptOnlyNumbersWhenRestricted = meta.story({
+  ...OnlyNumbers.input,
   name: "when only numbers are allowed, should call onChange for numbers and onComplete",
   tags: ["!dev", "!autodocs"],
   play: async ({ args, canvas, step }) => {
@@ -126,4 +121,4 @@ export const ShouldAcceptOnlyNumbersWhenRestricted: Story = {
       expect(args.onComplete).toHaveBeenCalledTimes(1);
     });
   },
-};
+});

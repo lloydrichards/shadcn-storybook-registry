@@ -1,12 +1,11 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import { ScrollArea } from "@/bases/radix/components/ui/scroll-area";
 
 /**
  * Augments native scroll functionality for custom, cross-browser styling.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-scrollarea",
   title: "ui/ScrollArea",
   component: ScrollArea,
@@ -25,40 +24,36 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof ScrollArea>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the scroll area.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `type` prop with `always` to always show the scroll area.
  */
-export const Always: Story = {
+export const Always = meta.story({
   args: {
     type: "always",
   },
-};
+});
 
 /**
  * Use the `type` prop with `hover` to show the scroll area on hover.
  */
-export const Hover: Story = {
+export const Hover = meta.story({
   args: {
     type: "hover",
   },
-};
+});
 
 /**
  * Use the `type` prop with `scroll` to show the scroll area when scrolling.
  */
-export const Scroll: Story = {
+export const Scroll = meta.story({
   args: {
     type: "scroll",
   },
-};
+});

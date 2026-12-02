@@ -1,12 +1,11 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import { Label } from "@/bases/base/components/ui/label";
 
 /**
  * Renders an accessible label associated with controls.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-label",
   title: "ui/Label",
   component: Label,
@@ -20,13 +19,9 @@ const meta = {
     children: "Your email address",
     htmlFor: "email",
   },
-} satisfies Meta<typeof Label>;
-
-export default meta;
-
-type Story = StoryObj<typeof Label>;
+});
 
 /**
  * The default form of the label.
  */
-export const Default: Story = {};
+export const Default = meta.story();

@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Combobox,
   ComboboxChip,
@@ -94,31 +94,33 @@ function ComboboxMultiple() {
 }
 
 /** Search a list of choices and select one or more matching items. */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-combobox",
   title: "ui/Combobox",
   component: Combobox,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   render: () => <FrameworkPicker />,
-} satisfies Meta<typeof Combobox>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Search a list of choices and select one or more matching items. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Disable the framework picker. */
-export const Disabled: Story = { render: () => <FrameworkPicker isDisabled /> };
+export const Disabled = meta.story({
+  render: () => <FrameworkPicker isDisabled />,
+});
 
 /** Clear the selected framework with the reset button. */
-export const WithClear: Story = { render: () => <FrameworkPicker showClear /> };
+export const WithClear = meta.story({
+  render: () => <FrameworkPicker showClear />,
+});
 
 /** Display selected frameworks as removable chips. */
-export const Multiple: Story = { render: () => <ComboboxMultiple /> };
+export const Multiple = meta.story({ render: () => <ComboboxMultiple /> });
 
 /** Filter frameworks and select the matching option. */
-export const ShouldSearchAndSelect: Story = {
+export const ShouldSearchAndSelect = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, canvas }) => {
     const input = canvas.getByRole("combobox", { name: "Framework" });
@@ -130,11 +132,11 @@ export const ShouldSearchAndSelect: Story = {
     await waitFor(() => expect(input).toHaveValue("SvelteKit"));
     await expect(input).toHaveAttribute("aria-expanded", "false");
   },
-};
+});
 
 /** Clear a preselected framework. */
-export const ShouldClearSelection: Story = {
-  ...WithClear,
+export const ShouldClearSelection = meta.story({
+  ...WithClear.input,
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const input = canvas.getByRole("combobox", { name: "Framework" });
@@ -142,11 +144,11 @@ export const ShouldClearSelection: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Clear" }));
     await expect(input).toHaveValue("");
   },
-};
+});
 
 /** Remove a selected framework without disturbing another chip. */
-export const ShouldAddAndRemoveSelection: Story = {
-  ...Multiple,
+export const ShouldAddAndRemoveSelection = meta.story({
+  ...Multiple.input,
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, canvasElement }) => {
     const input = canvas.getByRole("combobox", { name: "Frameworks" });
@@ -168,10 +170,10 @@ export const ShouldAddAndRemoveSelection: Story = {
       canvas.getByRole("button", { name: /remove Next.js/i }),
     ).toBeVisible();
   },
-};
+});
 
 /** Use the arrow key to open the list and Enter to select the focused framework. */
-export const ShouldNavigateWithKeyboard: Story = {
+export const ShouldNavigateWithKeyboard = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, canvasElement }) => {
     const input = canvas.getByRole("combobox", { name: "Framework" });
@@ -188,4 +190,4 @@ export const ShouldNavigateWithKeyboard: Story = {
     await waitFor(() => expect(input).toHaveValue("Next.js"));
     await expect(input).toHaveAttribute("aria-expanded", "false");
   },
-};
+});

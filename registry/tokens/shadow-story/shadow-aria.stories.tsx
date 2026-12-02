@@ -1,3 +1,4 @@
+import preview from "@/.storybook/preview";
 import {
   Table,
   TableBody,
@@ -6,7 +7,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/bases/aria/components/ui/table";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 type Shadow = {
   name: string;
@@ -32,42 +32,42 @@ const ShadowTile = ({ value }: Pick<Shadow, "value">) => {
 /**
  * Shadow tokens for the design system
  */
-const meta: Meta<{
-  shadow: Shadow[];
-}> = {
-  id: "design-aria-shadow",
-  title: "design/Shadow",
-  argTypes: {},
-  render: (args) => (
-    <Table aria-label="Shadow tokens">
-      <TableHeader>
-        <TableHead isRowHeader>Name</TableHead>
-        <TableHead>
-          <span className="sr-only shadow-2xl">Preview</span>
-        </TableHead>
-      </TableHeader>
-      <TableBody>
-        {args.shadow.map(({ name, value }) => (
-          <TableRow id={name} key={name}>
-            <TableCell>{name}</TableCell>
-            <TableCell>
-              <ShadowTile value={value} />
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
-  ),
-};
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+const meta = preview
+  .type<{
+    args: {
+      shadow: Shadow[];
+    };
+  }>()
+  .meta({
+    id: "design-aria-shadow",
+    title: "design/Shadow",
+    argTypes: {},
+    render: (args) => (
+      <Table aria-label="Shadow tokens">
+        <TableHeader>
+          <TableHead isRowHeader>Name</TableHead>
+          <TableHead>
+            <span className="sr-only shadow-2xl">Preview</span>
+          </TableHead>
+        </TableHeader>
+        <TableBody>
+          {args.shadow.map(({ name, value }) => (
+            <TableRow id={name} key={name}>
+              <TableCell>{name}</TableCell>
+              <TableCell>
+                <ShadowTile value={value} />
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    ),
+  });
 
 /**
  * Box shadow tokens used for UI elements like cards, modals, and overlays.
  */
-export const Core: Story = {
+export const Core = meta.story({
   args: {
     shadow: [
       { name: "xxs", value: "--shadow-2xs" },
@@ -79,4 +79,4 @@ export const Core: Story = {
       { name: "2xl", value: "--shadow-2xl" },
     ],
   },
-};
+});

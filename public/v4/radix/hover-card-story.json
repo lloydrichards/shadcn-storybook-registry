@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card-story",
+  "title": "Hover Card Story",
+  "author": "Lloyd Richards <lloyd.d.richards@gmail.com>",
+  "description": "Interactive Storybook stories demonstrating hover card component usage and variants",
+  "registryDependencies": [
+    "hover-card"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/hover-card-story/hover-card-radix.stories.tsx",
+      "content": "import preview from \"@/.storybook/preview\";\nimport { expect, userEvent, waitFor, within } from \"storybook/test\";\n\nimport {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from \"@/components/ui/hover-card\";\n\n/**\n * For sighted users to preview content available behind a link.\n */\nconst meta = preview.meta({\n  id: \"ui-radix-hovercard\",\n  title: \"ui/HoverCard\",\n  component: HoverCard,\n  tags: [\"autodocs\"],\n  argTypes: {},\n  args: {},\n  render: (args) => (\n    <HoverCard {...args}>\n      <HoverCardTrigger>Hover</HoverCardTrigger>\n      <HoverCardContent>\n        The React Framework - created and maintained by @vercel.\n      </HoverCardContent>\n    </HoverCard>\n  ),\n  parameters: {\n    layout: \"centered\",\n  },\n});\n\n/**\n * The default form of the hover card.\n */\nexport const Default = meta.story();\n\n/**\n * Use the `openDelay` and `closeDelay` props to control the delay before the\n * hover card opens and closes.\n */\nexport const Instant = meta.story({\n  args: {\n    openDelay: 0,\n    closeDelay: 0,\n  },\n});\n\nexport const ShouldShowOnHover = meta.story({\n  name: \"when hovering over trigger, should show hover card content\",\n  tags: [\"!dev\", \"!autodocs\"],\n  play: async ({ canvasElement, step }) => {\n    const canvasBody = within(canvasElement.ownerDocument.body);\n\n    await step(\"Hover over the trigger element\", async () => {\n      await userEvent.hover(await canvasBody.findByText(/hover/i));\n      await waitFor(() =>\n        expect(\n          canvasElement.ownerDocument.body.querySelector(\n            \"[data-radix-popper-content-wrapper]\",\n          ),\n        ).toBeVisible(),\n      );\n    });\n    await step(\"Unhover the trigger element\", async () => {\n      await userEvent.unhover(await canvasBody.findByText(/hover/i));\n      await waitFor(() =>\n        expect(\n          canvasElement.ownerDocument.body.querySelector(\n            \"[data-radix-popper-content-wrapper]\",\n          ),\n        ).toBeNull(),\n      );\n    });\n  },\n});\n",
+      "type": "registry:component",
+      "target": "@ui/hover-card.stories.tsx"
+    }
+  ],
+  "categories": [
+    "ui",
+    "storybook",
+    "hover",
+    "popover"
+  ],
+  "type": "registry:component"
+}

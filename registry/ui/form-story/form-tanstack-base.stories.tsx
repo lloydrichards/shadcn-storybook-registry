@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { useForm as useTanstackForm } from "@tanstack/react-form";
 import type { ComponentProps } from "react";
 import { action } from "storybook/actions";
@@ -87,24 +87,20 @@ function TanStackFormProfileForm(props: ComponentProps<"form">) {
 /**
  * Building forms with TanStack Form and Zod.
  */
-const meta: Meta<typeof TanStackFormProfileForm> = {
+const meta = preview.meta({
   id: "ui-base-form-tanstack-form",
   title: "ui/Form (TanStack Form)",
   component: TanStackFormProfileForm,
   tags: ["autodocs"],
   argTypes: {},
-} satisfies Meta<typeof TanStackFormProfileForm>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the form.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldSucceedWhenValidInput: Story = {
+export const ShouldSucceedWhenValidInput = meta.story({
   name: "when typing a valid username, should not show an error message",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, step }) => {
@@ -126,9 +122,9 @@ export const ShouldSucceedWhenValidInput: Story = {
       ).toBeNull();
     });
   },
-};
+});
 
-export const ShouldShowErrorWhenInvalidInput: Story = {
+export const ShouldShowErrorWhenInvalidInput = meta.story({
   name: "when typing a short username, should show an error message",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, step }) => {
@@ -150,4 +146,4 @@ export const ShouldShowErrorWhenInvalidInput: Story = {
       ).toBeVisible();
     });
   },
-};
+});

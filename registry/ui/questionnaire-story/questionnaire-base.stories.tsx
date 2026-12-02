@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { expect, fn, userEvent } from "storybook/test";
 
 import {
@@ -55,7 +55,7 @@ const submissionItems = [items[2]] as const;
 /**
  * A multi-step questionnaire with fixed, multiple-choice, and freeform answers.
  */
-const meta = {
+const meta = preview.type<{ args: QuestionnaireStoryArgs }>().meta({
   id: "ui-base-questionnaire",
   title: "ui/Questionnaire",
   component: Questionnaire,
@@ -168,23 +168,19 @@ const meta = {
       </Questionnaire>
     );
   },
-} satisfies Meta<QuestionnaireStoryArgs>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
+});
 /** Combines required and optional questions in one navigable flow. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Starts on the optional step to demonstrate multiple selection and skipping. */
-export const MultipleChoice: Story = {
+export const MultipleChoice = meta.story({
   args: {
     defaultItem: "checks",
   },
-};
+});
 
 /** Demonstrates required validation and submission in a focused one-step flow. */
-export const Submission: Story = {
+export const Submission = meta.story({
   render: ({ onAnswersSubmit, shortcuts = "letters" }) => {
     function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
       event.preventDefault();
@@ -227,10 +223,10 @@ export const Submission: Story = {
       </Questionnaire>
     );
   },
-};
+});
 
 /** Verifies validation, navigation, answer preservation, and submission. */
-export const ShouldValidateNavigateAndSubmit: Story = {
+export const ShouldValidateNavigateAndSubmit = meta.story({
   name: "when completing a questionnaire, should preserve and submit answers",
   tags: ["!dev", "!autodocs"],
   play: async ({ args, canvas, step }) => {
@@ -286,10 +282,10 @@ export const ShouldValidateNavigateAndSubmit: Story = {
       });
     });
   },
-};
+});
 
 /** Verifies keyboard selection and explicitly skipping an optional question. */
-export const ShouldSkipOptionalQuestion: Story = {
+export const ShouldSkipOptionalQuestion = meta.story({
   name: "when skipping an optional question, should submit no answer for it",
   tags: ["!dev", "!autodocs"],
   play: async ({ args, canvas, step }) => {
@@ -326,4 +322,4 @@ export const ShouldSkipOptionalQuestion: Story = {
       });
     });
   },
-};
+});

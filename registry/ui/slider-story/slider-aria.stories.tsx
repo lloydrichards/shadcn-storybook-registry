@@ -1,12 +1,12 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { Slider } from "@/bases/aria/components/ui/slider";
 
 /**
  * An input where the user selects a value from within a given range.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-slider",
   title: "ui/Slider",
   component: Slider,
@@ -18,38 +18,34 @@ const meta = {
     maxValue: 100,
     step: 1,
   },
-} satisfies Meta<typeof Slider>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the slider.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `orientation` prop to render a vertical slider.
  */
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: {
     orientation: "vertical",
     className: "h-40",
   },
-};
+});
 
 /**
  * Use the `isDisabled` prop to disable the slider.
  */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     isDisabled: true,
   },
-};
+});
 
 /** Adjust the volume one step with the arrow keys. */
-export const KeyboardInteraction: Story = {
+export const KeyboardInteraction = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const slider = canvas.getByRole("slider");
@@ -57,4 +53,4 @@ export const KeyboardInteraction: Story = {
     await userEvent.keyboard("{ArrowRight}");
     await expect(slider).toHaveValue("34");
   },
-};
+});

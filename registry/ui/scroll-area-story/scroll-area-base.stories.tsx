@@ -1,12 +1,11 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import { ScrollArea } from "@/bases/base/components/ui/scroll-area";
 
 /**
  * Augments native scroll functionality for custom, cross-browser styling.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-scrollarea",
   title: "ui/ScrollArea",
   component: ScrollArea,
@@ -24,22 +23,18 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof ScrollArea>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the scroll area.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `overflowEdgeThreshold` prop to control when edge styles appear.
  */
-export const WithEdgeThreshold: Story = {
+export const WithEdgeThreshold = meta.story({
   args: {
     overflowEdgeThreshold: 12,
   },
-};
+});

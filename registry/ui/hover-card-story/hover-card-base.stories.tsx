@@ -1,6 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import {
   HoverCard,
@@ -11,7 +10,7 @@ import {
 /**
  * For sighted users to preview content available behind a link.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-hovercard",
   title: "ui/HoverCard",
   component: HoverCard,
@@ -29,22 +28,18 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof HoverCard>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the hover card.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `delay` and `closeDelay` props to control the delay before the
  * hover card opens and closes.
  */
-export const Instant: Story = {
+export const Instant = meta.story({
   render: (args) => (
     <HoverCard {...args}>
       <HoverCardTrigger delay={0} closeDelay={0}>
@@ -55,9 +50,9 @@ export const Instant: Story = {
       </HoverCardContent>
     </HoverCard>
   ),
-};
+});
 
-export const ShouldShowOnHover: Story = {
+export const ShouldShowOnHover = meta.story({
   name: "when hovering over trigger, should show hover card content",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -84,4 +79,4 @@ export const ShouldShowOnHover: Story = {
       );
     });
   },
-};
+});

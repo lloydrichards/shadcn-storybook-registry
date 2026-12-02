@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   Avatar,
@@ -10,7 +9,7 @@ import {
 /**
  * An image element with a fallback for representing the user.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-avatar",
   title: "ui/Avatar",
   component: Avatar,
@@ -25,13 +24,9 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Avatar>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the avatar.
  */
-export const Default: Story = {};
+export const Default = meta.story();
