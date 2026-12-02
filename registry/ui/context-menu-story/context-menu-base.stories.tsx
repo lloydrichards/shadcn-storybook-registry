@@ -1,5 +1,5 @@
+import { expect, waitFor, within } from "storybook/test";
 import preview from "@/.storybook/preview";
-
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -15,7 +15,6 @@ import {
   ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from "@/bases/base/components/ui/context-menu";
-import { expect, userEvent, within } from "storybook/test";
 
 /**
  * Displays a menu to the user — such as a set of actions or functions —
@@ -155,25 +154,27 @@ export const WithRadioGroup = meta.story({
 export const ShouldOpenClose = meta.story({
   name: "when right-clicking the trigger area, the menu appears and can be interacted with",
   tags: ["!dev", "!autodocs", "!manifest"],
-  play: async ({ canvasElement, canvas, step }) => {
-    const canvasBody = within(canvasElement.ownerDocument.body);
+  play: async ({ canvasElement, canvas, step, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
 
-    step("Right-click on the trigger area", async () => {
+    await step("Right-click to open the context menu", async () => {
       await userEvent.pointer({
-        keys: "[MouseRight>]",
-        target: await canvas.findByText(/click here/i),
+        keys: "[MouseRight]",
+        target: canvas.getByText("Right click here"),
         coords: {
           x: canvasElement.clientWidth / 2,
           y: canvasElement.clientHeight / 2,
         },
       });
+      await expect(await body.findByRole("menu")).toBeVisible();
     });
-    expect(await canvasBody.findByRole("menu")).toBeInTheDocument();
-    const items = await canvasBody.findAllByRole("menuitem");
-    expect(items).toHaveLength(4);
 
-    step("Click the first menu item", async () => {
-      await userEvent.click(items[0], { delay: 100 });
+    await step("Choose Profile to dismiss the menu", async () => {
+      const menu = body.getByRole("menu");
+      const items = within(menu);
+      await expect(items.getAllByRole("menuitem")).toHaveLength(4);
+      await userEvent.click(items.getByRole("menuitem", { name: "Profile" }));
+      await waitFor(() => expect(menu).not.toBeInTheDocument());
     });
   },
 });
