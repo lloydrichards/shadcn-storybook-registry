@@ -60,7 +60,11 @@ export const WithPopover = meta.story({
             {date ? date.toLocaleDateString() : "Select date"}
             <ChevronDownIcon />
           </PopoverTrigger>
-          <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+          <PopoverContent
+            aria-label="Choose date of birth"
+            className="w-auto overflow-hidden p-0"
+            align="start"
+          >
             <Calendar
               {...args}
               mode="single"
@@ -171,6 +175,7 @@ export const WithInput = meta.story({
               <span className="sr-only">Select date</span>
             </PopoverTrigger>
             <PopoverContent
+              aria-label="Choose date of birth"
               className="w-auto overflow-hidden p-0"
               align="end"
               alignOffset={-8}
@@ -260,6 +265,7 @@ export const WithDateTime = meta.story({
               <ChevronDownIcon />
             </PopoverTrigger>
             <PopoverContent
+              aria-label="Choose date"
               className="w-auto overflow-hidden p-0"
               align="start"
             >

@@ -311,7 +311,11 @@ export const WithImage = meta.story({
 
     return (
       <div className="flex w-full max-w-md flex-col gap-6">
-        <ul className="flex flex-col gap-4">
+        <ul
+          // biome-ignore lint/a11y/noRedundantRoles: Safari needs an explicit list role when CSS removes the bullets.
+          role="list"
+          className="flex flex-col gap-4"
+        >
           {music.map((song) => (
             <li key={song.title}>
               <Item {...args} variant="outline" href="#">

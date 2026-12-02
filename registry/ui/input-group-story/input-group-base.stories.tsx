@@ -370,14 +370,14 @@ export const WithSpinner = meta.story({
           <Spinner />
         </InputGroupAddon>
       </InputGroup>
-      <InputGroup data-disabled>
+      <InputGroup>
         <InputGroupInput placeholder="Saving changes..." disabled />
         <InputGroupAddon align="inline-end">
           <InputGroupText>Saving...</InputGroupText>
           <Spinner />
         </InputGroupAddon>
       </InputGroup>
-      <InputGroup data-disabled>
+      <InputGroup>
         <InputGroupInput placeholder="Refreshing data..." disabled />
         <InputGroupAddon>
           <LoaderIcon className="animate-spin" />

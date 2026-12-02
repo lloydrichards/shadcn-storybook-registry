@@ -18,7 +18,7 @@ const meta = preview.meta({
   },
   render: (args) => (
     <div className="flex items-center space-x-2">
-      <Switch {...args} />
+      <Switch {...args} aria-label="Airplane Mode" />
       <Label htmlFor={args.id}>Airplane Mode</Label>
     </div>
   ),
@@ -49,7 +49,9 @@ export const ShouldToggle = meta.story({
   name: "when clicking the switch, should toggle it on and off",
   tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, step }) => {
-    const switchBtn = await canvas.findByRole("switch");
+    const switchBtn = await canvas.findByRole("switch", {
+      name: "Airplane Mode",
+    });
 
     await step("toggle the switch on", async () => {
       await userEvent.click(switchBtn);

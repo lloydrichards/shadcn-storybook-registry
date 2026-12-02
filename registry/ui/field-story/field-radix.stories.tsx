@@ -106,9 +106,9 @@ export const WithTextarea = meta.story({
 export const WithSelect = meta.story({
   render: (args) => (
     <Field {...args}>
-      <FieldLabel>Department</FieldLabel>
+      <FieldLabel htmlFor="field-department">Department</FieldLabel>
       <Select>
-        <SelectTrigger>
+        <SelectTrigger id="field-department" aria-label="Department">
           <SelectValue placeholder="Choose department" />
         </SelectTrigger>
         <SelectContent>
@@ -318,33 +318,39 @@ export const ChoiceCard = meta.story({
   render: () => (
     <FieldGroup>
       <FieldSet>
-        <FieldLabel htmlFor="compute-environment-p8w">
-          Compute Environment
-        </FieldLabel>
+        <FieldLegend>Compute Environment</FieldLegend>
         <FieldDescription>
           Select the compute environment for your cluster.
         </FieldDescription>
-        <RadioGroup defaultValue="kubernetes">
+        <RadioGroup aria-label="Compute environment" defaultValue="kubernetes">
           <FieldLabel htmlFor="kubernetes-r2h">
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>Kubernetes</FieldTitle>
+                <FieldTitle id="kubernetes-r2h-title">Kubernetes</FieldTitle>
                 <FieldDescription>
                   Run GPU workloads on a K8s configured cluster.
                 </FieldDescription>
               </FieldContent>
-              <RadioGroupItem value="kubernetes" id="kubernetes-r2h" />
+              <RadioGroupItem
+                value="kubernetes"
+                id="kubernetes-r2h"
+                aria-labelledby="kubernetes-r2h-title"
+              />
             </Field>
           </FieldLabel>
           <FieldLabel htmlFor="vm-z4k">
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>Virtual Machine</FieldTitle>
+                <FieldTitle id="vm-z4k-title">Virtual Machine</FieldTitle>
                 <FieldDescription>
                   Access a VM configured cluster to run GPU workloads.
                 </FieldDescription>
               </FieldContent>
-              <RadioGroupItem value="vm" id="vm-z4k" />
+              <RadioGroupItem
+                value="vm"
+                id="vm-z4k"
+                aria-labelledby="vm-z4k-title"
+              />
             </Field>
           </FieldLabel>
         </RadioGroup>

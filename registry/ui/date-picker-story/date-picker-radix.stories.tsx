@@ -58,7 +58,11 @@ export const WithPopover = meta.story({
               <ChevronDownIcon />
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+          <PopoverContent
+            aria-label="Choose date of birth"
+            className="w-auto overflow-hidden p-0"
+            align="start"
+          >
             <Calendar
               {...args}
               mode="single"
@@ -167,6 +171,7 @@ export const WithInput = meta.story({
               </Button>
             </PopoverTrigger>
             <PopoverContent
+              aria-label="Choose date of birth"
               className="w-auto overflow-hidden p-0"
               align="end"
               alignOffset={-8}
@@ -254,6 +259,7 @@ export const WithDateTime = meta.story({
               </Button>
             </PopoverTrigger>
             <PopoverContent
+              aria-label="Choose date"
               className="w-auto overflow-hidden p-0"
               align="start"
             >
