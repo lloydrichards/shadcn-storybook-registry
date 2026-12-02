@@ -46,6 +46,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the context menu.
  */
@@ -152,7 +154,7 @@ export const WithRadioGroup = meta.story({
 
 export const ShouldOpenClose = meta.story({
   name: "when right-clicking the trigger area, the menu appears and can be interacted with",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, canvas, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 

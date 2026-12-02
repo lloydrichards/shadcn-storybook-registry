@@ -51,6 +51,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /**
  * The default form of the resizable panel group.
  */
@@ -58,7 +60,7 @@ export const Default = meta.story();
 
 /** Resize the first panel with the keyboard. */
 export const KeyboardResize = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const [handle] = canvas.getAllByRole("separator");
     const initial = Number(handle.getAttribute("aria-valuenow"));

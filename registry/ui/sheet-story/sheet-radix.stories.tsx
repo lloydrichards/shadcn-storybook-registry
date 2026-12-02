@@ -14,8 +14,10 @@ import {
 import { expect, userEvent, within } from "storybook/test";
 
 /**
- * Extends the Dialog component to display content that complements the main
- * content of the screen.
+ * Use a sheet for supporting controls such as filters or settings. Set
+ * `side` on `SheetContent` to choose which edge it opens from.
+ *
+ * @summary Open supporting content from the edge of the screen.
  */
 const meta = preview
   .type<{ args: Pick<ComponentProps<typeof SheetContent>, "side"> }>()
@@ -23,6 +25,7 @@ const meta = preview
     id: "ui-radix-sheet",
     title: "ui/Sheet",
     component: Sheet,
+    subcomponents: { SheetContent },
     tags: ["autodocs"],
     argTypes: {
       side: {
@@ -60,6 +63,8 @@ const meta = preview
     },
   });
 
+export default meta;
+
 /**
  * The default form of the sheet.
  */
@@ -67,7 +72,7 @@ export const Default = meta.story();
 
 export const ShouldOpenCloseWithSubmit = meta.story({
   name: "when clicking Submit button, should close the sheet",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 
@@ -94,7 +99,7 @@ export const ShouldOpenCloseWithSubmit = meta.story({
 
 export const ShouldOpenCloseWithCancel = meta.story({
   name: "when clicking Cancel button, should close the sheet",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 
@@ -121,7 +126,7 @@ export const ShouldOpenCloseWithCancel = meta.story({
 
 export const ShouldOpenCloseWithClose = meta.story({
   name: "when clicking Close icon, should close the sheet",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 

@@ -64,6 +64,8 @@ const meta = preview
     ),
   });
 
+export default meta;
+
 /**
  * Border radius tokens used for UI elements like buttons, cards, and modals.
  */

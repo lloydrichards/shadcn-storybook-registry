@@ -4,7 +4,9 @@ import preview from "@/.storybook/preview";
 import { Button } from "@/bases/radix/components/ui/button";
 
 /**
- * Displays a button or a component that looks like a button.
+ * Use a button for actions such as submitting a form or opening a dialog.
+ *
+ * @summary Trigger an action with a text or icon button.
  */
 const meta = preview.meta({
   id: "ui-radix-button",
@@ -51,10 +53,41 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the button, used for primary actions and commands.
  */
 export const Default = meta.story();
+
+/**
+ * Prevent repeat submissions and show progress while an action is pending.
+ */
+export const Loading = meta.story({
+  render: (args) => (
+    <Button {...args}>
+      <Loader2 aria-hidden="true" className="mr-2 h-4 w-4 animate-spin" />
+      Saving…
+    </Button>
+  ),
+  args: {
+    variant: "outline",
+    "aria-busy": true,
+    disabled: true,
+  },
+});
+
+/**
+ * When space is limited, give the icon-only button a name that describes the action.
+ */
+export const Icon = meta.story({
+  args: {
+    variant: "secondary",
+    size: "icon",
+    "aria-label": "Open inbox",
+    children: <Mail aria-hidden="true" />,
+  },
+});
 
 /**
  * Use the `outline` button to reduce emphasis on secondary actions, such as
@@ -107,23 +140,6 @@ export const Link = meta.story({
 });
 
 /**
- * Add the `disabled` prop to a button to prevent interactions and add a
- * loading indicator, such as a spinner, to signify an in-progress action.
- */
-export const Loading = meta.story({
-  render: (args) => (
-    <Button {...args}>
-      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-      Button
-    </Button>
-  ),
-  args: {
-    ...Outline.input.args,
-    disabled: true,
-  },
-});
-
-/**
  * Add an icon element to a button to enhance visual communication and
  * providing additional context for the action.
  */
@@ -159,26 +175,14 @@ export const Large = meta.story({
 });
 
 /**
- * Use the "icon" size for a button with only an icon.
- */
-export const Icon = meta.story({
-  args: {
-    ...Secondary.input.args,
-    size: "icon",
-    title: "Mail",
-    children: <Mail />,
-  },
-});
-
-/**
  * Use the `icon-sm` size for a smaller icon-only button.
  */
 export const IconSmall = meta.story({
   args: {
     variant: "secondary",
     size: "icon-sm",
-    title: "Mail",
-    children: <Mail />,
+    "aria-label": "Open inbox",
+    children: <Mail aria-hidden="true" />,
   },
 });
 
@@ -189,8 +193,8 @@ export const IconLarge = meta.story({
   args: {
     variant: "secondary",
     size: "icon-lg",
-    title: "Mail",
-    children: <Mail />,
+    "aria-label": "Open inbox",
+    children: <Mail aria-hidden="true" />,
   },
 });
 

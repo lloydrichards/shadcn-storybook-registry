@@ -57,6 +57,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /**
  * Field with Input component for text input.
  */
@@ -354,7 +356,7 @@ export const ChoiceCard = meta.story({
 /** Click a labeled checkbox and observe its new checked state. */
 export const ShouldToggleCheckbox = meta.story({
   ...WithCheckbox.input,
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const checkbox = canvas.getByRole("checkbox", { name: "Hard disks" });
     await expect(checkbox).toBeChecked();

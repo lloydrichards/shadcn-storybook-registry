@@ -45,6 +45,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the drawer.
  */
@@ -52,7 +54,7 @@ export const Default = meta.story();
 
 export const ShouldOpenCloseWithSubmit = meta.story({
   name: "when clicking Submit button, should close the drawer",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ args, canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 
@@ -81,7 +83,7 @@ export const ShouldOpenCloseWithSubmit = meta.story({
 
 export const ShouldOpenCloseWithCancel = meta.story({
   name: "when clicking Cancel button, should close the drawer",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ args, canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 

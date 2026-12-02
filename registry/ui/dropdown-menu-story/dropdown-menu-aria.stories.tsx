@@ -195,6 +195,8 @@ const meta = preview.meta({
   render: () => <DropdownMenuBasic />,
 });
 
+export default meta;
+
 /** Open a menu of actions and settings from a button. */
 export const Default = meta.story();
 
@@ -220,7 +222,7 @@ export const WithCheckboxes = meta.story({
 
 /** Selecting an action closes the menu and returns focus to the trigger. */
 export const ShouldOpenClose = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body),
       trigger = canvas.getByRole("button", { name: "Open" });

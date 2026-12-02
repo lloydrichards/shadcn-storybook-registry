@@ -71,6 +71,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default horizontal button group with related action buttons.
  */

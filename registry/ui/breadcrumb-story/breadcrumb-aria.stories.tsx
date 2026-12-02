@@ -38,6 +38,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * Displays the path of links to the current resource.
  */

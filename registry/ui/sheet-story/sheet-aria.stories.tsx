@@ -60,6 +60,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the sheet.
  */
@@ -67,7 +69,7 @@ export const Default = meta.story();
 
 export const ShouldOpenCloseWithSubmit = meta.story({
   name: "when clicking Submit button, should close the sheet",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 
@@ -94,7 +96,7 @@ export const ShouldOpenCloseWithSubmit = meta.story({
 
 export const ShouldOpenCloseWithCancel = meta.story({
   name: "when clicking Cancel button, should close the sheet",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 
@@ -121,7 +123,7 @@ export const ShouldOpenCloseWithCancel = meta.story({
 
 export const ShouldOpenCloseWithClose = meta.story({
   name: "when clicking Close icon, should close the sheet",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 

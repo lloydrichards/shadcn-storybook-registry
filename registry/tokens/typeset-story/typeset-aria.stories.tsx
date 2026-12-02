@@ -33,6 +33,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 const getPresentation = (element: HTMLElement) => {
   const style = window.getComputedStyle(element);
   const bounds = element.getBoundingClientRect();
@@ -277,7 +279,7 @@ export const Streaming = meta.story({
 /** Verify appending a response does not restyle completed content. */
 export const ShouldPreserveExistingContentWhenAppendingResponse = meta.story({
   name: "should preserve existing chat content when appending a response",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   render: () => <ChatExample />,
   play: async ({ canvas }) => {
     const existingBlock = canvas.getByTestId("existing-block");
@@ -295,7 +297,7 @@ export const ShouldPreserveExistingContentWhenAppendingResponse = meta.story({
 /** Verify timed content completes and restarts when replayed. */
 export const ShouldRestartStreamingWhenReplayed = meta.story({
   name: "should restart streaming when replayed",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   render: () => <StreamingExample intervalMs={1} startDelay={50} />,
   play: async ({ canvas }) => {
     const streamedText = canvas.getByTestId("streamed-text");

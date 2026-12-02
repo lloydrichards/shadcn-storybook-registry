@@ -224,6 +224,8 @@ const meta = preview.meta({
   render: () => <ContextMenuBasic />,
 });
 
+export default meta;
+
 /** Open actions for the current item with a right click. */
 export const Default = meta.story();
 
@@ -249,7 +251,7 @@ export const WithRadioGroup = meta.story({
 
 /** Open the context menu with a right click and dismiss it with Escape. */
 export const ShouldOpenClose = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.pointer({
@@ -269,7 +271,7 @@ export const ShouldOpenClose = meta.story({
 /** Keep the chosen theme checked when the menu reopens. */
 export const ShouldRememberTheme = meta.story({
   ...WithRadioGroup.input,
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body);
     const openMenu = () =>

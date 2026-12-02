@@ -44,6 +44,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the InputOTP field.
  */
@@ -81,7 +83,7 @@ export const SeparatedGroup = meta.story({
 
 export const ShouldAcceptTextWhenTyping = meta.story({
   name: "when typing text, should call onChange and onComplete",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ args, canvas, step }) => {
     const inputTextbox = await canvas.findByRole("textbox");
 
@@ -101,7 +103,7 @@ export const ShouldAcceptTextWhenTyping = meta.story({
 export const ShouldAcceptOnlyNumbersWhenRestricted = meta.story({
   ...OnlyNumbers.input,
   name: "when only numbers are allowed, should call onChange for numbers and onComplete",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ args, canvas, step }) => {
     const inputTextbox = await canvas.findByRole("textbox");
 

@@ -55,6 +55,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /**
  * The default behavior of the accordion allows only one item to be open.
  */
@@ -65,7 +67,7 @@ export const ShouldOnlyOpenOneWhenSingleType = meta.story({
   args: {
     allowsMultipleExpanded: false,
   },
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const accordions = await canvas.getAllByRole("button");
@@ -95,7 +97,7 @@ export const ShouldOpenAllWhenMultipleType = meta.story({
   args: {
     allowsMultipleExpanded: true,
   },
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const accordions = await canvas.getAllByRole("button");

@@ -39,6 +39,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /** Show a loading indicator. */
 export const Default = meta.story();
 

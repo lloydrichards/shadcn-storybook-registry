@@ -29,6 +29,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * Use the KbdGroup component to group keyboard keys together.
  */

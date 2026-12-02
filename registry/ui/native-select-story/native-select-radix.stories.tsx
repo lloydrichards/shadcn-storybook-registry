@@ -31,6 +31,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /** Choose a fruit using the browser's native option menu. */
 export const Default = meta.story();
 
@@ -126,7 +128,7 @@ export const Controlled = meta.story({
 /** Changing an option updates both the select and the controlled state. */
 export const ShouldChangeValue = meta.story({
   ...Controlled.input,
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const select = canvas.getByRole("combobox", { name: "Fruit" });
     await expect(select).toHaveValue("apple");

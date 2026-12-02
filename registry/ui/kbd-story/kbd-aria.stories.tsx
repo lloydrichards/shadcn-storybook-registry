@@ -24,6 +24,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /** Display a single keyboard shortcut. */
 export const Default = meta.story({ args: { children: "Esc" } });
 

@@ -38,6 +38,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the collapsible.
  */
@@ -54,7 +56,7 @@ export const Disabled = meta.story({
 
 export const ShouldOpenClose = meta.story({
   name: "when collapsable trigger is clicked, should show content",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, step }) => {
     const trigger = await canvas.findByRole("button");
 

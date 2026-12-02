@@ -76,8 +76,8 @@ export const Default = meta.story({});
 
 ### Testing Stories
 
-- Use `tags: ["!dev", "!autodocs"]` for test-only stories. In Base UI, add
-  `"!manifest"` to keep test-only stories out of MCP docs.
+- Use `tags: ["!dev", "!autodocs", "!manifest"]` to keep test-only stories
+  out of the sidebar, Autodocs, and MCP docs while keeping them runnable.
 - Include both success and error case tests for forms/validation
 - Use `play` functions with `userEvent` and `expect` for interactions
 

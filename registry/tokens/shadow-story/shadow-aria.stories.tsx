@@ -64,6 +64,8 @@ const meta = preview
     ),
   });
 
+export default meta;
+
 /**
  * Box shadow tokens used for UI elements like cards, modals, and overlays.
  */

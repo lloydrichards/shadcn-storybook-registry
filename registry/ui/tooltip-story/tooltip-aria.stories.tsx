@@ -43,6 +43,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /**
  * The default form of the tooltip.
  */
@@ -77,7 +79,7 @@ export const Right = meta.story({
 
 /** Reveal the hint with keyboard focus and dismiss it with Escape. */
 export const ShouldShowOnFocus = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.tab();

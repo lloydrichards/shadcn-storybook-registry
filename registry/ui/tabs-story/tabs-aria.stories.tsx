@@ -37,6 +37,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the tabs.
  */
@@ -44,7 +46,7 @@ export const Default = meta.story();
 
 export const ShouldChangeTabs = meta.story({
   name: "should change the content when clicking a tab",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, step }) => {
     const tabs = await canvas.findAllByRole("tab");
 

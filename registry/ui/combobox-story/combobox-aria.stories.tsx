@@ -103,6 +103,8 @@ const meta = preview.meta({
   render: () => <FrameworkPicker />,
 });
 
+export default meta;
+
 /** Search a list of choices and select one or more matching items. */
 export const Default = meta.story();
 
@@ -121,7 +123,7 @@ export const Multiple = meta.story({ render: () => <ComboboxMultiple /> });
 
 /** Filter frameworks and select the matching option. */
 export const ShouldSearchAndSelect = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, canvas }) => {
     const input = canvas.getByRole("combobox", { name: "Framework" });
     const body = within(canvasElement.ownerDocument.body);
@@ -137,7 +139,7 @@ export const ShouldSearchAndSelect = meta.story({
 /** Clear a preselected framework. */
 export const ShouldClearSelection = meta.story({
   ...WithClear.input,
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const input = canvas.getByRole("combobox", { name: "Framework" });
     await expect(input).toHaveValue("Next.js");
@@ -149,7 +151,7 @@ export const ShouldClearSelection = meta.story({
 /** Remove a selected framework without disturbing another chip. */
 export const ShouldAddAndRemoveSelection = meta.story({
   ...Multiple.input,
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, canvasElement }) => {
     const input = canvas.getByRole("combobox", { name: "Frameworks" });
     const body = within(canvasElement.ownerDocument.body);
@@ -174,7 +176,7 @@ export const ShouldAddAndRemoveSelection = meta.story({
 
 /** Use the arrow key to open the list and Enter to select the focused framework. */
 export const ShouldNavigateWithKeyboard = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, canvasElement }) => {
     const input = canvas.getByRole("combobox", { name: "Framework" });
     await userEvent.click(input);

@@ -20,6 +20,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the textarea.
  */
@@ -78,7 +80,7 @@ export const WithButton = meta.story({
 
 /** Enter a multiline message. */
 export const KeyboardInteraction = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const message = canvas.getByRole("textbox");
     await userEvent.type(message, "First line{Enter}Second line");

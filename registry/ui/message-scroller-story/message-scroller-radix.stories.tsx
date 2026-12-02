@@ -35,6 +35,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 type TranscriptMessage = {
   id: string;
   role: "user" | "assistant";
@@ -415,7 +417,7 @@ export const ScrollState = meta.story({
  * Verify external controls can scroll to the latest transcript turn.
  */
 export const ScrollToLatest = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   render: () => (
     <MessageScrollerProvider>
       <div className="flex size-full min-h-0 flex-col overflow-hidden">
@@ -439,7 +441,7 @@ export const ScrollToLatest = meta.story({
  * Verify loading history preserves the visible transcript position.
  */
 export const PrependHistoryPreservesPosition = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   render: LoadHistory.input.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

@@ -45,6 +45,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the toggle group.
  */
@@ -101,7 +103,7 @@ export const Disabled = meta.story({
 
 /** Enable two formatting options in a multiple-selection group. */
 export const KeyboardInteraction = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const bold = canvas.getByRole("button", { name: "Toggle bold" });
     const italic = canvas.getByRole("button", { name: "Toggle italic" });
