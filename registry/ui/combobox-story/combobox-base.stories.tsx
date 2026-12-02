@@ -1,7 +1,7 @@
-import preview from "@/.storybook/preview";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
 import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import preview from "@/.storybook/preview";
 
 import {
   Combobox,
@@ -13,9 +13,17 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  ComboboxTrigger,
   ComboboxValue,
   useComboboxAnchor,
 } from "@/bases/base/components/ui/combobox";
+
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/bases/base/components/ui/input-group";
 
 const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
 
@@ -25,14 +33,22 @@ const meta = preview.meta({
   title: "ui/Combobox",
   component: Combobox,
   tags: ["autodocs"],
-  parameters: { layout: "centered" },
+  parameters: { layout: "centered", a11y: { test: "error" } },
   render: (args) => (
     <Combobox {...args} items={frameworks}>
-      <ComboboxInput
-        aria-label="Framework"
-        placeholder="Select a framework"
-        className="w-72"
-      />
+      <InputGroup className="w-72">
+        <ComboboxPrimitive.Input
+          aria-label="Framework"
+          placeholder="Select a framework"
+          render={<InputGroupInput />}
+        />
+        <InputGroupAddon align="inline-end">
+          <ComboboxTrigger
+            aria-label="Show frameworks"
+            render={<InputGroupButton size="icon-xs" />}
+          />
+        </InputGroupAddon>
+      </InputGroup>
       <ComboboxContent>
         <ComboboxEmpty>No frameworks found.</ComboboxEmpty>
         <ComboboxList>
@@ -138,6 +154,10 @@ export const ShouldSearchAndSelect = meta.story({
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     const input = canvas.getByRole("combobox", { name: "Framework" });
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show frameworks" }),
+    );
+    await waitFor(() => expect(input).toHaveAttribute("aria-expanded", "true"));
     await userEvent.type(input, "sve");
     await userEvent.click(
       await body.findByRole("option", { name: "SvelteKit" }),
