@@ -1,7 +1,7 @@
-import preview from "@/.storybook/preview";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
 import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import preview from "@/.storybook/preview";
 
 import {
   Combobox,
@@ -13,29 +13,49 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  ComboboxTrigger,
   ComboboxValue,
   useComboboxAnchor,
 } from "@/bases/radix/components/ui/combobox";
 
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/bases/radix/components/ui/input-group";
+
 const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
 
-/** Search a list of suggestions and select one or more values. Both registry variants use the Base UI combobox primitive. */
+/**
+ * Use a combobox when users need to filter a list before choosing one or
+ * more values. Give the search input and the popup toggle distinct names.
+ *
+ * @summary Search suggestions and select one or more values.
+ */
 const meta = preview.meta({
   id: "ui-radix-combobox",
   title: "ui/Combobox",
   component: Combobox,
   tags: ["autodocs"],
-  parameters: { layout: "centered" },
+  parameters: { layout: "centered", a11y: { test: "error" } },
   render: (args) => (
     <Combobox {...args} items={frameworks}>
-      <ComboboxInput
-        aria-label="Framework"
-        placeholder="Select a framework"
-        className="w-72"
-      />
+      <InputGroup className="w-72">
+        <ComboboxPrimitive.Input
+          aria-label="Framework"
+          placeholder="Select a framework"
+          render={<InputGroupInput />}
+        />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton asChild size="icon-xs" tabIndex={-1}>
+            <ComboboxTrigger aria-label="Show frameworks" />
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
       <ComboboxContent>
         <ComboboxEmpty>No frameworks found.</ComboboxEmpty>
-        <ComboboxList>
+        <ComboboxList aria-label="Framework suggestions">
           {(item: string) => (
             <ComboboxItem key={item} value={item} disabled={item === "Nuxt.js"}>
               {item}
@@ -74,7 +94,7 @@ export const WithClear = meta.story({
       </ComboboxInput>
       <ComboboxContent>
         <ComboboxEmpty>No frameworks found.</ComboboxEmpty>
-        <ComboboxList>
+        <ComboboxList aria-label="Framework suggestions">
           {(item: string) => (
             <ComboboxItem key={item} value={item}>
               {item}
@@ -118,7 +138,7 @@ function MultipleExample() {
       </ComboboxChips>
       <ComboboxContent anchor={anchor}>
         <ComboboxEmpty>No frameworks found.</ComboboxEmpty>
-        <ComboboxList>
+        <ComboboxList aria-label="Framework suggestions">
           {(item: string) => (
             <ComboboxItem key={item} value={item}>
               {item}
@@ -140,6 +160,10 @@ export const ShouldSearchAndSelect = meta.story({
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     const input = canvas.getByRole("combobox", { name: "Framework" });
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show frameworks" }),
+    );
+    await waitFor(() => expect(input).toHaveAttribute("aria-expanded", "true"));
     await userEvent.type(input, "sve");
     await userEvent.click(
       await body.findByRole("option", { name: "SvelteKit" }),

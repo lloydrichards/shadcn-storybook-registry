@@ -34,7 +34,9 @@ const meta = preview.meta({
           <CircleCheckIcon />
         </TraceIcon>
         <TraceTitle>Read the project configuration</TraceTitle>
-        <TraceDescription>2 files</TraceDescription>
+        <TraceDescription className="text-muted-foreground">
+          2 files
+        </TraceDescription>
       </TraceLine>
       <TraceCollapsible>
         <TraceCollapsibleTrigger>
@@ -70,7 +72,7 @@ export const Statuses = meta.story({
         </TraceIcon>
         <TraceTitle>Searching the project files</TraceTitle>
       </TraceLine>
-      <TraceLine status="pending">
+      <TraceLine status="pending" className="data-[status=pending]:opacity-100">
         <TraceIcon>
           <ClockIcon />
         </TraceIcon>
@@ -104,7 +106,9 @@ export const NestedSteps = meta.story({
               <SearchIcon />
             </TraceIcon>
             <TraceTitle>Investigated the failing build</TraceTitle>
-            <TraceDescription>2 steps</TraceDescription>
+            <TraceDescription className="text-muted-foreground">
+              2 steps
+            </TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

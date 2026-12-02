@@ -108,7 +108,7 @@ export const Outline = meta.story({
       <Item {...args} variant="outline">
         <ItemMedia>
           <Avatar className="size-10">
-            <AvatarImage src="https://github.com/shadcn.png" />
+            <AvatarImage src="https://github.com/shadcn.png" alt="" />
             <AvatarFallback>CN</AvatarFallback>
           </Avatar>
         </ItemMedia>
@@ -161,10 +161,10 @@ export const Small = meta.story({
   render: (args) => (
     <div className="flex w-full max-w-md flex-col gap-6">
       <ItemGroup>
-        <Item {...args} variant="outline" size="sm">
+        <Item {...args} variant="outline" size="sm" role="listitem">
           <ItemMedia>
             <Avatar className="size-8">
-              <AvatarImage src="https://github.com/shadcn.png" />
+              <AvatarImage src="https://github.com/shadcn.png" alt="" />
               <AvatarFallback>CN</AvatarFallback>
             </Avatar>
           </ItemMedia>
@@ -173,11 +173,11 @@ export const Small = meta.story({
             <ItemDescription>Hey, how are you doing?</ItemDescription>
           </ItemContent>
         </Item>
-        <ItemSeparator />
-        <Item variant="outline" size="sm">
+        <ItemSeparator aria-hidden="true" />
+        <Item variant="outline" size="sm" role="listitem">
           <ItemMedia>
             <Avatar className="size-8">
-              <AvatarImage src="https://github.com/maxleiter.png" />
+              <AvatarImage src="https://github.com/maxleiter.png" alt="" />
               <AvatarFallback>ML</AvatarFallback>
             </Avatar>
           </ItemMedia>
@@ -226,7 +226,7 @@ export const WithAvatar = meta.story({
       <Item {...args} variant="outline">
         <ItemMedia>
           <Avatar className="size-10">
-            <AvatarImage src="https://github.com/evilrabbit.png" />
+            <AvatarImage src="https://github.com/evilrabbit.png" alt="" />
             <AvatarFallback>ER</AvatarFallback>
           </Avatar>
         </ItemMedia>
@@ -312,39 +312,37 @@ export const WithImage = meta.story({
 
     return (
       <div className="flex w-full max-w-md flex-col gap-6">
-        <ItemGroup className="gap-4">
+        <ul className="flex flex-col gap-4">
           {music.map((song) => (
-            <Item
-              key={song.title}
-              {...args}
-              variant="outline"
-              asChild
-              role="listitem"
-            >
-              <a href="#">
-                <ItemMedia variant="image">
-                  <Image
-                    src={`https://avatar.vercel.sh/${song.title}`}
-                    alt={song.title}
-                    width={32}
-                    height={32}
-                    className="object-cover grayscale"
-                  />
-                </ItemMedia>
-                <ItemContent>
-                  <ItemTitle className="line-clamp-1">
-                    {song.title} -{" "}
-                    <span className="text-muted-foreground">{song.album}</span>
-                  </ItemTitle>
-                  <ItemDescription>{song.artist}</ItemDescription>
-                </ItemContent>
-                <ItemContent className="flex-none text-center">
-                  <ItemDescription>{song.duration}</ItemDescription>
-                </ItemContent>
-              </a>
-            </Item>
+            <li key={song.title}>
+              <Item {...args} variant="outline" asChild>
+                <a href="#">
+                  <ItemMedia variant="image">
+                    <Image
+                      src={`https://avatar.vercel.sh/${song.title}`}
+                      alt={song.title}
+                      width={32}
+                      height={32}
+                      className="object-cover grayscale"
+                    />
+                  </ItemMedia>
+                  <ItemContent>
+                    <ItemTitle className="line-clamp-1">
+                      {song.title} -{" "}
+                      <span className="text-muted-foreground">
+                        {song.album}
+                      </span>
+                    </ItemTitle>
+                    <ItemDescription>{song.artist}</ItemDescription>
+                  </ItemContent>
+                  <ItemContent className="flex-none text-center">
+                    <ItemDescription>{song.duration}</ItemDescription>
+                  </ItemContent>
+                </a>
+              </Item>
+            </li>
           ))}
-        </ItemGroup>
+        </ul>
       </div>
     );
   },
@@ -378,10 +376,14 @@ export const WithGroup = meta.story({
         <ItemGroup>
           {people.map((person, index) => (
             <React.Fragment key={person.username}>
-              <Item {...args}>
+              <Item {...args} role="listitem">
                 <ItemMedia>
                   <Avatar>
-                    <AvatarImage src={person.avatar} className="grayscale" />
+                    <AvatarImage
+                      src={person.avatar}
+                      alt=""
+                      className="grayscale"
+                    />
                     <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
                   </Avatar>
                 </ItemMedia>
@@ -390,12 +392,19 @@ export const WithGroup = meta.story({
                   <ItemDescription>{person.email}</ItemDescription>
                 </ItemContent>
                 <ItemActions>
-                  <Button variant="ghost" size="icon" className="rounded-full">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full"
+                    aria-label={`Add ${person.username}`}
+                  >
                     <PlusIcon />
                   </Button>
                 </ItemActions>
               </Item>
-              {index !== people.length - 1 && <ItemSeparator />}
+              {index !== people.length - 1 && (
+                <ItemSeparator aria-hidden="true" />
+              )}
             </React.Fragment>
           ))}
         </ItemGroup>
@@ -437,7 +446,7 @@ export const WithHeader = meta.story({
       <div className="flex w-full max-w-xl flex-col gap-6">
         <ItemGroup className="grid grid-cols-3 gap-4">
           {models.map((model) => (
-            <Item key={model.name} {...args} variant="outline">
+            <Item key={model.name} {...args} variant="outline" role="listitem">
               <ItemHeader>
                 <Image
                   src={model.image}
@@ -497,7 +506,11 @@ export const WithDropdown = meta.story({
                 <Item {...args} size="sm" className="w-full p-2">
                   <ItemMedia>
                     <Avatar className="size-8">
-                      <AvatarImage src={person.avatar} className="grayscale" />
+                      <AvatarImage
+                        src={person.avatar}
+                        alt=""
+                        className="grayscale"
+                      />
                       <AvatarFallback>
                         {person.username.charAt(0)}
                       </AvatarFallback>

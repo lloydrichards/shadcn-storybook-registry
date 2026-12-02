@@ -18,7 +18,9 @@ function CalendarSingle() {
   return (
     <Card className="mx-auto w-fit p-0">
       <CardContent className="p-0">
-        <Calendar value={date} onChange={setDate} />
+        <section aria-label="Choose a date">
+          <Calendar value={date} onChange={setDate} />
+        </section>
       </CardContent>
     </Card>
   );
@@ -28,7 +30,9 @@ function CalendarMultiple() {
   return (
     <Card className="mx-auto w-fit p-0">
       <CardContent className="p-0">
-        <Calendar selectionMode="multiple" />
+        <section aria-label="Choose several dates">
+          <Calendar selectionMode="multiple" />
+        </section>
       </CardContent>
     </Card>
   );
@@ -43,12 +47,14 @@ function CalendarRange() {
   return (
     <Card className="mx-auto w-fit p-0">
       <CardContent className="p-0">
-        <RangeCalendar
-          value={dateRange}
-          onChange={setDateRange}
-          numberOfMonths={2}
-          maxValue={today(getLocalTimeZone())}
-        />
+        <section aria-label="Choose a date range">
+          <RangeCalendar
+            value={dateRange}
+            onChange={setDateRange}
+            numberOfMonths={2}
+            maxValue={today(getLocalTimeZone())}
+          />
+        </section>
       </CardContent>
     </Card>
   );
@@ -63,14 +69,16 @@ function CalendarRangeMultipleMonths() {
   return (
     <Card className="mx-auto w-fit p-0">
       <CardContent className="p-0">
-        <I18nProvider locale="es">
-          <RangeCalendar
-            value={range}
-            onChange={setRange}
-            numberOfMonths={3}
-            weeksInMonth={6}
-          />
-        </I18nProvider>
+        <section aria-label="Choose a range across months">
+          <I18nProvider locale="es">
+            <RangeCalendar
+              value={range}
+              onChange={setRange}
+              numberOfMonths={3}
+              weeksInMonth={6}
+            />
+          </I18nProvider>
+        </section>
       </CardContent>
     </Card>
   );
@@ -88,13 +96,15 @@ function CalendarBookedDates() {
   return (
     <Card className="mx-auto w-fit p-0">
       <CardContent className="p-0">
-        <Calendar
-          value={date}
-          onChange={setDate}
-          isDateUnavailable={(date) =>
-            bookedDates.some((d) => isSameDay(date, d))
-          }
-        />
+        <section aria-label="Choose an available date">
+          <Calendar
+            value={date}
+            onChange={setDate}
+            isDateUnavailable={(date) =>
+              bookedDates.some((d) => isSameDay(date, d))
+            }
+          />
+        </section>
       </CardContent>
     </Card>
   );
@@ -106,7 +116,7 @@ const meta = preview.meta({
   title: "ui/Calendar",
   component: Calendar,
   tags: ["autodocs"],
-  parameters: { layout: "centered" },
+  parameters: { layout: "centered", a11y: { test: "error" } },
   render: () => <CalendarSingle />,
 });
 

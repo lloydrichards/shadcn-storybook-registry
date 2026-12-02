@@ -152,6 +152,7 @@ export const WithText = meta.story({
  * Add buttons to perform actions within the input group.
  */
 export const WithButtons = meta.story({
+  parameters: { a11y: { test: "error" } },
   render: (args) => {
     const [isCopied, setIsCopied] = React.useState(false);
     const [isFavorite, setIsFavorite] = React.useState(false);
@@ -184,6 +185,7 @@ export const WithButtons = meta.story({
           <Popover>
             <InputGroupAddon>
               <PopoverTrigger
+                aria-label="Connection details"
                 nativeButton
                 render={
                   <InputGroupButton
@@ -209,9 +211,11 @@ export const WithButtons = meta.story({
           <InputGroupAddon className="pl-1.5 text-muted-foreground">
             https://
           </InputGroupAddon>
-          <InputGroupInput id="input-secure-19" />
+          <InputGroupInput id="input-secure-19" aria-label="Website address" />
           <InputGroupAddon align="inline-end">
             <InputGroupButton
+              aria-label="Favorite"
+              aria-pressed={isFavorite}
               onClick={() => setIsFavorite(!isFavorite)}
               size="icon-xs"
               nativeButton
@@ -305,12 +309,14 @@ export const WithTooltips = meta.story({
  * Input groups also work with textarea components.
  */
 export const WithTextarea = meta.story({
+  parameters: { a11y: { test: "error" } },
   render: (args) => {
     return (
       <div className="grid w-full max-w-md gap-4">
         <InputGroup {...args}>
           <InputGroupTextarea
             id="textarea-code-32"
+            aria-label="JavaScript code"
             placeholder="console.log('Hello, world!');"
             className="min-h-[200px]"
           />
@@ -325,10 +331,18 @@ export const WithTextarea = meta.story({
               <Code />
               script.js
             </InputGroupText>
-            <InputGroupButton className="ml-auto" size="icon-xs">
+            <InputGroupButton
+              className="ml-auto"
+              size="icon-xs"
+              aria-label="Reset code"
+            >
               <RefreshCcw />
             </InputGroupButton>
-            <InputGroupButton variant="ghost" size="icon-xs">
+            <InputGroupButton
+              variant="ghost"
+              size="icon-xs"
+              aria-label="Copy code"
+            >
               <Copy />
             </InputGroupButton>
           </InputGroupAddon>

@@ -288,7 +288,7 @@
       "description": "Interactive Storybook stories demonstrating combobox usage and variants",
       "categories": ["ui", "storybook", "combobox"],
       "author": "Lloyd Richards <lloyd.d.richards@gmail.com>",
-      "registryDependencies": ["combobox"],
+      "registryDependencies": ["combobox", "input-group"],
       "files": [
         {
           "path": "registry/ui/combobox-story/combobox-radix.stories.tsx",

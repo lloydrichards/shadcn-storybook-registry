@@ -3,6 +3,8 @@ import preview from "@/.storybook/preview";
 import {
   Popover,
   PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
   PopoverTrigger,
 } from "@/bases/radix/components/ui/popover";
 import { expect, userEvent, within } from "storybook/test";
@@ -19,12 +21,18 @@ const meta = preview.meta({
 
   render: (args) => (
     <Popover {...args}>
-      <PopoverTrigger>Open</PopoverTrigger>
-      <PopoverContent>Place content for the popover here.</PopoverContent>
+      <PopoverTrigger>Open keyboard shortcuts</PopoverTrigger>
+      <PopoverContent aria-label="Keyboard shortcuts">
+        <PopoverTitle>Keyboard shortcuts</PopoverTitle>
+        <PopoverDescription>
+          Press Escape to close this popover.
+        </PopoverDescription>
+      </PopoverContent>
     </Popover>
   ),
   parameters: {
     layout: "centered",
+    a11y: { test: "error" },
   },
 });
 
