@@ -74,6 +74,8 @@ const meta = preview.meta({
   ],
 });
 
+export default meta;
+
 // Menu items.
 const items = [
   {
@@ -172,7 +174,7 @@ export const Footer = meta.story({
 export const ShouldCloseOpen = meta.story({
   ...Simple.input,
   name: "when clicking the trigger, should close and open the sidebar",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, step }) => {
     const sidebarBtn = await canvas.findByRole("button", {
       name: /toggle/i,

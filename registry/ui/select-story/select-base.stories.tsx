@@ -65,6 +65,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the select.
  */
@@ -72,7 +74,7 @@ export const Default = meta.story();
 
 export const ShouldSelectOption = meta.story({
   name: "when an option is selected, should be checked",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
     const select = await canvasBody.findByRole("combobox");

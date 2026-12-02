@@ -62,6 +62,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /** Shows the standard component. */
 export const Default = meta.story({});
 ```
@@ -74,7 +76,8 @@ export const Default = meta.story({});
 
 ### Testing Stories
 
-- Use `tags: ["!dev", "!autodocs"]` for test-only stories
+- Use `tags: ["!dev", "!autodocs"]` for test-only stories. In Base UI, add
+  `"!manifest"` to keep test-only stories out of MCP docs.
 - Include both success and error case tests for forms/validation
 - Use `play` functions with `userEvent` and `expect` for interactions
 

@@ -79,6 +79,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * Combine multiple Area components to create a stacked area chart.
  */

@@ -47,6 +47,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the command.
  */
@@ -54,7 +56,7 @@ export const Default = meta.story();
 
 export const TypingInCombobox = meta.story({
   name: "when typing into the combobox, should filter results",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByRole("combobox");

@@ -61,6 +61,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * Basic item with title, description, and actions.
  */

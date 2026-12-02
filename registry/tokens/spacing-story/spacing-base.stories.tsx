@@ -66,6 +66,8 @@ const meta = preview
     ),
   });
 
+export default meta;
+
 /**
  * Spacing values used for padding, margins, and layout.
  */
