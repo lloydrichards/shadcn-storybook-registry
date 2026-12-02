@@ -1,4 +1,3 @@
-import preview from "@/.storybook/preview";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -10,6 +9,7 @@ import {
   SearchIcon,
 } from "lucide-react";
 import * as React from "react";
+import preview from "@/.storybook/preview";
 
 import { Button } from "@/bases/base/components/ui/button";
 import {
@@ -90,10 +90,10 @@ export const Default = meta.story({
 export const Orientation = meta.story({
   render: (args) => (
     <ButtonGroup {...args}>
-      <Button variant="outline" size="icon">
+      <Button variant="outline" size="icon" aria-label="Add item">
         <PlusIcon />
       </Button>
-      <Button variant="outline" size="icon">
+      <Button variant="outline" size="icon" aria-label="More actions">
         <MoreHorizontalIcon />
       </Button>
     </ButtonGroup>
@@ -163,7 +163,7 @@ export const Split = meta.story({
     <ButtonGroup>
       <Button variant="secondary">Button</Button>
       <ButtonGroupSeparator />
-      <Button size="icon" variant="secondary">
+      <Button size="icon" variant="secondary" aria-label="Add item">
         <PlusIcon />
       </Button>
     </ButtonGroup>
@@ -176,7 +176,7 @@ export const Split = meta.story({
 export const WithInput = meta.story({
   render: () => (
     <ButtonGroup>
-      <Input placeholder="Search..." />
+      <Input aria-label="Search query" placeholder="Search..." />
       <Button variant="outline" aria-label="Search">
         <SearchIcon />
       </Button>
@@ -195,13 +195,14 @@ export const WithInputGroup = meta.story({
       <TooltipProvider>
         <ButtonGroup className="[--radius:9999rem]">
           <ButtonGroup>
-            <Button variant="outline" size="icon">
+            <Button variant="outline" size="icon" aria-label="Add attachment">
               <PlusIcon />
             </Button>
           </ButtonGroup>
           <ButtonGroup>
             <InputGroup>
               <InputGroupInput
+                aria-label="Message"
                 placeholder={
                   voiceEnabled
                     ? "Record and send audio..."
@@ -217,6 +218,7 @@ export const WithInputGroup = meta.story({
                     size="icon-xs"
                     data-active={voiceEnabled}
                     className="data-[active=true]:bg-orange-100 data-[active=true]:text-orange-700 dark:data-[active=true]:bg-orange-800 dark:data-[active=true]:text-orange-100"
+                    aria-label="Voice mode"
                     aria-pressed={voiceEnabled}
                   >
                     <AudioLinesIcon />
@@ -241,6 +243,7 @@ export const WithDropdownMenu = meta.story({
       <Button variant="outline">Follow</Button>
       <DropdownMenu>
         <DropdownMenuTrigger
+          aria-label="Conversation actions"
           render={<Button variant="outline" className="!pl-2" />}
         >
           <ChevronDownIcon />
@@ -281,7 +284,9 @@ export const WithSelect = meta.story({
             value={currency}
             onValueChange={(nextValue) => setCurrency(nextValue ?? "$")}
           >
-            <SelectTrigger className="font-mono">{currency}</SelectTrigger>
+            <SelectTrigger aria-label="Currency" className="font-mono">
+              {currency}
+            </SelectTrigger>
             <SelectContent className="min-w-24">
               {CURRENCIES.map((currency) => (
                 <SelectItem key={currency.value} value={currency.value}>
@@ -293,7 +298,7 @@ export const WithSelect = meta.story({
               ))}
             </SelectContent>
           </Select>
-          <Input placeholder="10.00" pattern="[0-9]*" />
+          <Input aria-label="Amount" placeholder="10.00" inputMode="decimal" />
         </ButtonGroup>
         <ButtonGroup>
           <Button aria-label="Send" size="icon" variant="outline">
