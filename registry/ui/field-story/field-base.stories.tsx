@@ -106,9 +106,9 @@ export const WithTextarea = meta.story({
 export const WithSelect = meta.story({
   render: (args) => (
     <Field {...args}>
-      <FieldLabel>Department</FieldLabel>
+      <FieldLabel htmlFor="field-department">Department</FieldLabel>
       <Select>
-        <SelectTrigger>
+        <SelectTrigger id="field-department" aria-label="Department">
           <SelectValue placeholder="Choose department" />
         </SelectTrigger>
         <SelectContent>
