@@ -61,11 +61,11 @@ export const ShouldOpenClose = meta.story({
 
     await step("Open the alert dialog", async () => {
       await userEvent.click(trigger);
-      await expect(
-        await body.findByRole("alertdialog", {
-          name: "Are you absolutely sure?",
-        }),
-      ).toBeVisible();
+      await waitFor(() =>
+        expect(
+          body.getByRole("alertdialog", { name: "Are you absolutely sure?" }),
+        ).toBeVisible(),
+      );
     });
 
     await step("Cancel to dismiss the dialog and return focus", async () => {
