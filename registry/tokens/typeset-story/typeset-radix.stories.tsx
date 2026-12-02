@@ -112,6 +112,7 @@ export const Documentation = meta.story({
 
 /** Keep wide semantic tables readable with an opt-in horizontal scroller. */
 export const ResponsiveTable = meta.story({
+  parameters: { a11y: { test: "error" } },
   render: () => (
     <article className="typeset typeset-docs">
       <h2>Release compatibility</h2>
@@ -119,7 +120,12 @@ export const ResponsiveTable = meta.story({
         Wrap a wide table in <code>typeset-scroll</code> when preserving every
         column is more useful than allowing the cells to compress.
       </p>
-      <div className="typeset-scroll max-w-lg" data-testid="table-scroller">
+      <section
+        aria-label="Release compatibility"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to focus this region to scroll the table.
+        tabIndex={0}
+        className="typeset-scroll max-w-lg"
+      >
         <table>
           <thead>
             <tr>
@@ -134,21 +140,26 @@ export const ResponsiveTable = meta.story({
           <tbody>
             <tr>
               <td>Current</td>
-              <td>19.2</td>
-              <td>4.3</td>
-              <td>10.4</td>
+              <td>19</td>
+              <td>4</td>
+              <td>11</td>
               <td>Playwright</td>
-              <td>v3 JSON</td>
+              <td>v4 JSON</td>
             </tr>
           </tbody>
         </table>
-      </div>
+      </section>
     </article>
   ),
-  play: async ({ canvas }) => {
-    const scroller = canvas.getByTestId("table-scroller");
+  play: async ({ canvas, userEvent }) => {
+    const scroller = canvas.getByRole("region", {
+      name: "Release compatibility",
+    });
     await expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth);
     await expect(canvas.getByRole("table")).toBeVisible();
+
+    await userEvent.tab();
+    await expect(scroller).toHaveFocus();
   },
 });
 
