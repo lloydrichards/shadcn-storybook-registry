@@ -53,9 +53,9 @@ For React + Vite, use `@storybook/react-vite` in both config files and import
 your Vite app's CSS, such as `../src/index.css`. Keep the Tailwind PostCSS or
 Vite plugin active so Storybook generates the utilities.
 
-Add a path for the preview in `tsconfig.json`. The installed stories use this
-path to load your preview and its annotations. Keep the existing `@/*` mapping
-for application imports.
+Add the preview path to the TypeScript config that includes your installed
+stories. Use `tsconfig.app.json` in a standard React + Vite project and
+`tsconfig.json` in a Next.js project. Keep the existing application paths.
 
 ```json
 {
@@ -68,29 +68,33 @@ for application imports.
 }
 ```
 
-Ensure TypeScript and Storybook resolve the aliases in `components.json` to the
-same directories. If Vite does not resolve your `@/` alias, merge an explicit
-alias into `viteFinal` in `.storybook/main.ts`:
+For React + Vite, update `resolve.alias` in `vite.config.ts` too. Keep the
+existing plugins. Use an alias array with the preview rule before the general
+`@` rule. Storybook reads this Vite config, and Vite applies the first
+matching alias.
 
 ```typescript
 import { fileURLToPath } from "node:url";
-import { mergeConfig } from "vite";
 
-// Inside the Storybook config:
-viteFinal: async (config) =>
-  mergeConfig(config, {
-    resolve: {
-      alias: {
-        "@/.storybook/preview": fileURLToPath(
-          new URL("./preview.ts", import.meta.url),
-        ),
-        "@": fileURLToPath(new URL("../src", import.meta.url)),
-      },
+// Inside the Vite config:
+resolve: {
+  alias: [
+    {
+      find: "@/.storybook/preview",
+      replacement: fileURLToPath(
+        new URL("./.storybook/preview.ts", import.meta.url),
+      ),
     },
-  }),
+    {
+      find: "@",
+      replacement: fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  ],
+},
 ```
 
-For projects without `src/`, adjust the story glob, CSS import, and alias target to the project root.
+For projects without `src/`, adjust the story glob, CSS import, and application
+alias target to the project root.
 
 The a11y addon is optional for accessibility checks. To run `play` functions in
 CI, configure Storybook's [Vitest addon](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon)
@@ -136,8 +140,9 @@ browse available components and copy installation commands.
   check its Tailwind plugin and shadcn theme variables.
 - **`@/components` cannot be resolved:** Match Storybook's alias to TypeScript
   and `components.json`. Check the installed component path.
-- **`@/.storybook/preview` cannot be resolved:** Match the `tsconfig.json` path
-  to your preview file and restart Storybook.
+- **`@/.storybook/preview` cannot be resolved:** Check the TypeScript config
+  that includes your stories. In React + Vite, check that the preview alias
+  comes before `@` in `vite.config.ts`. Restart Storybook after changing aliases.
 - **Variants appear as `unknown` in docs:** This is tracked in
   [#28](https://github.com/lloydrichards/shadcn-storybook-registry/issues/28).
   Framework and version agnosticism is tracked separately in
