@@ -46,6 +46,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the alert dialog.
  */
@@ -53,7 +55,7 @@ export const Default = meta.story();
 
 export const ShouldOpenClose = meta.story({
   name: "when alert dialog trigger is pressed, should open the dialog and be able to close it",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, canvas, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 

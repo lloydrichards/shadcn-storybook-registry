@@ -33,6 +33,9 @@ const meta = preview.meta({
     </Alert>
   ),
 });
+
+export default meta;
+
 /**
  * The default form of the alert.
  */

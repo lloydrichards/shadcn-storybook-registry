@@ -20,6 +20,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the slider.
  */
@@ -46,7 +48,7 @@ export const Disabled = meta.story({
 
 /** Adjust the volume one step with the arrow keys. */
 export const KeyboardInteraction = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const slider = canvas.getByRole("slider");
     slider.focus();

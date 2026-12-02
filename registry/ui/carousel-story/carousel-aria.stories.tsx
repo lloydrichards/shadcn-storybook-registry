@@ -41,6 +41,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the carousel.
  */
@@ -72,7 +74,7 @@ export const Size = meta.story({
 
 export const ShouldNavigate = meta.story({
   name: "when clicking next/previous buttons, should navigate through slides",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, step }) => {
     const slides = await canvas.findAllByRole("group");
     expect(slides).toHaveLength(5);

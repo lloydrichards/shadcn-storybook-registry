@@ -110,6 +110,8 @@ const meta = preview.meta({
   render: () => <CalendarSingle />,
 });
 
+export default meta;
+
 /** Choose a date, multiple dates, or a range using the calendar grid. */
 export const Default = meta.story();
 
@@ -129,7 +131,7 @@ export const Disabled = meta.story({ render: () => <CalendarBookedDates /> });
 
 /** Move forward one month and return to the original calendar grid. */
 export const ShouldNavigateMonthsWhenClicked = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const navigationButton = (name: string) => {
       const button = canvas

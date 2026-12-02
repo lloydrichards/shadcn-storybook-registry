@@ -87,6 +87,8 @@ const meta = preview
     ),
   });
 
+export default meta;
+
 /**
  * Font family tokens for the design system.
  */

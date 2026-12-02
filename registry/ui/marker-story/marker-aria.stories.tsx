@@ -43,6 +43,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /**
  * The default marker for inline notes and status updates.
  */
@@ -175,7 +177,7 @@ export const Timeline = meta.story({
  * Verify interactive markers expose a button and respond to clicks.
  */
 export const ButtonInteraction = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   render: () => (
     <Marker render={(props) => <button type="button" {...props} />}>
       <MarkerIcon>
@@ -197,7 +199,7 @@ export const ButtonInteraction = meta.story({
  * Verify status markers keep progress text available to assistive tech.
  */
 export const StatusAnnounced = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   render: () => (
     <Marker role="status">
       <MarkerIcon>

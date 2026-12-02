@@ -169,6 +169,9 @@ const meta = preview.type<{ args: QuestionnaireStoryArgs }>().meta({
     );
   },
 });
+
+export default meta;
+
 /** Combines required and optional questions in one navigable flow. */
 export const Default = meta.story();
 
@@ -228,7 +231,7 @@ export const Submission = meta.story({
 /** Verifies validation, navigation, answer preservation, and submission. */
 export const ShouldValidateNavigateAndSubmit = meta.story({
   name: "when completing a questionnaire, should preserve and submit answers",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ args, canvas, step }) => {
     const nextButton = canvas.getByRole("button", { name: "Next" });
 
@@ -287,7 +290,7 @@ export const ShouldValidateNavigateAndSubmit = meta.story({
 /** Verifies keyboard selection and explicitly skipping an optional question. */
 export const ShouldSkipOptionalQuestion = meta.story({
   name: "when skipping an optional question, should submit no answer for it",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ args, canvas, step }) => {
     await step("answer the required first question", async () => {
       const firstQuestion = canvas.getByRole("group", {

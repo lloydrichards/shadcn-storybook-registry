@@ -95,6 +95,8 @@ const meta = preview.meta({
   argTypes: {},
 });
 
+export default meta;
+
 /**
  * The default form of the form.
  */
@@ -102,7 +104,7 @@ export const Default = meta.story();
 
 export const ShouldSucceedWhenValidInput = meta.story({
   name: "when typing a valid username, should not show an error message",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, step }) => {
     await step("Type a valid username", async () => {
       await userEvent.type(
@@ -126,7 +128,7 @@ export const ShouldSucceedWhenValidInput = meta.story({
 
 export const ShouldShowErrorWhenInvalidInput = meta.story({
   name: "when typing a short username, should show an error message",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, step }) => {
     await step("Type a short username", async () => {
       await userEvent.type(

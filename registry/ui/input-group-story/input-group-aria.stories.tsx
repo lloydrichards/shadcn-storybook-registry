@@ -57,6 +57,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /** Enter a search query in an input group. */
 export const Default = meta.story({
   render: (args) => (
@@ -454,7 +456,7 @@ export const WithButtonGroup = meta.story({
 /** Toggle a favorite without leaving the input group. */
 export const ToggleFavorite = meta.story({
   ...WithButtons.input,
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const button = canvas.getByRole("button", { name: "Favorite" });
     await userEvent.click(button);

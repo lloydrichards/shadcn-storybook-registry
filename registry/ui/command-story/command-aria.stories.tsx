@@ -81,12 +81,14 @@ const meta = preview.meta({
   render: () => <CommandInline />,
 });
 
+export default meta;
+
 /** Filter commands and navigate the results with the keyboard. */
 export const Default = meta.story();
 
 /** Typing narrows the command list and displays an empty state for unmatched text. */
 export const TypingInCombobox = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const input = canvas.getByPlaceholderText("Type a command or search...");
     await userEvent.type(input, "calendar");

@@ -123,6 +123,8 @@ const meta = preview.meta({
   render: () => <DatePickerSimple />,
 });
 
+export default meta;
+
 /** Choose a date from a calendar opened by a button. */
 export const Default = meta.story();
 
@@ -136,7 +138,7 @@ export const WithDropdowns = meta.story({
 
 /** Choose a day and return to the date field with Escape. */
 export const ShouldSelectDate = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, canvas }) => {
     const trigger = canvas.getByRole("button");
     const body = within(canvasElement.ownerDocument.body);

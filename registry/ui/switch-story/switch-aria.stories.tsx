@@ -24,6 +24,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /**
  * The default form of the switch.
  */
@@ -45,7 +47,7 @@ export const Disabled = meta.story({
 
 export const ShouldToggle = meta.story({
   name: "when clicking the switch, should toggle it on and off",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, step }) => {
     const switchBtn = await canvas.findByRole("switch");
 

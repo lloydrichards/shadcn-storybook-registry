@@ -41,6 +41,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /**
  * The default form of the toaster.
  */
@@ -48,7 +50,7 @@ export const Default = meta.story();
 
 export const ShouldShowToast = meta.story({
   name: "when clicking Show Toast button, should show a toast",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 
@@ -80,7 +82,7 @@ export const ShouldShowToast = meta.story({
 
 export const ShouldCloseToast = meta.story({
   name: "when clicking the close button, should close the toast",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 

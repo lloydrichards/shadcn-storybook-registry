@@ -34,6 +34,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the hover card.
  */
@@ -61,7 +63,7 @@ export const Instant = meta.story({
 export const ShouldShowOnHover = meta.story({
   ...Instant.input,
   name: "when hovering over trigger, should show hover card content",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 

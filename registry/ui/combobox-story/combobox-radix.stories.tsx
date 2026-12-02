@@ -47,6 +47,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /** Search the frameworks, with Nuxt.js unavailable for selection. */
 export const Default = meta.story();
 
@@ -133,7 +135,7 @@ export const Multiple = meta.story({ render: () => <MultipleExample /> });
 
 /** Searching narrows the suggestions and selecting an option updates the input. */
 export const ShouldSearchAndSelect = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
@@ -149,7 +151,7 @@ export const ShouldSearchAndSelect = meta.story({
 
 /** An unmatched search explains that there are no suggestions. */
 export const ShouldShowEmptyResults = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("combobox", {
       name: "Framework",
@@ -163,7 +165,7 @@ export const ShouldShowEmptyResults = meta.story({
 
 /** Arrow keys select a suggestion, and Escape dismisses the reopened list. */
 export const ShouldNavigateWithKeyboard = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("combobox", {
       name: "Framework",
@@ -182,7 +184,7 @@ export const ShouldNavigateWithKeyboard = meta.story({
 /** Clearing removes the selected value and returns the input to its placeholder. */
 export const ShouldClearSelection = meta.story({
   ...WithClear.input,
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByRole("combobox", { name: "Framework" });
@@ -197,7 +199,7 @@ export const ShouldClearSelection = meta.story({
 /** Multiple selection adds a chip, and its remove button removes only that value. */
 export const ShouldAddAndRemoveSelection = meta.story({
   ...Multiple.input,
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);

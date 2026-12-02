@@ -264,6 +264,8 @@ const meta = preview.meta({
   render: () => <ButtonGroupBasic />,
 });
 
+export default meta;
+
 /** Group related controls into a single row or column. */
 export const Default = meta.story();
 
@@ -339,7 +341,7 @@ export const WithPopover = meta.story({
 /** Verify that voice mode disables text entry and can be switched off. */
 export const ShouldToggleVoiceInput = meta.story({
   ...WithInputGroup.input,
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const toggle = canvas.getByRole("button", { name: "Voice mode" });
     const input = canvas.getByRole("textbox", { name: "Message" });

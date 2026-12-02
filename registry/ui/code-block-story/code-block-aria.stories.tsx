@@ -48,6 +48,9 @@ const meta = preview.meta({
     </CodeBlock>
   ),
 });
+
+export default meta;
+
 /** Show a plain code snippet with a title and copy action. */
 export const Default = meta.story();
 
@@ -264,7 +267,7 @@ export const NarrowScreen = meta.story({
 
 /** Copy exact source text and announce success after the clipboard write resolves. */
 export const ShouldCopySource = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const clipboard =

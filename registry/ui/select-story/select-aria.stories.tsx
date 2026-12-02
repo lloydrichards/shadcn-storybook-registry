@@ -66,6 +66,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the select.
  */
@@ -73,7 +75,7 @@ export const Default = meta.story();
 
 /** Choose an option with the keyboard and check its selection after reopening. */
 export const ShouldSelectOption = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     const trigger = canvas.getByRole("button", { name: /produce/i });

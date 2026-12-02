@@ -26,6 +26,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the toggle.
  */
@@ -87,7 +89,7 @@ export const Disabled = meta.story({
 
 /** Press Space to toggle bold on and off. */
 export const KeyboardInteraction = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const toggle = canvas.getByRole("button", { name: "Toggle bold" });
     toggle.focus();

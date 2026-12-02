@@ -72,6 +72,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 function FileAttachment({
   name = "sales-dashboard.pdf",
   description = "PDF · 2.4 MB",
@@ -307,7 +309,7 @@ export const Trigger = meta.story({
  * Verify attachment actions are independently clickable.
  */
 export const ActionInteraction = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   render: () => <FileAttachment actionLabel="Remove sales-dashboard.pdf" />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -324,7 +326,7 @@ export const ActionInteraction = meta.story({
  * Verify triggers and actions remain separate interactive controls.
  */
 export const TriggerInteraction = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   render: () => (
     <Attachment>
       <AttachmentMedia>

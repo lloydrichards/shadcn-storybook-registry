@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry/ui/label-story/label-radix.stories.tsx",
-      "content": "import preview from \"@/.storybook/preview\";\n\nimport { Label } from \"@/components/ui/label\";\n\n/**\n * Renders an accessible label associated with controls.\n */\nconst meta = preview.meta({\n  id: \"ui-radix-label\",\n  title: \"ui/Label\",\n  component: Label,\n  tags: [\"autodocs\"],\n  argTypes: {\n    children: {\n      control: { type: \"text\" },\n    },\n  },\n  args: {\n    children: \"Your email address\",\n    htmlFor: \"email\",\n  },\n});\n\n/**\n * The default form of the label.\n */\nexport const Default = meta.story();\n",
+      "content": "import preview from \"@/.storybook/preview\";\n\nimport { Label } from \"@/components/ui/label\";\n\n/**\n * Renders an accessible label associated with controls.\n */\nconst meta = preview.meta({\n  id: \"ui-radix-label\",\n  title: \"ui/Label\",\n  component: Label,\n  tags: [\"autodocs\"],\n  argTypes: {\n    children: {\n      control: { type: \"text\" },\n    },\n  },\n  args: {\n    children: \"Your email address\",\n    htmlFor: \"email\",\n  },\n});\n\nexport default meta;\n\n/**\n * The default form of the label.\n */\nexport const Default = meta.story();\n",
       "type": "registry:component",
       "target": "@ui/label.stories.tsx"
     }

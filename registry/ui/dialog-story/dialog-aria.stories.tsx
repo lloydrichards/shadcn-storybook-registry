@@ -48,6 +48,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the dialog.
  */
@@ -55,7 +57,7 @@ export const Default = meta.story();
 
 export const ShouldOpenCloseWithContinue = meta.story({
   name: "when clicking Continue button, should close the dialog",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 
@@ -82,7 +84,7 @@ export const ShouldOpenCloseWithContinue = meta.story({
 
 export const ShouldOpenCloseWithCancel = meta.story({
   name: "when clicking Cancel button, should close the dialog",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 
@@ -109,7 +111,7 @@ export const ShouldOpenCloseWithCancel = meta.story({
 
 export const ShouldOpenCloseCross = meta.story({
   name: "when clicking Close icon, should close the dialog",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 

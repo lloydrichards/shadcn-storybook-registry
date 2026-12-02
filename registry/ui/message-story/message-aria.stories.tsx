@@ -65,6 +65,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 function AvatarSlot() {
   return (
     <MessageAvatar>
@@ -270,7 +272,7 @@ export const WithStatus = meta.story({
  * Verify copy actions in the message footer are clickable.
  */
 export const CopyAction = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   render: () => (
     <Message>
       <MessageContent>
@@ -298,7 +300,7 @@ export const CopyAction = meta.story({
  * Verify retry actions in failed messages are clickable.
  */
 export const RetryAction = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   render: () => (
     <Message>
       <MessageContent>

@@ -33,6 +33,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /**
  * The default form of the radio group.
  */
@@ -40,7 +42,7 @@ export const Default = meta.story();
 
 export const ShouldToggleRadio = meta.story({
   name: "when clicking on a radio button, it should toggle its state",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, step }) => {
     const radios = await canvas.findAllByRole("radio");
     expect(radios).toHaveLength(3);

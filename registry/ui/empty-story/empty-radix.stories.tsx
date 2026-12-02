@@ -41,6 +41,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default empty state with icon media and actions.
  */

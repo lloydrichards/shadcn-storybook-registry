@@ -56,6 +56,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /**
  * Field with Input component for text input.
  */

@@ -55,6 +55,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /** Show completed work and let readers expand a tool result. */
 export const Default = meta.story();
 
@@ -135,7 +137,7 @@ export const NestedSteps = meta.story({
 
 /** Open a result by pointer and close it with the keyboard. */
 export const ShouldExpandToolOutput = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("button", {
       name: "Ran the component tests",
@@ -157,7 +159,7 @@ export const ShouldExpandToolOutput = meta.story({
 /** Reach nested steps with Tab and toggle each level with Enter or Space. */
 export const ShouldNavigateNestedSteps = meta.story({
   ...NestedSteps.input,
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const summary = canvas.getByRole("button", {
       name: "Investigated the failing build 2 steps",

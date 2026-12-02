@@ -30,6 +30,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the checkbox.
  */
@@ -47,7 +49,7 @@ export const Disabled = meta.story({
 
 export const ShouldToggleCheck = meta.story({
   name: "when the checkbox is clicked, should toggle between checked and not checked",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const checkbox = await canvas.getByRole("checkbox", {
