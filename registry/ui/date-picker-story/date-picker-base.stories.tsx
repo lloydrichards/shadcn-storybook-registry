@@ -29,6 +29,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * Combination of the calendar and a button that opens a popover.
  */
@@ -79,7 +81,7 @@ export const WithPopover = meta.story({
 export const ShouldOpenPopover = meta.story({
   ...WithPopover.input,
   name: "when clicking the button, should open the popover to select a date",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement.ownerDocument.body);
     await step("Open the popover", async () => {
@@ -198,7 +200,7 @@ export const WithInput = meta.story({
 export const ShouldEnterTextDate = meta.story({
   ...WithInput.input,
   name: "when typing a valid date, should update the input and close the calendar",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement.ownerDocument.body);
     const input = await canvas.findByRole("textbox", {
@@ -306,7 +308,7 @@ export const WithDateTime = meta.story({
 export const ShouldOpenCalendar = meta.story({
   ...WithDateTime.input,
   name: "when clicking the date button, should open the calendar to select a date",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement.ownerDocument.body);
 

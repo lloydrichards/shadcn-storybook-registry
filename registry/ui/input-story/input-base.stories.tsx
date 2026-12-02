@@ -25,6 +25,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the input field.
  */
@@ -80,7 +82,7 @@ export const WithButton = meta.story({
 
 export const ShouldEnterText = meta.story({
   name: "when user enters text, should see it in the input field",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas, step }) => {
     const input = await canvas.findByPlaceholderText(/email/i);
     const mockedInput = "mocked@shadcn.com";

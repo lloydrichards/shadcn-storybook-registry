@@ -39,6 +39,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default spinner with payment processing example.
  */

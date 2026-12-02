@@ -66,6 +66,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 function BubbleExample({
   children,
   ...props
@@ -313,7 +315,7 @@ export const PopoverBubble = meta.story({
  * Verify quick-reply bubbles expose a clickable button.
  */
 export const ButtonInteraction = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   args: {
     variant: "muted",
   },
@@ -337,7 +339,7 @@ export const ButtonInteraction = meta.story({
  * Verify collapsible bubble content can be expanded.
  */
 export const CollapsibleExpanded = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   args: {
     variant: "secondary",
   },
@@ -370,7 +372,7 @@ export const CollapsibleExpanded = meta.story({
  * Verify interactive reaction buttons have accessible labels.
  */
 export const AccessibleReactions = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   args: {
     variant: "secondary",
   },

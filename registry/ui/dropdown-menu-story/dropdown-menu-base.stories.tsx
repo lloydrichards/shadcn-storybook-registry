@@ -50,6 +50,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the dropdown menu.
  */
@@ -166,7 +168,7 @@ export const WithCheckboxes = meta.story({
 
 export const ShouldOpenClose = meta.story({
   name: "when clicking an item, should close the dropdown menu",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const body = within(canvasElement.ownerDocument.body);
 

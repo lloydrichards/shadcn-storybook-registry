@@ -2,7 +2,13 @@ import { expect, userEvent, within } from "storybook/test";
 import preview from "@/.storybook/preview";
 import { PaymentsTable } from "./payments-table";
 
-/** Compose the Table primitive with TanStack Table v9 to sort, filter, paginate, and select local payments. */
+/**
+ * Compose the shadcn Table with TanStack Table v9 when a list needs sorting,
+ * filtering, pagination, or row selection. Install `@storybook/data-table-story`
+ * to get the `PaymentsTable` component and its column definitions.
+ *
+ * @summary Browse, filter, sort, and select rows of payments.
+ */
 const meta = preview.meta({
   id: "ui-base-datatable",
   title: "ui/DataTable",
@@ -18,6 +24,9 @@ const meta = preview.meta({
     ),
   ],
 });
+
+export default meta;
+
 /** Browse six deterministic payments with three rows per page. */
 export const Default = meta.story();
 
@@ -40,7 +49,7 @@ export const NarrowScreen = meta.story({
 
 /** Sorting changes the visible row order in both directions. */
 export const ShouldSortPayments = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const table = canvas.getByRole("table", { name: "Recent payments" });
     const firstRow = () => within(table).getAllByRole("row")[1];
@@ -60,7 +69,7 @@ export const ShouldSortPayments = meta.story({
 
 /** Filtering searches the full dataset, handles no matches, and restores rows when cleared. */
 export const ShouldFilterPayments = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const filter = canvas.getByRole("textbox", {
       name: "Filter payments by email",
@@ -86,7 +95,7 @@ export const ShouldFilterPayments = meta.story({
 
 /** Pagination replaces the visible rows and disables navigation at either boundary. */
 export const ShouldPaginatePayments = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole("button", { name: "Previous" }),
@@ -110,7 +119,7 @@ export const ShouldPaginatePayments = meta.story({
 
 /** Select a row or the current page while preserving selections across pagination. */
 export const ShouldSelectPayments = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const row = canvas.getByRole("checkbox", {
       name: "Select payment for dana@example.com",

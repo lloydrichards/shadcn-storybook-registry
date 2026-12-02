@@ -73,6 +73,8 @@ const meta = preview
     ),
   });
 
+export default meta;
+
 /**
  * Functional color tokens are used to define the core colors of the design system.
  * These colors are used throughout the application for backgrounds, text, borders, etc.

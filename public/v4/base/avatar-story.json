@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry/ui/avatar-story/avatar-base.stories.tsx",
-      "content": "import preview from \"@/.storybook/preview\";\n\nimport {\n  Avatar,\n  AvatarFallback,\n  AvatarImage,\n} from \"@/components/ui/avatar\";\n\n/**\n * An image element with a fallback for representing the user.\n */\nconst meta = preview.meta({\n  id: \"ui-base-avatar\",\n  title: \"ui/Avatar\",\n  component: Avatar,\n  tags: [\"autodocs\"],\n  argTypes: {},\n  render: (args) => (\n    <Avatar {...args}>\n      <AvatarImage src=\"https://github.com/shadcn.png\" />\n      <AvatarFallback>CN</AvatarFallback>\n    </Avatar>\n  ),\n  parameters: {\n    layout: \"centered\",\n  },\n});\n\n/**\n * The default form of the avatar.\n */\nexport const Default = meta.story();\n",
+      "content": "import preview from \"@/.storybook/preview\";\n\nimport {\n  Avatar,\n  AvatarFallback,\n  AvatarImage,\n} from \"@/components/ui/avatar\";\n\n/**\n * An image element with a fallback for representing the user.\n */\nconst meta = preview.meta({\n  id: \"ui-base-avatar\",\n  title: \"ui/Avatar\",\n  component: Avatar,\n  tags: [\"autodocs\"],\n  argTypes: {},\n  render: (args) => (\n    <Avatar {...args}>\n      <AvatarImage src=\"https://github.com/shadcn.png\" />\n      <AvatarFallback>CN</AvatarFallback>\n    </Avatar>\n  ),\n  parameters: {\n    layout: \"centered\",\n  },\n});\n\nexport default meta;\n\n/**\n * The default form of the avatar.\n */\nexport const Default = meta.story();\n",
       "type": "registry:component",
       "target": "@ui/avatar.stories.tsx"
     }

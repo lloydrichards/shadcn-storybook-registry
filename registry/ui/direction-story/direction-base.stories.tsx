@@ -49,6 +49,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /** Read and navigate tabs from left to right. */
 export const Default = meta.story();
 
@@ -59,7 +61,7 @@ export const RightToLeft = meta.story({
 
 /** Move between tabs with the arrow key that follows the reading direction. */
 export const ShouldNavigateLeftToRight = meta.story({
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const account = canvas.getByRole("tab", { name: "Account" });
     const security = canvas.getByRole("tab", { name: "Security" });
@@ -81,7 +83,7 @@ export const ShouldNavigateLeftToRight = meta.story({
 /** Keep keyboard navigation aligned with the reversed visual tab order. */
 export const ShouldNavigateRightToLeft = meta.story({
   args: { direction: "rtl" },
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvas }) => {
     const account = canvas.getByRole("tab", { name: "Account" });
     const security = canvas.getByRole("tab", { name: "Security" });

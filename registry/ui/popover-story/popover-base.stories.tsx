@@ -28,6 +28,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * The default form of the popover.
  */
@@ -35,7 +37,7 @@ export const Default = meta.story();
 
 export const ShouldOpenClose = meta.story({
   name: "when clicking the trigger, should open and close the popover",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
 

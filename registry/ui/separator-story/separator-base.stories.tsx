@@ -13,6 +13,8 @@ const meta = preview.meta({
   argTypes: {},
 });
 
+export default meta;
+
 /**
  * The default horizontal separator between vertical items.
  */

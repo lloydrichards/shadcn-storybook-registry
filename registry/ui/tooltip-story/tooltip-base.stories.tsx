@@ -49,6 +49,8 @@ const meta = preview.meta({
   ),
 });
 
+export default meta;
+
 /**
  * The default form of the tooltip.
  */
@@ -83,7 +85,7 @@ export const Right = meta.story({
 
 export const ShouldShowOnHover = meta.story({
   name: "when hovering over trigger, should show hover tooltip content",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   play: async ({ canvasElement, step }) => {
     const canvasBody = within(canvasElement.ownerDocument.body);
     const triggerBtn = await canvasBody.findByRole("button", { name: /add/i });

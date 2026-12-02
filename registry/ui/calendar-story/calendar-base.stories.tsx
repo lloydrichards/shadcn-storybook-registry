@@ -43,6 +43,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 const onSelect = action("onDayClick");
 const singleSelection = {
   mode: "single",
@@ -109,7 +111,7 @@ export const MultipleMonths = meta.story({
 
 export const ShouldNavigateMonthsWhenClicked = meta.story({
   name: "when using the calendar navigation, should change months",
-  tags: ["!dev", "!autodocs"],
+  tags: ["!dev", "!autodocs", "!manifest"],
   args: {
     ...singleSelection,
     defaultMonth: new Date(2000, 8),

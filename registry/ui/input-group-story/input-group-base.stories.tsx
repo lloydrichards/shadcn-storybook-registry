@@ -66,6 +66,8 @@ const meta = preview.meta({
   },
 });
 
+export default meta;
+
 /**
  * Input groups with icon addons for visual enhancement.
  */
