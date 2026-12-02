@@ -358,6 +358,11 @@
           "path": "registry/ui/data-table-story/data-table-aria.stories.tsx",
           "type": "registry:component",
           "target": "@ui/data-table.stories.tsx"
+        },
+        {
+          "path": "registry/ui/data-table-story/payments-table-aria.tsx",
+          "type": "registry:component",
+          "target": "@ui/payments-table-aria.tsx"
         }
       ]
     },
@@ -518,6 +523,11 @@
           "path": "registry/ui/form-story/form-react-hook-aria.stories.tsx",
           "type": "registry:component",
           "target": "@ui/form-react-hook.stories.tsx"
+        },
+        {
+          "path": "registry/ui/form-story/form-react-hook-example-aria.tsx",
+          "type": "registry:component",
+          "target": "@ui/form-react-hook-example-aria.tsx"
         }
       ]
     },
@@ -535,6 +545,11 @@
           "path": "registry/ui/form-story/form-tanstack-aria.stories.tsx",
           "type": "registry:component",
           "target": "@ui/form-tanstack.stories.tsx"
+        },
+        {
+          "path": "registry/ui/form-story/form-tanstack-example-aria.tsx",
+          "type": "registry:component",
+          "target": "@ui/form-tanstack-example-aria.tsx"
         }
       ]
     },
@@ -1470,6 +1485,11 @@
           "target": "@ui/data-table.stories.tsx"
         },
         {
+          "path": "registry/ui/data-table-story/payments-table-aria.tsx",
+          "type": "registry:component",
+          "target": "@ui/payments-table-aria.tsx"
+        },
+        {
           "path": "registry/ui/date-picker-story/date-picker-aria.stories.tsx",
           "type": "registry:component",
           "target": "@ui/date-picker.stories.tsx"
@@ -1510,9 +1530,19 @@
           "target": "@ui/form-react-hook.stories.tsx"
         },
         {
+          "path": "registry/ui/form-story/form-react-hook-example-aria.tsx",
+          "type": "registry:component",
+          "target": "@ui/form-react-hook-example-aria.tsx"
+        },
+        {
           "path": "registry/ui/form-story/form-tanstack-aria.stories.tsx",
           "type": "registry:component",
           "target": "@ui/form-tanstack.stories.tsx"
+        },
+        {
+          "path": "registry/ui/form-story/form-tanstack-example-aria.tsx",
+          "type": "registry:component",
+          "target": "@ui/form-tanstack-example-aria.tsx"
         },
         {
           "path": "registry/ui/hover-card-story/hover-card-aria.stories.tsx",
