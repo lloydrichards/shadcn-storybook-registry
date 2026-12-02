@@ -1,6 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { Button } from "@/bases/base/components/ui/button";
 import { Calendar } from "@/bases/base/components/ui/calendar";
@@ -19,7 +18,7 @@ import { action } from "storybook/actions";
  * A window overlaid on either the primary window or another dialog window,
  * rendering the content underneath inert.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-datepicker",
   title: "ui/DatePicker",
   component: Calendar,
@@ -28,16 +27,12 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Calendar>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Combination of the calendar and a button that opens a popover.
  */
-export const WithPopover: Story = {
+export const WithPopover = meta.story({
   args: {
     captionLayout: "dropdown",
   },
@@ -79,10 +74,10 @@ export const WithPopover: Story = {
       </div>
     );
   },
-};
+});
 
-export const ShouldOpenPopover: Story = {
-  ...WithPopover,
+export const ShouldOpenPopover = meta.story({
+  ...WithPopover.input,
   name: "when clicking the button, should open the popover to select a date",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -104,7 +99,7 @@ export const ShouldOpenPopover: Story = {
       await userEvent.click(dateButtons[0]);
     });
   },
-};
+});
 
 const formatDate = (date: Date | undefined) => {
   return date
@@ -122,7 +117,7 @@ const isValidDate = (date: Date | undefined) =>
 /**
  * Combination of the calendar and an input field that allows typing a date.
  */
-export const WithInput: Story = {
+export const WithInput = meta.story({
   args: {
     captionLayout: "dropdown",
   },
@@ -198,10 +193,10 @@ export const WithInput: Story = {
       </div>
     );
   },
-};
+});
 
-export const ShouldEnterTextDate: Story = {
-  ...WithInput,
+export const ShouldEnterTextDate = meta.story({
+  ...WithInput.input,
   name: "when typing a valid date, should update the input and close the calendar",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -230,12 +225,12 @@ export const ShouldEnterTextDate: Story = {
       );
     });
   },
-};
+});
 
 /**
  * Combination of the calendar and an input field that allows changing the time.
  */
-export const WithDateTime: Story = {
+export const WithDateTime = meta.story({
   args: {
     captionLayout: "dropdown",
   },
@@ -306,10 +301,10 @@ export const WithDateTime: Story = {
       </div>
     );
   },
-};
+});
 
-export const ShouldOpenCalendar: Story = {
-  ...WithDateTime,
+export const ShouldOpenCalendar = meta.story({
+  ...WithDateTime.input,
   name: "when clicking the date button, should open the calendar to select a date",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -334,4 +329,4 @@ export const ShouldOpenCalendar: Story = {
       await userEvent.type(timeInput, "1");
     });
   },
-};
+});

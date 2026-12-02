@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import {
   columnFilteringFeature,
   createColumnHelper,
@@ -215,7 +215,7 @@ function PaymentsTable({
 }
 
 /** Compose the Table primitive with TanStack Table v9 to sort, filter, paginate, and select local payments. */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-datatable",
   title: "ui/DataTable",
   component: PaymentsTable,
@@ -229,22 +229,18 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof PaymentsTable>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
+});
 /** Browse six deterministic payments with three rows per page. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Show a clear message when the data source contains no payments. */
-export const Empty: Story = { args: { data: [] } };
+export const Empty = meta.story({ args: { data: [] } });
 
 /** Keep the table structure visible while payments are loading. */
-export const Loading: Story = { args: { data: [], loading: true } };
+export const Loading = meta.story({ args: { data: [], loading: true } });
 
 /** Keep all columns available through horizontal scrolling on narrow screens. */
-export const NarrowScreen: Story = {
+export const NarrowScreen = meta.story({
   decorators: [
     (Story) => (
       <div className="w-[320px] max-w-full">
@@ -252,10 +248,10 @@ export const NarrowScreen: Story = {
       </div>
     ),
   ],
-};
+});
 
 /** Sorting changes the visible row order in both directions. */
-export const ShouldSortPayments: Story = {
+export const ShouldSortPayments = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const table = canvas.getByRole("grid", { name: "Recent payments" });
@@ -272,10 +268,10 @@ export const ShouldSortPayments: Story = {
       canvas.getByRole("columnheader", { name: /Email/ }),
     ).toHaveAttribute("aria-sort", "descending");
   },
-};
+});
 
 /** Filtering searches the full dataset, handles no matches, and restores rows when cleared. */
-export const ShouldFilterPayments: Story = {
+export const ShouldFilterPayments = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const filter = canvas.getByRole("textbox", {
@@ -298,10 +294,10 @@ export const ShouldFilterPayments: Story = {
     ).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Next" })).toBeEnabled();
   },
-};
+});
 
 /** Pagination replaces the visible rows and disables navigation at either boundary. */
-export const ShouldPaginatePayments: Story = {
+export const ShouldPaginatePayments = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     await expect(
@@ -322,10 +318,10 @@ export const ShouldPaginatePayments: Story = {
     ).toBeVisible();
     await expect(canvas.getByText("Page 1 of 2")).toBeVisible();
   },
-};
+});
 
 /** Select a row or the current page while preserving selections across pagination. */
-export const ShouldSelectPayments: Story = {
+export const ShouldSelectPayments = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const row = canvas.getByRole("checkbox", {
@@ -360,4 +356,4 @@ export const ShouldSelectPayments: Story = {
     );
     await expect(canvas.getByText("0 of 6 payments selected")).toBeVisible();
   },
-};
+});

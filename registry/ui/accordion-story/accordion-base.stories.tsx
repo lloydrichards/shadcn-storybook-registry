@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import {
@@ -13,7 +12,7 @@ import {
  * A vertically stacked set of interactive headings that each reveal a section
  * of content.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-accordion",
   title: "ui/Accordion",
   component: Accordion,
@@ -54,18 +53,14 @@ const meta = {
       </AccordionItem>
     </Accordion>
   ),
-} satisfies Meta<typeof Accordion>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default behavior of the accordion allows only one item to be open.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldOnlyOpenOneWhenSingleType: Story = {
+export const ShouldOnlyOpenOneWhenSingleType = meta.story({
   name: "when accordions are clicked, should open only one item at a time",
   args: {
     multiple: false,
@@ -93,9 +88,9 @@ export const ShouldOnlyOpenOneWhenSingleType: Story = {
       expect(expandedCount()).toBe(0);
     });
   },
-};
+});
 
-export const ShouldOpenAllWhenMultipleType: Story = {
+export const ShouldOpenAllWhenMultipleType = meta.story({
   name: "when accordions are clicked, should open all items one at a time",
   args: {
     multiple: true,
@@ -131,4 +126,4 @@ export const ShouldOpenAllWhenMultipleType: Story = {
       expect(expandedCount()).toBe(0);
     });
   },
-};
+});

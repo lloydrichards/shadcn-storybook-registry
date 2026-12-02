@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   Command,
@@ -15,7 +14,7 @@ import { expect, userEvent, within } from "storybook/test";
 /**
  * Fast, composable, unstyled command menu for React.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-command",
   title: "ui/Command",
   component: Command,
@@ -46,18 +45,14 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Command>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the command.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const TypingInCombobox: Story = {
+export const TypingInCombobox = meta.story({
   name: "when typing into the combobox, should filter results",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
@@ -84,4 +79,4 @@ export const TypingInCombobox: Story = {
     expect(canvas.queryAllByRole("option", { hidden: false })).toHaveLength(0);
     expect(canvas.getByText(/no results/i)).toBeVisible();
   },
-};
+});

@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { Bold, Italic, Underline } from "lucide-react";
 
 import {
@@ -10,7 +9,7 @@ import {
 /**
  * A set of two-state buttons that can be toggled on or off.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-togglegroup",
   title: "ui/ToggleGroup",
   component: ToggleGroup,
@@ -43,62 +42,58 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof ToggleGroup>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the toggle group.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `outline` variant to emphasizing the individuality of each button
  * while keeping them visually cohesive.
  */
-export const Outline: Story = {
+export const Outline = meta.story({
   args: {
     variant: "outline",
   },
-};
+});
 
 /**
  * Use the `single` type to create exclusive selection within the button
  * group, allowing only one button to be active at a time.
  */
-export const Single: Story = {
+export const Single = meta.story({
   args: {
     multiple: false,
   },
-};
+});
 
 /**
  * Use the `sm` size for a compact version of the button group, featuring
  * smaller buttons for spaces with limited real estate.
  */
-export const Small: Story = {
+export const Small = meta.story({
   args: {
     size: "sm",
   },
-};
+});
 
 /**
  * Use the `lg` size for a more prominent version of the button group, featuring
  * larger buttons for emphasis.
  */
-export const Large: Story = {
+export const Large = meta.story({
   args: {
     size: "lg",
   },
-};
+});
 
 /**
  * Add the `disabled` prop to a button to prevent interactions.
  */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
   },
-};
+});

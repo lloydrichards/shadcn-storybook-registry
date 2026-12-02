@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   ResizableHandle,
@@ -9,7 +9,7 @@ import { expect, fn, userEvent, waitFor } from "storybook/test";
 /**
  * Accessible resizable panel groups and layouts with keyboard support.
  */
-const meta: Meta<typeof ResizablePanelGroup> = {
+const meta = preview.meta({
   id: "ui-aria-resizablepanelgroup",
   title: "ui/ResizablePanelGroup",
   component: ResizablePanelGroup,
@@ -49,19 +49,15 @@ const meta: Meta<typeof ResizablePanelGroup> = {
       </ResizablePanel>
     </ResizablePanelGroup>
   ),
-} satisfies Meta<typeof ResizablePanelGroup>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the resizable panel group.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Resize the first panel with the keyboard. */
-export const KeyboardResize: Story = {
+export const KeyboardResize = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const [handle] = canvas.getAllByRole("separator");
@@ -74,4 +70,4 @@ export const KeyboardResize: Story = {
       ),
     );
   },
-};
+});

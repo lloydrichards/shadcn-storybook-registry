@@ -1,6 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor } from "storybook/test";
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { Label } from "@/bases/base/components/ui/label";
 import {
@@ -12,7 +11,7 @@ import {
  * A set of checkable buttons—known as radio buttons—where no more than one of
  * the buttons can be checked at a time.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-radiogroup",
   title: "ui/RadioGroup",
   component: RadioGroup,
@@ -32,18 +31,14 @@ const meta = {
       <Label htmlFor="r3">Compact</Label>
     </RadioGroup>
   ),
-} satisfies Meta<typeof RadioGroup>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the radio group.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldToggleRadio: Story = {
+export const ShouldToggleRadio = meta.story({
   name: "when clicking on a radio button, it should toggle its state",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, step }) => {
@@ -62,4 +57,4 @@ export const ShouldToggleRadio: Story = {
       await waitFor(() => expect(radios[0]).not.toBeChecked());
     });
   },
-};
+});

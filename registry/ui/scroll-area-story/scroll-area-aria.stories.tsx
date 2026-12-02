@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import { ScrollArea } from "@/bases/aria/components/ui/scroll-area";
 
 /**
  * Augments native scroll functionality for custom, cross-browser styling.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-scrollarea",
   title: "ui/ScrollArea",
   component: ScrollArea,
@@ -23,13 +23,9 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof ScrollArea>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the scroll area.
  */
-export const Default: Story = {};
+export const Default = meta.story();

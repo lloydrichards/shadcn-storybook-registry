@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
@@ -20,7 +20,7 @@ import {
 const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
 
 /** Search a list of suggestions and select one or more values. Both registry variants use the Base UI combobox primitive. */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-combobox",
   title: "ui/Combobox",
   component: Combobox,
@@ -45,19 +45,16 @@ const meta = {
       </ComboboxContent>
     </Combobox>
   ),
-} satisfies Meta<typeof Combobox>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Search the frameworks, with Nuxt.js unavailable for selection. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Disable the combobox when the selection cannot be changed. */
-export const Disabled: Story = { args: { disabled: true } };
+export const Disabled = meta.story({ args: { disabled: true } });
 
 /** Start with a selection and let the user clear it. */
-export const WithClear: Story = {
+export const WithClear = meta.story({
   render: () => (
     <Combobox items={frameworks} defaultValue="Next.js">
       <ComboboxInput
@@ -85,7 +82,7 @@ export const WithClear: Story = {
       </ComboboxContent>
     </Combobox>
   ),
-};
+});
 
 function MultipleExample() {
   const [value, setValue] = useState<string[]>(["Next.js"]);
@@ -132,10 +129,10 @@ function MultipleExample() {
 }
 
 /** Select several frameworks and remove individual selections with their chip buttons. */
-export const Multiple: Story = { render: () => <MultipleExample /> };
+export const Multiple = meta.story({ render: () => <MultipleExample /> });
 
 /** Searching narrows the suggestions and selecting an option updates the input. */
-export const ShouldSearchAndSelect: Story = {
+export const ShouldSearchAndSelect = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -148,10 +145,10 @@ export const ShouldSearchAndSelect: Story = {
     await expect(input).toHaveValue("SvelteKit");
     await expect(input).toHaveAttribute("aria-expanded", "false");
   },
-};
+});
 
 /** An unmatched search explains that there are no suggestions. */
-export const ShouldShowEmptyResults: Story = {
+export const ShouldShowEmptyResults = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("combobox", {
@@ -162,10 +159,10 @@ export const ShouldShowEmptyResults: Story = {
     await expect(await body.findByText("No frameworks found.")).toBeVisible();
     await expect(body.queryByRole("option")).not.toBeInTheDocument();
   },
-};
+});
 
 /** Arrow keys select a suggestion, and Escape dismisses the reopened list. */
-export const ShouldNavigateWithKeyboard: Story = {
+export const ShouldNavigateWithKeyboard = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("combobox", {
@@ -180,11 +177,11 @@ export const ShouldNavigateWithKeyboard: Story = {
     await expect(input).toHaveAttribute("aria-expanded", "false");
     await expect(input).toHaveValue("Next.js");
   },
-};
+});
 
 /** Clearing removes the selected value and returns the input to its placeholder. */
-export const ShouldClearSelection: Story = {
-  ...WithClear,
+export const ShouldClearSelection = meta.story({
+  ...WithClear.input,
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -195,11 +192,11 @@ export const ShouldClearSelection: Story = {
     );
     await expect(input).toHaveValue("");
   },
-};
+});
 
 /** Multiple selection adds a chip, and its remove button removes only that value. */
-export const ShouldAddAndRemoveSelection: Story = {
-  ...Multiple,
+export const ShouldAddAndRemoveSelection = meta.story({
+  ...Multiple.input,
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -222,4 +219,4 @@ export const ShouldAddAndRemoveSelection: Story = {
     );
     await expect(canvas.getByText("Next.js")).toBeVisible();
   },
-};
+});

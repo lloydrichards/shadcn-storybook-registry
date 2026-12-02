@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { ArrowUpIcon } from "lucide-react";
 
 import { Badge } from "@/bases/radix/components/ui/badge";
@@ -29,7 +29,7 @@ import { Spinner } from "@/bases/radix/components/ui/spinner";
 /**
  * An indicator that can be used to show a loading state.
  */
-const meta: Meta<typeof Spinner> = {
+const meta = preview.meta({
   id: "ui-radix-spinner",
   title: "ui/Spinner",
   component: Spinner,
@@ -37,16 +37,12 @@ const meta: Meta<typeof Spinner> = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Spinner>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default spinner with payment processing example.
  */
-export const WithItem: Story = {
+export const WithItem = meta.story({
   render: (args) => (
     <div className="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]">
       <Item variant="muted">
@@ -62,36 +58,36 @@ export const WithItem: Story = {
       </Item>
     </div>
   ),
-};
+});
 
 /**
  * Add a spinner to a button to indicate a loading state.
  */
-export const WithButton: Story = {
+export const WithButton = meta.story({
   render: (args) => (
     <Button disabled size="sm">
       <Spinner {...args} />
       Loading...
     </Button>
   ),
-};
+});
 
 /**
  * You can also use a spinner inside a badge.
  */
-export const WithBadge: Story = {
+export const WithBadge = meta.story({
   render: (args) => (
     <Badge>
       <Spinner {...args} />
       Syncing
     </Badge>
   ),
-};
+});
 
 /**
  * Input Group can have spinners inside InputGroupAddon.
  */
-export const WithInputGroup: Story = {
+export const WithInputGroup = meta.story({
   render: (args) => (
     <div className="flex w-full max-w-md flex-col gap-4">
       <InputGroup>
@@ -112,12 +108,12 @@ export const WithInputGroup: Story = {
       </InputGroup>
     </div>
   ),
-};
+});
 
 /**
  * Spinner used in Empty component for loading states.
  */
-export const WithEmpty: Story = {
+export const WithEmpty = meta.story({
   render: (args) => (
     <Empty className="w-full">
       <EmptyHeader>
@@ -136,4 +132,4 @@ export const WithEmpty: Story = {
       </EmptyContent>
     </Empty>
   ),
-};
+});

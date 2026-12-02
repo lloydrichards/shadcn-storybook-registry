@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   NavigationMenu,
@@ -14,7 +13,7 @@ import {
 /**
  * A collection of links for navigating websites.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-navigationmenu",
   title: "ui/NavigationMenu",
   component: NavigationMenu,
@@ -69,13 +68,9 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof NavigationMenu>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the navigation menu.
  */
-export const Default: Story = {};
+export const Default = meta.story();

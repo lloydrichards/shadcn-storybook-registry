@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import * as React from "react";
 import { expect, userEvent, within } from "storybook/test";
 
@@ -20,7 +20,7 @@ import {
 /**
  * Provides chat transcript scrolling with anchoring, jump controls, and live-edge behavior.
  */
-const meta: Meta<typeof MessageScroller> = {
+const meta = preview.meta({
   id: "ui-aria-messagescroller",
   title: "ui/MessageScroller",
   component: MessageScroller,
@@ -33,11 +33,7 @@ const meta: Meta<typeof MessageScroller> = {
       <Story />
     </div>
   ),
-} satisfies Meta<typeof MessageScroller>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 type TranscriptMessage = {
   id: string;
@@ -171,18 +167,18 @@ function Transcript({
 /**
  * The default transcript scrolls within a height-constrained container.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: () => (
     <MessageScrollerProvider>
       <Transcript />
     </MessageScrollerProvider>
   ),
-};
+});
 
 /**
  * Anchor new turns to user messages so the prompt starts near the top edge.
  */
-export const AnchoringTurns: Story = {
+export const AnchoringTurns = meta.story({
   render: () => {
     const [messages, setMessages] = React.useState(transcript.slice(0, 2));
 
@@ -219,12 +215,12 @@ export const AnchoringTurns: Story = {
       </StoryShell>
     );
   },
-};
+});
 
 /**
  * Auto-scroll follows the live edge while a scripted response streams in.
  */
-export const Streaming: Story = {
+export const Streaming = meta.story({
   render: () => {
     const [reply, setReply] = React.useState("Ready to stream.");
 
@@ -260,23 +256,23 @@ export const Streaming: Story = {
       </StoryShell>
     );
   },
-};
+});
 
 /**
  * Open a saved transcript at the last anchored turn.
  */
-export const OpeningPosition: Story = {
+export const OpeningPosition = meta.story({
   render: () => (
     <MessageScrollerProvider defaultScrollPosition="last-anchor">
       <Transcript />
     </MessageScrollerProvider>
   ),
-};
+});
 
 /**
  * Prepend earlier messages without moving the reader away from the visible row.
  */
-export const LoadHistory: Story = {
+export const LoadHistory = meta.story({
   render: () => {
     const earlier: TranscriptMessage[] = [
       {
@@ -324,7 +320,7 @@ export const LoadHistory: Story = {
       </MessageScrollerProvider>
     );
   },
-};
+});
 
 function JumpControls() {
   const { scrollToMessage, scrollToEnd } = useMessageScroller();
@@ -370,7 +366,7 @@ function JumpControls() {
 /**
  * Use external controls to jump to stable message ids.
  */
-export const JumpToMessage: Story = {
+export const JumpToMessage = meta.story({
   render: () => (
     <MessageScrollerProvider>
       <div className="flex size-full min-h-0 flex-col overflow-hidden">
@@ -381,7 +377,7 @@ export const JumpToMessage: Story = {
       </div>
     </MessageScrollerProvider>
   ),
-};
+});
 
 function ScrollStatus() {
   const scrollable = useMessageScrollerScrollable();
@@ -400,7 +396,7 @@ function ScrollStatus() {
 /**
  * Read scroll state for custom status text or controls.
  */
-export const ScrollState: Story = {
+export const ScrollState = meta.story({
   render: () => (
     <MessageScrollerProvider>
       <div className="flex size-full min-h-0 flex-col overflow-hidden">
@@ -413,12 +409,12 @@ export const ScrollState: Story = {
       </div>
     </MessageScrollerProvider>
   ),
-};
+});
 
 /**
  * Verify external controls can scroll to the latest transcript turn.
  */
-export const ScrollToLatest: Story = {
+export const ScrollToLatest = meta.story({
   tags: ["!dev", "!autodocs"],
   render: () => (
     <MessageScrollerProvider>
@@ -437,14 +433,14 @@ export const ScrollToLatest: Story = {
     await userEvent.click(endButton);
     expect(endButton).toHaveFocus();
   },
-};
+});
 
 /**
  * Verify loading history preserves the visible transcript position.
  */
-export const PrependHistoryPreservesPosition: Story = {
+export const PrependHistoryPreservesPosition = meta.story({
   tags: ["!dev", "!autodocs"],
-  render: LoadHistory.render,
+  render: LoadHistory.input.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
@@ -453,4 +449,4 @@ export const PrependHistoryPreservesPosition: Story = {
     );
     expect(canvas.getByText(/billing changes/i)).toBeInTheDocument();
   },
-};
+});

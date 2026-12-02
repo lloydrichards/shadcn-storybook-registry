@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import {
   DropdownMenu,
@@ -33,7 +33,7 @@ import {
 /**
  * A composable, themeable and customizable sidebar component.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-sidebar",
   title: "ui/Sidebar",
   component: Sidebar,
@@ -71,11 +71,7 @@ const meta = {
       </SidebarProvider>
     ),
   ],
-} satisfies Meta<typeof Sidebar>;
-
-export default meta;
-
-type Story = StoryObj<typeof Sidebar>;
+});
 
 // Menu items.
 const items = [
@@ -109,7 +105,7 @@ const items = [
 /**
  * A simple sidebar with a group of menu items.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <Sidebar {...args}>
       <SidebarHeader />
@@ -133,12 +129,12 @@ export const Default: Story = {
       <SidebarFooter />
     </Sidebar>
   ),
-};
+});
 
 /**
  * A simple sidebar with a footer menu item.
  */
-export const Footer: Story = {
+export const Footer = meta.story({
   render: (args) => (
     <Sidebar {...args}>
       <SidebarHeader />
@@ -168,10 +164,10 @@ export const Footer: Story = {
       </SidebarFooter>
     </Sidebar>
   ),
-};
+});
 
-export const ShouldCloseOpen: Story = {
-  ...Default,
+export const ShouldCloseOpen = meta.story({
+  ...Default.input,
   name: "when clicking the trigger, should close and open the sidebar",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, canvasElement, step }) => {
@@ -189,4 +185,4 @@ export const ShouldCloseOpen: Story = {
       await expect(sidebar).toHaveAttribute("data-state", "expanded");
     });
   },
-};
+});

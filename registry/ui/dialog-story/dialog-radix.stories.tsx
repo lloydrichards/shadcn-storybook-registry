@@ -1,6 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, within } from "storybook/test";
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import {
   Dialog,
@@ -17,7 +16,7 @@ import {
  * A window overlaid on either the primary window or another dialog window,
  * rendering the content underneath inert.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-dialog",
   title: "ui/Dialog",
   component: Dialog,
@@ -46,18 +45,14 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Dialog>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the dialog.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldOpenCloseWithContinue: Story = {
+export const ShouldOpenCloseWithContinue = meta.story({
   name: "when clicking Continue button, should close the dialog",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -82,9 +77,9 @@ export const ShouldOpenCloseWithContinue: Story = {
       );
     });
   },
-};
+});
 
-export const ShouldOpenCloseWithCancel: Story = {
+export const ShouldOpenCloseWithCancel = meta.story({
   name: "when clicking Cancel button, should close the dialog",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -109,9 +104,9 @@ export const ShouldOpenCloseWithCancel: Story = {
       );
     });
   },
-};
+});
 
-export const ShouldOpenCloseCross: Story = {
+export const ShouldOpenCloseCross = meta.story({
   name: "when clicking Close icon, should close the dialog",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -136,4 +131,4 @@ export const ShouldOpenCloseCross: Story = {
       );
     });
   },
-};
+});

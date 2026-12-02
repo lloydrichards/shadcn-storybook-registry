@@ -1,3 +1,4 @@
+import preview from "@/.storybook/preview";
 import {
   Table,
   TableBody,
@@ -6,7 +7,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/bases/aria/components/ui/table";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 type Swatch = {
   name: string;
@@ -39,43 +39,43 @@ const SwatchList = ({ colors }: { colors: Record<string, string> }) => {
 /**
  * Color tokens for the design system
  */
-const meta: Meta<{
-  swatch: Swatch[];
-}> = {
-  id: "design-aria-color",
-  title: "design/Color",
-  argTypes: {},
-  render: (args) => (
-    <Table aria-label="Color tokens">
-      <TableHeader>
-        <TableHead isRowHeader>Name</TableHead>
-        <TableHead>
-          <span className="sr-only">Swatch</span>
-        </TableHead>
-      </TableHeader>
-      <TableBody>
-        {args.swatch.map(({ name, colors }) => (
-          <TableRow id={name} key={name}>
-            <TableCell>{name}</TableCell>
-            <TableCell>
-              <SwatchList colors={colors} />
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
-  ),
-};
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+const meta = preview
+  .type<{
+    args: {
+      swatch: Swatch[];
+    };
+  }>()
+  .meta({
+    id: "design-aria-color",
+    title: "design/Color",
+    argTypes: {},
+    render: (args) => (
+      <Table aria-label="Color tokens">
+        <TableHeader>
+          <TableHead isRowHeader>Name</TableHead>
+          <TableHead>
+            <span className="sr-only">Swatch</span>
+          </TableHead>
+        </TableHeader>
+        <TableBody>
+          {args.swatch.map(({ name, colors }) => (
+            <TableRow id={name} key={name}>
+              <TableCell>{name}</TableCell>
+              <TableCell>
+                <SwatchList colors={colors} />
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    ),
+  });
 
 /**
  * Functional color tokens are used to define the core colors of the design system.
  * These colors are used throughout the application for backgrounds, text, borders, etc.
  */
-export const Functional: Story = {
+export const Functional = meta.story({
   args: {
     swatch: [
       {
@@ -122,13 +122,13 @@ export const Functional: Story = {
       },
     ],
   },
-};
+});
 
 /**
  * Component color tokens are used to define the colors of specific components in the design system.
  * These colors are used to style components like buttons, inputs, and alerts.
  */
-export const Component: Story = {
+export const Component = meta.story({
   args: {
     swatch: [
       {
@@ -183,4 +183,4 @@ export const Component: Story = {
       },
     ],
   },
-};
+});

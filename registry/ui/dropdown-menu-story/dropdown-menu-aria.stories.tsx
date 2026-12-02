@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import * as React from "react";
 import type { Selection } from "react-aria-components";
 import { Button } from "@/bases/aria/components/ui/button";
@@ -186,42 +186,40 @@ function DropdownMenuWithCheckboxes() {
 }
 
 /** Open a menu of actions and settings from a button. */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-dropdownmenu",
   title: "ui/DropdownMenu",
   component: DropdownMenu,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   render: () => <DropdownMenuBasic />,
-} satisfies Meta<typeof DropdownMenu>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Open a menu of actions and settings from a button. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Display keyboard shortcuts alongside their actions. */
-export const WithShortcuts: Story = {
+export const WithShortcuts = meta.story({
   render: () => <DropdownMenuWithShortcuts />,
-};
+});
 
 /** Open related actions in a submenu. */
-export const WithSubmenus: Story = {
+export const WithSubmenus = meta.story({
   render: () => <DropdownMenuWithSubmenu />,
-};
+});
 
 /** Choose one setting at a time. */
-export const WithRadioItems: Story = {
+export const WithRadioItems = meta.story({
   render: () => <DropdownMenuWithRadio />,
-};
+});
 
 /** Toggle multiple settings independently. */
-export const WithCheckboxes: Story = {
+export const WithCheckboxes = meta.story({
   render: () => <DropdownMenuWithCheckboxes />,
-};
+});
 
 /** Selecting an action closes the menu and returns focus to the trigger. */
-export const ShouldOpenClose: Story = {
+export const ShouldOpenClose = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body),
@@ -235,4 +233,4 @@ export const ShouldOpenClose: Story = {
     );
     await expect(trigger).toHaveFocus();
   },
-};
+});

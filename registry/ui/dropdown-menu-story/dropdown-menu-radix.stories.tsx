@@ -1,6 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, within } from "storybook/test";
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Mail, Plus, PlusCircle, Search, UserPlus } from "lucide-react";
 
 import {
@@ -25,7 +24,7 @@ import {
  * Displays a menu to the user — such as a set of actions or functions —
  * triggered by a button.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-dropdownmenu",
   title: "ui/DropdownMenu",
   component: DropdownMenu,
@@ -47,21 +46,17 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof DropdownMenu>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the dropdown menu.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * A dropdown menu with shortcuts.
  */
-export const WithShortcuts: Story = {
+export const WithShortcuts = meta.story({
   render: (args) => (
     <DropdownMenu {...args}>
       <DropdownMenuTrigger>Open</DropdownMenuTrigger>
@@ -78,12 +73,12 @@ export const WithShortcuts: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
-};
+});
 
 /**
  * A dropdown menu with submenus.
  */
-export const WithSubmenus: Story = {
+export const WithSubmenus = meta.story({
   render: (args) => (
     <DropdownMenu {...args}>
       <DropdownMenuTrigger>Open</DropdownMenuTrigger>
@@ -122,12 +117,12 @@ export const WithSubmenus: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
-};
+});
 
 /**
  * A dropdown menu with radio items.
  */
-export const WithRadioItems: Story = {
+export const WithRadioItems = meta.story({
   render: (args) => (
     <DropdownMenu {...args}>
       <DropdownMenuTrigger>Open</DropdownMenuTrigger>
@@ -141,12 +136,12 @@ export const WithRadioItems: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
-};
+});
 
 /**
  * A dropdown menu with checkboxes.
  */
-export const WithCheckboxes: Story = {
+export const WithCheckboxes = meta.story({
   render: (args) => (
     <DropdownMenu {...args}>
       <DropdownMenuTrigger>Open</DropdownMenuTrigger>
@@ -159,9 +154,9 @@ export const WithCheckboxes: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
-};
+});
 
-export const ShouldOpenClose: Story = {
+export const ShouldOpenClose = meta.story({
   name: "when clicking an item, should close the dropdown menu",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -178,4 +173,4 @@ export const ShouldOpenClose: Story = {
       await userEvent.click(items[0], { delay: 100 });
     });
   },
-};
+});

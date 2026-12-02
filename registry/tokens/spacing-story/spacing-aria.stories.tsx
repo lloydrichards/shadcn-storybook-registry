@@ -1,3 +1,4 @@
+import preview from "@/.storybook/preview";
 import {
   Table,
   TableBody,
@@ -6,7 +7,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/bases/aria/components/ui/table";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 type Spacing = {
   name: string;
@@ -35,39 +35,39 @@ const SpacingRow = ({ value, name }: Spacing) => {
 /**
  * Spacing tokens for the design system
  */
-const meta: Meta<{
-  scale: Spacing[];
-}> = {
-  id: "design-aria-spacing",
-  title: "design/Spacing",
-  argTypes: {},
-  render: (args) => (
-    <Table aria-label="Spacing tokens">
-      <TableHeader>
-        <TableHead isRowHeader>Name</TableHead>
-        <TableHead>Size</TableHead>
-        <TableHead>Pixels</TableHead>
-        <TableHead className="hidden sm:table-cell">
-          <span className="sr-only">Preview</span>
-        </TableHead>
-      </TableHeader>
-      <TableBody>
-        {args.scale.map(({ name, value }, idx) => (
-          <SpacingRow key={idx} value={value} name={name} />
-        ))}
-      </TableBody>
-    </Table>
-  ),
-};
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+const meta = preview
+  .type<{
+    args: {
+      scale: Spacing[];
+    };
+  }>()
+  .meta({
+    id: "design-aria-spacing",
+    title: "design/Spacing",
+    argTypes: {},
+    render: (args) => (
+      <Table aria-label="Spacing tokens">
+        <TableHeader>
+          <TableHead isRowHeader>Name</TableHead>
+          <TableHead>Size</TableHead>
+          <TableHead>Pixels</TableHead>
+          <TableHead className="hidden sm:table-cell">
+            <span className="sr-only">Preview</span>
+          </TableHead>
+        </TableHeader>
+        <TableBody>
+          {args.scale.map(({ name, value }, idx) => (
+            <SpacingRow key={idx} value={value} name={name} />
+          ))}
+        </TableBody>
+      </Table>
+    ),
+  });
 
 /**
  * Spacing values used for padding, margins, and layout.
  */
-export const Core: Story = {
+export const Core = meta.story({
   args: {
     scale: [
       { name: "x-1", value: 1 },
@@ -93,4 +93,4 @@ export const Core: Story = {
       { name: "x-80", value: 80 },
     ],
   },
-};
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   Breadcrumb,
@@ -11,7 +11,7 @@ import {
 /**
  * Displays the path to the current resource using a hierarchy of links.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-breadcrumb",
   title: "ui/Breadcrumb",
   component: Breadcrumb,
@@ -36,21 +36,17 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Breadcrumb>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Displays the path of links to the current resource.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the item separator class to emphasize the path.
  */
-export const WithHighlightedSeparators: Story = {
+export const WithHighlightedSeparators = meta.story({
   render: (args) => (
     <Breadcrumb {...args}>
       <BreadcrumbList>
@@ -66,4 +62,4 @@ export const WithHighlightedSeparators: Story = {
       </BreadcrumbList>
     </Breadcrumb>
   ),
-};
+});

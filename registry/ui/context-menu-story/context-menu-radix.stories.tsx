@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   ContextMenu,
@@ -22,7 +21,7 @@ import { expect, userEvent, within } from "storybook/test";
  * Displays a menu to the user — such as a set of actions or functions —
  * triggered by a button.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-contextmenu",
   title: "ui/ContextMenu",
   component: ContextMenu,
@@ -45,21 +44,17 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof ContextMenu>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the context menu.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * A context menu with shortcuts.
  */
-export const WithShortcuts: Story = {
+export const WithShortcuts = meta.story({
   render: (args) => (
     <ContextMenu {...args}>
       <ContextMenuTrigger className="flex h-48 w-96 items-center justify-center rounded-md border border-dashed bg-accent text-sm">
@@ -81,12 +76,12 @@ export const WithShortcuts: Story = {
       </ContextMenuContent>
     </ContextMenu>
   ),
-};
+});
 
 /**
  * A context menu with a submenu.
  */
-export const WithSubmenu: Story = {
+export const WithSubmenu = meta.story({
   render: (args) => (
     <ContextMenu {...args}>
       <ContextMenuTrigger className="flex h-48 w-96 items-center justify-center rounded-md border border-dashed bg-accent text-sm">
@@ -113,12 +108,12 @@ export const WithSubmenu: Story = {
       </ContextMenuContent>
     </ContextMenu>
   ),
-};
+});
 
 /**
  * A context menu with checkboxes.
  */
-export const WithCheckboxes: Story = {
+export const WithCheckboxes = meta.story({
   render: (args) => (
     <ContextMenu {...args}>
       <ContextMenuTrigger className="flex h-48 w-96 items-center justify-center rounded-md border border-dashed bg-accent text-sm">
@@ -133,12 +128,12 @@ export const WithCheckboxes: Story = {
       </ContextMenuContent>
     </ContextMenu>
   ),
-};
+});
 
 /**
  * A context menu with a radio group.
  */
-export const WithRadioGroup: Story = {
+export const WithRadioGroup = meta.story({
   render: (args) => (
     <ContextMenu {...args}>
       <ContextMenuTrigger className="flex h-48 w-96 items-center justify-center rounded-md border border-dashed bg-accent text-sm">
@@ -153,9 +148,9 @@ export const WithRadioGroup: Story = {
       </ContextMenuContent>
     </ContextMenu>
   ),
-};
+});
 
-export const ShouldOpenClose: Story = {
+export const ShouldOpenClose = meta.story({
   name: "when right-clicking the trigger area, the menu appears and can be interacted with",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, canvas, step }) => {
@@ -179,4 +174,4 @@ export const ShouldOpenClose: Story = {
       await userEvent.click(items[0], { delay: 100 });
     });
   },
-};
+});

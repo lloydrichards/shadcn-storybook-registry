@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import * as React from "react";
 import { Pressable, type Selection } from "react-aria-components";
 import {
@@ -215,38 +215,40 @@ function ContextMenuWithRadio() {
 }
 
 /** Open actions for the current item with a right click. */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-contextmenu",
   title: "ui/ContextMenu",
   component: ContextMenu,
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   render: () => <ContextMenuBasic />,
-} satisfies Meta<typeof ContextMenu>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Open actions for the current item with a right click. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Display keyboard shortcuts alongside their actions. */
-export const WithShortcuts: Story = {
+export const WithShortcuts = meta.story({
   render: () => <ContextMenuWithShortcuts />,
-};
+});
 
 /** Open related actions in a submenu. */
-export const WithSubmenu: Story = { render: () => <ContextMenuWithSubmenu /> };
+export const WithSubmenu = meta.story({
+  render: () => <ContextMenuWithSubmenu />,
+});
 
 /** Toggle multiple settings independently. */
-export const WithCheckboxes: Story = {
+export const WithCheckboxes = meta.story({
   render: () => <ContextMenuWithCheckboxes />,
-};
+});
 
 /** Choose one setting at a time. */
-export const WithRadioGroup: Story = { render: () => <ContextMenuWithRadio /> };
+export const WithRadioGroup = meta.story({
+  render: () => <ContextMenuWithRadio />,
+});
 
 /** Open the context menu with a right click and dismiss it with Escape. */
-export const ShouldOpenClose: Story = {
+export const ShouldOpenClose = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body);
@@ -262,11 +264,11 @@ export const ShouldOpenClose: Story = {
       expect(body.queryByRole("menu")).not.toBeInTheDocument(),
     );
   },
-};
+});
 
 /** Keep the chosen theme checked when the menu reopens. */
-export const ShouldRememberTheme: Story = {
-  ...WithRadioGroup,
+export const ShouldRememberTheme = meta.story({
+  ...WithRadioGroup.input,
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body);
@@ -294,4 +296,4 @@ export const ShouldRememberTheme: Story = {
     ).toBeVisible();
     await userEvent.keyboard("{Escape}");
   },
-};
+});

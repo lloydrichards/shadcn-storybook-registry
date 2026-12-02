@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { useMemo } from "react";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   Area,
   AreaChart,
@@ -68,7 +68,7 @@ const singleSeriesConfig = {
 /**
  * Beautiful charts. Built using Recharts. Copy and paste into your apps.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-chart",
   title: "ui/Chart",
   component: ChartContainer,
@@ -77,16 +77,12 @@ const meta = {
   args: {
     children: <div />,
   },
-} satisfies Meta<typeof ChartContainer>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Combine multiple Area components to create a stacked area chart.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     config: multiSeriesConfig,
   },
@@ -131,12 +127,12 @@ export const Default: Story = {
       </AreaChart>
     </ChartContainer>
   ),
-};
+});
 
 /**
  * Combine multiple Bar components to create a stacked bar chart.
  */
-export const StackedBarChart: Story = {
+export const StackedBarChart = meta.story({
   args: {
     config: multiSeriesConfig,
   },
@@ -160,12 +156,12 @@ export const StackedBarChart: Story = {
       </BarChart>
     </ChartContainer>
   ),
-};
+});
 
 /**
  * Combine multiple Line components to create a single line chart.
  */
-export const MultiLineChart: Story = {
+export const MultiLineChart = meta.story({
   args: {
     config: multiSeriesConfig,
   },
@@ -208,12 +204,12 @@ export const MultiLineChart: Story = {
       </LineChart>
     </ChartContainer>
   ),
-};
+});
 
 /**
  * Combine Pie and Label components to create a doughnut chart.
  */
-export const DoughnutChart: Story = {
+export const DoughnutChart = meta.story({
   args: {
     config: singleSeriesConfig,
   },
@@ -269,4 +265,4 @@ export const DoughnutChart: Story = {
       </ChartContainer>
     );
   },
-};
+});

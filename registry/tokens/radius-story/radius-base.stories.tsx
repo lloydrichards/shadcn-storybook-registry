@@ -1,3 +1,4 @@
+import preview from "@/.storybook/preview";
 import {
   Table,
   TableBody,
@@ -6,8 +7,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/bases/base/components/ui/table";
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 type Radius = {
   name: string;
@@ -33,44 +32,44 @@ const RadiusTile = ({ value }: Pick<Radius, "value">) => {
 /**
  * Radius tokens for the design system
  */
-const meta: Meta<{
-  radius: Radius[];
-}> = {
-  id: "design-base-radius",
-  title: "design/Radius",
-  argTypes: {},
-  render: (args) => (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>
-            <span className="sr-only">Preview</span>
-          </TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {args.radius.map(({ name, value }) => (
-          <TableRow key={name}>
-            <TableCell>{name}</TableCell>
-            <TableCell>
-              <RadiusTile value={value} />
-            </TableCell>
+const meta = preview
+  .type<{
+    args: {
+      radius: Radius[];
+    };
+  }>()
+  .meta({
+    id: "design-base-radius",
+    title: "design/Radius",
+    argTypes: {},
+    render: (args) => (
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>
+              <span className="sr-only">Preview</span>
+            </TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
-  ),
-};
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+        </TableHeader>
+        <TableBody>
+          {args.radius.map(({ name, value }) => (
+            <TableRow key={name}>
+              <TableCell>{name}</TableCell>
+              <TableCell>
+                <RadiusTile value={value} />
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    ),
+  });
 
 /**
  * Border radius tokens used for UI elements like buttons, cards, and modals.
  */
-export const Core: Story = {
+export const Core = meta.story({
   args: {
     radius: [
       { name: "xs", value: "--radius-xs" },
@@ -79,4 +78,4 @@ export const Core: Story = {
       { name: "lg", value: "--radius-lg" },
     ],
   },
-};
+});

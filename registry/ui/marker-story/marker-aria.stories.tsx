@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import {
   BookOpenCheckIcon,
   CheckIcon,
@@ -19,7 +19,7 @@ import { Spinner } from "@/bases/aria/components/ui/spinner";
 /**
  * Displays inline conversation status, notes, actions, and separators.
  */
-const meta: Meta<typeof Marker> = {
+const meta = preview.meta({
   id: "ui-aria-marker",
   title: "ui/Marker",
   component: Marker,
@@ -41,27 +41,23 @@ const meta: Meta<typeof Marker> = {
       <Story />
     </div>
   ),
-} satisfies Meta<typeof Marker>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default marker for inline notes and status updates.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <Marker {...args}>
       <MarkerContent>Explored 4 files</MarkerContent>
     </Marker>
   ),
-};
+});
 
 /**
  * Use the border variant for status rows that separate the next row.
  */
-export const Border: Story = {
+export const Border = meta.story({
   args: {
     variant: "border",
   },
@@ -70,12 +66,12 @@ export const Border: Story = {
       <MarkerContent>Opened implementation notes</MarkerContent>
     </Marker>
   ),
-};
+});
 
 /**
  * Use the separator variant for date breaks or labeled transcript sections.
  */
-export const Separator: Story = {
+export const Separator = meta.story({
   args: {
     variant: "separator",
   },
@@ -84,12 +80,12 @@ export const Separator: Story = {
       <MarkerContent>Today</MarkerContent>
     </Marker>
   ),
-};
+});
 
 /**
  * Use `role="status"` for progress markers that should be announced.
  */
-export const Status: Story = {
+export const Status = meta.story({
   render: (args) => (
     <Marker {...args} role="status">
       <MarkerIcon>
@@ -98,23 +94,23 @@ export const Status: Story = {
       <MarkerContent>Compacting conversation</MarkerContent>
     </Marker>
   ),
-};
+});
 
 /**
  * Add shimmer to streaming or in-progress marker text.
  */
-export const Shimmer: Story = {
+export const Shimmer = meta.story({
   render: (args) => (
     <Marker {...args}>
       <MarkerContent className="shimmer">Thinking...</MarkerContent>
     </Marker>
   ),
-};
+});
 
 /**
  * Add an icon to make a system note easier to scan.
  */
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   render: (args) => (
     <Marker {...args}>
       <MarkerIcon>
@@ -123,12 +119,12 @@ export const WithIcon: Story = {
       <MarkerContent>Switched to a new branch</MarkerContent>
     </Marker>
   ),
-};
+});
 
 /**
  * Render a marker as a button for inline transcript actions.
  */
-export const ButtonMarker: Story = {
+export const ButtonMarker = meta.story({
   render: (args) => (
     <Marker {...args} render={(props) => <button type="button" {...props} />}>
       <MarkerIcon>
@@ -137,23 +133,23 @@ export const ButtonMarker: Story = {
       <MarkerContent>Revert this change</MarkerContent>
     </Marker>
   ),
-};
+});
 
 /**
  * Render a marker as a link when the note navigates to related context.
  */
-export const LinkMarker: Story = {
+export const LinkMarker = meta.story({
   render: (args) => (
     <Marker {...args} render={(props) => <a href="#pull-request" {...props} />}>
       <MarkerContent>View the pull request</MarkerContent>
     </Marker>
   ),
-};
+});
 
 /**
  * Compose a short timeline with separators, bordered rows, and icon markers.
  */
-export const Timeline: Story = {
+export const Timeline = meta.story({
   render: () => (
     <div className="flex flex-col gap-4">
       <Marker variant="separator">
@@ -173,12 +169,12 @@ export const Timeline: Story = {
       </Marker>
     </div>
   ),
-};
+});
 
 /**
  * Verify interactive markers expose a button and respond to clicks.
  */
-export const ButtonInteraction: Story = {
+export const ButtonInteraction = meta.story({
   tags: ["!dev", "!autodocs"],
   render: () => (
     <Marker render={(props) => <button type="button" {...props} />}>
@@ -195,12 +191,12 @@ export const ButtonInteraction: Story = {
     await userEvent.click(button);
     expect(button).toHaveFocus();
   },
-};
+});
 
 /**
  * Verify status markers keep progress text available to assistive tech.
  */
-export const StatusAnnounced: Story = {
+export const StatusAnnounced = meta.story({
   tags: ["!dev", "!autodocs"],
   render: () => (
     <Marker role="status">
@@ -217,4 +213,4 @@ export const StatusAnnounced: Story = {
       "Reading project files",
     );
   },
-};
+});

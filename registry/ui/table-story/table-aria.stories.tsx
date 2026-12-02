@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   Table,
@@ -40,7 +40,7 @@ const invoices = [
 /**
  * Powerful table and datagrids built using TanStack Table.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-table",
   title: "ui/Table",
   component: Table,
@@ -69,13 +69,9 @@ const meta = {
       </TableBody>
     </Table>
   ),
-} satisfies Meta<typeof Table>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the table.
  */
-export const Default: Story = {};
+export const Default = meta.story();

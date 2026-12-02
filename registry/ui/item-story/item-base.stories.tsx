@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import {
   BadgeCheckIcon,
   ChevronDownIcon,
@@ -38,7 +37,7 @@ import {
 /**
  * A versatile component that you can use to display any content.
  */
-const meta: Meta<typeof Item> = {
+const meta = preview.meta({
   id: "ui-base-item",
   title: "ui/Item",
   component: Item,
@@ -60,16 +59,12 @@ const meta: Meta<typeof Item> = {
     variant: "default",
     size: "default",
   },
-} satisfies Meta<typeof Item>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Basic item with title, description, and actions.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <div className="flex w-full max-w-md flex-col gap-6">
       <Item {...args} variant="outline">
@@ -102,12 +97,12 @@ export const Default: Story = {
       </Item>
     </div>
   ),
-};
+});
 
 /**
  * Use the `outline` variant to add a visible border to the item.
  */
-export const Outline: Story = {
+export const Outline = meta.story({
   render: (args) => (
     <div className="flex w-full max-w-md flex-col gap-6">
       <Item {...args} variant="outline">
@@ -131,12 +126,12 @@ export const Outline: Story = {
       </Item>
     </div>
   ),
-};
+});
 
 /**
  * Use the `muted` variant to add a subtle background to the item.
  */
-export const Muted: Story = {
+export const Muted = meta.story({
   render: (args) => (
     <div className="flex w-full max-w-md flex-col gap-6">
       <Item {...args} variant="muted">
@@ -157,12 +152,12 @@ export const Muted: Story = {
       </Item>
     </div>
   ),
-};
+});
 
 /**
  * Use the `sm` size for a more compact item layout.
  */
-export const Small: Story = {
+export const Small = meta.story({
   render: (args) => (
     <div className="flex w-full max-w-md flex-col gap-6">
       <ItemGroup>
@@ -194,12 +189,12 @@ export const Small: Story = {
       </ItemGroup>
     </div>
   ),
-};
+});
 
 /**
  * Item with icon media element.
  */
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   render: (args) => (
     <div className="flex w-full max-w-lg flex-col gap-6">
       <Item {...args} variant="outline">
@@ -220,12 +215,12 @@ export const WithIcon: Story = {
       </Item>
     </div>
   ),
-};
+});
 
 /**
  * Items with avatar media elements.
  */
-export const WithAvatar: Story = {
+export const WithAvatar = meta.story({
   render: (args) => (
     <div className="flex w-full max-w-lg flex-col gap-6">
       <Item {...args} variant="outline">
@@ -287,12 +282,12 @@ export const WithAvatar: Story = {
       </Item>
     </div>
   ),
-};
+});
 
 /**
  * Items with image media elements for music playlist.
  */
-export const WithImage: Story = {
+export const WithImage = meta.story({
   render: (args) => {
     const music = [
       {
@@ -351,12 +346,12 @@ export const WithImage: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * Grouped items with separators.
  */
-export const WithGroup: Story = {
+export const WithGroup = meta.story({
   render: (args) => {
     const people = [
       {
@@ -405,12 +400,12 @@ export const WithGroup: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * Items with header sections for model cards.
  */
-export const WithHeader: Story = {
+export const WithHeader = meta.story({
   render: (args) => {
     const models = [
       {
@@ -461,12 +456,12 @@ export const WithHeader: Story = {
       </div>
     );
   },
-};
+});
 
 /**
  * Items in a dropdown menu.
  */
-export const WithDropdown: Story = {
+export const WithDropdown = meta.story({
   render: (args) => {
     const people = [
       {
@@ -518,4 +513,4 @@ export const WithDropdown: Story = {
       </div>
     );
   },
-};
+});

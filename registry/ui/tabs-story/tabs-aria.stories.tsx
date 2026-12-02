@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import {
   Tabs,
@@ -12,7 +12,7 @@ import {
  * A set of layered sections of content—known as tab panels—that are displayed
  * one at a time.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-tabs",
   title: "ui/Tabs",
   component: Tabs,
@@ -35,18 +35,14 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Tabs>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the tabs.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldChangeTabs: Story = {
+export const ShouldChangeTabs = meta.story({
   name: "should change the content when clicking a tab",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, step }) => {
@@ -79,4 +75,4 @@ export const ShouldChangeTabs: Story = {
       });
     }
   },
-};
+});

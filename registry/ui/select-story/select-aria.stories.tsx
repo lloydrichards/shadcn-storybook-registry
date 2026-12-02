@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import {
   Select,
@@ -15,7 +15,7 @@ import {
 /**
  * Displays a list of options for the user to pick from—triggered by a button.
  */
-const meta: Meta<typeof Select> = {
+const meta = preview.meta({
   id: "ui-aria-select",
   title: "ui/Select",
   component: Select,
@@ -64,19 +64,15 @@ const meta: Meta<typeof Select> = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Select>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the select.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Choose an option with the keyboard and check its selection after reopening. */
-export const ShouldSelectOption: Story = {
+export const ShouldSelectOption = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
@@ -99,4 +95,4 @@ export const ShouldSelectOption: Story = {
     );
     await userEvent.keyboard("{Escape}");
   },
-};
+});

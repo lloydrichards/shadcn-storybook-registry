@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   Pagination,
@@ -13,7 +13,7 @@ import {
 /**
  * Pagination with page navigation, next and previous links.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-pagination",
   title: "ui/Pagination",
   component: Pagination,
@@ -46,13 +46,9 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Pagination>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the pagination.
  */
-export const Default: Story = {};
+export const Default = meta.story();

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { addDays } from "date-fns";
 import { action } from "storybook/actions";
 import { expect, userEvent } from "storybook/test";
@@ -8,7 +8,7 @@ import { Calendar } from "@/bases/base/components/ui/calendar";
 /**
  * A date field component that allows users to enter and edit date.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-calendar",
   title: "ui/Calendar",
   component: Calendar,
@@ -33,8 +33,6 @@ const meta = {
   },
   args: {
     mode: "single",
-    selected: new Date(),
-    onSelect: action("onDayClick"),
     className: "rounded-md border w-fit",
     disabled: false,
     numberOfMonths: 1,
@@ -43,46 +41,52 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Calendar>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+const onSelect = action("onDayClick");
+const singleSelection = {
+  mode: "single",
+  selected: new Date(),
+  onSelect,
+} as const;
 
 /**
  * The default form of the calendar.
  */
-export const Default: Story = {};
+export const Default = meta.story({ args: singleSelection });
 
 /**
  * Use the `multiple` mode to select multiple dates.
  */
-export const Multiple: Story = {
+export const Multiple = meta.story({
   args: {
     min: 1,
+    onSelect,
     selected: [new Date(), addDays(new Date(), 2), addDays(new Date(), 8)],
     mode: "multiple",
   },
-};
+});
 
 /**
  * Use the `range` mode to select a range of dates.
  */
-export const Range: Story = {
+export const Range = meta.story({
   args: {
     selected: {
       from: new Date(),
       to: addDays(new Date(), 7),
     },
     mode: "range",
+    onSelect,
   },
-};
+});
 
 /**
  * Use the `disabled` prop to disable specific dates.
  */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
+    ...singleSelection,
     disabled: [
       addDays(new Date(), 1),
       addDays(new Date(), 2),
@@ -90,22 +94,24 @@ export const Disabled: Story = {
       addDays(new Date(), 5),
     ],
   },
-};
+});
 
 /**
  * Use the `numberOfMonths` prop to display multiple months.
  */
-export const MultipleMonths: Story = {
+export const MultipleMonths = meta.story({
   args: {
+    ...singleSelection,
     numberOfMonths: 2,
     showOutsideDays: false,
   },
-};
+});
 
-export const ShouldNavigateMonthsWhenClicked: Story = {
+export const ShouldNavigateMonthsWhenClicked = meta.story({
   name: "when using the calendar navigation, should change months",
   tags: ["!dev", "!autodocs"],
   args: {
+    ...singleSelection,
     defaultMonth: new Date(2000, 8),
   },
   play: async ({ canvas }) => {
@@ -131,4 +137,4 @@ export const ShouldNavigateMonthsWhenClicked: Story = {
       expect(title).not.toHaveTextContent(startTitle);
     }
   },
-};
+});

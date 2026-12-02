@@ -4,7 +4,7 @@
 
 This is a shadcn/ui Storybook registry focused on component documentation and
 distribution. The registry now ships separate Base UI, Radix UI, and React Aria story sets,
-with v3 outputs for each registry.
+with CSF 4 stories for Storybook 11. The v3 outputs are CSF 3 snapshots.
 
 ## Quick Commands
 
@@ -26,7 +26,7 @@ with v3 outputs for each registry.
 - Design tokens: `registry/tokens/**/` with library-specific story variants
 - Component implementations: `bases/{base,radix,aria}/components/ui/*`
 - Registry configs: `registry.base.json`, `registry.radix.json`, and `registry.aria.json`
-- Registry outputs: `public/v3/{base,radix,aria}`
+- Registry outputs: `public/v4/{base,radix,aria}`
 
 ### Story Categories
 
@@ -48,10 +48,10 @@ with v3 outputs for each registry.
 ### Story Structure
 
 ```typescript
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { Component } from "@/bases/base/components/ui/component";
 
-const meta: Meta<typeof Component> = {
+const meta = preview.meta({
   id: "ui-base-component",
   title: "ui/Component",
   component: Component,
@@ -60,10 +60,10 @@ const meta: Meta<typeof Component> = {
   args: {
     // Default args here unless story needs variants
   },
-} satisfies Meta<typeof Component>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+/** Shows the standard component. */
+export const Default = meta.story({});
 ```
 
 ### Required Stories
@@ -85,12 +85,12 @@ type Story = StoryObj<typeof meta>;
 - **Story imports**: use `@/bases/<library>/components/ui/`
 - **Registry output**: postbuild rewrites `@/bases/*/components` to
   `@/components` for published JSON
-- **Framework**: `@storybook/nextjs-vite` for type imports
+- **Preview**: import `@/.storybook/preview` for typed story factories
 - **Icons**: `lucide-react` for consistent iconography
 
 ### TypeScript
 
-- Use `satisfies Meta<typeof Component>` for type safety
+- Use `preview.type<{ args: CustomArgs }>()` to declare custom story args
 - Prefer explicit types over `any`
 - Define schemas with `zod` for forms
 
@@ -153,7 +153,7 @@ Each story needs a corresponding entry in its library manifest:
 
 - **Focus on registry development**: Most work lives in `registry/`, and component
   implementations live under `bases/`
-- **Registry builds**: run `bun run registry:build` to generate all v3
+- **Registry builds**: run `bun run registry:build` to generate all v4
   registries and apply postbuild import rewrites
 - **Maintain consistency**: Follow existing patterns in story structure and
   naming

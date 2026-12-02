@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import { Skeleton } from "@/bases/aria/components/ui/skeleton";
 
 /**
  * Use to show a placeholder while content is loading.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-skeleton",
   title: "ui/Skeleton",
   component: Skeleton,
@@ -14,16 +14,12 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Skeleton>;
-
-export default meta;
-
-type Story = StoryObj<typeof Skeleton>;
+});
 
 /**
  * The default form of the skeleton.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <div className="flex items-center space-x-4">
       <Skeleton {...args} className="h-12 w-12 rounded-full" />
@@ -33,4 +29,4 @@ export const Default: Story = {
       </div>
     </div>
   ),
-};
+});

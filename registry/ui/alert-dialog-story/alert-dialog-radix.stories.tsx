@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   AlertDialog,
@@ -18,7 +17,7 @@ import { userEvent, within } from "storybook/test";
  * A modal dialog that interrupts the user with important content and expects
  * a response.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-alertdialog",
   title: "ui/AlertDialog",
   component: AlertDialog,
@@ -45,18 +44,14 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof AlertDialog>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the alert dialog.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldOpenClose: Story = {
+export const ShouldOpenClose = meta.story({
   name: "when alert dialog trigger is pressed, should open the dialog and be able to close it",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, canvas, step }) => {
@@ -79,4 +74,4 @@ export const ShouldOpenClose: Story = {
       );
     });
   },
-};
+});

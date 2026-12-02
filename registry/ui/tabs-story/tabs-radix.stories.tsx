@@ -1,6 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent, waitFor } from "storybook/test";
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import {
   Tabs,
@@ -13,7 +12,7 @@ import {
  * A set of layered sections of content—known as tab panels—that are displayed
  * one at a time.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-tabs",
   title: "ui/Tabs",
   component: Tabs,
@@ -38,18 +37,14 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Tabs>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the tabs.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldChangeTabs: Story = {
+export const ShouldChangeTabs = meta.story({
   name: "when clicking a tab, should change the content",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, step }) => {
@@ -78,4 +73,4 @@ export const ShouldChangeTabs: Story = {
       });
     }
   },
-};
+});

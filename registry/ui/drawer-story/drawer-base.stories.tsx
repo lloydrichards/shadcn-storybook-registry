@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   Drawer,
@@ -16,7 +15,7 @@ import { expect, fn, userEvent, within } from "storybook/test";
 /**
  * A drawer component for React.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-base-drawer",
   title: "ui/Drawer",
   component: Drawer,
@@ -46,18 +45,14 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Drawer>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the drawer.
  */
-export const Default: Story = {};
+export const Default = meta.story({});
 
-export const ShouldOpenCloseWithSubmit: Story = {
+export const ShouldOpenCloseWithSubmit = meta.story({
   name: "when clicking Submit button, should close the drawer",
   tags: ["!dev", "!autodocs"],
   play: async ({ args, canvasElement, step }) => {
@@ -86,9 +81,9 @@ export const ShouldOpenCloseWithSubmit: Story = {
       );
     });
   },
-};
+});
 
-export const ShouldOpenCloseWithCancel: Story = {
+export const ShouldOpenCloseWithCancel = meta.story({
   name: "when clicking Cancel button, should close the drawer",
   tags: ["!dev", "!autodocs"],
   play: async ({ args, canvasElement, step }) => {
@@ -117,4 +112,4 @@ export const ShouldOpenCloseWithCancel: Story = {
       );
     });
   },
-};
+});

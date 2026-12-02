@@ -28,19 +28,19 @@ import {
 const registryConfig = {
   radix: {
     description: "Radix-backed shadcn/ui primitives and story examples.",
-    url: "https://registry.lloydrichards.dev/v3/radix/{name}.json",
+    url: "https://registry.lloydrichards.dev/v4/radix/{name}.json",
     registry: radixRegistry,
     example: "button-story",
   },
   base: {
     description: "Base UI implementations with the same story surface.",
-    url: "https://registry.lloydrichards.dev/v3/base/{name}.json",
+    url: "https://registry.lloydrichards.dev/v4/base/{name}.json",
     registry: baseRegistry,
     example: "button-story",
   },
   aria: {
     description: "Stories for shadcn/ui components built with React Aria.",
-    url: "https://registry.lloydrichards.dev/v3/aria/{name}.json",
+    url: "https://registry.lloydrichards.dev/v4/aria/{name}.json",
     registry: ariaRegistry,
     example: "button-story",
   },
@@ -147,8 +147,13 @@ const Home = async ({
                 <h2 className="font-semibold">Install from this registry</h2>
               </div>
               <p className="text-muted-foreground">
-                Use the registry alias for day-to-day installs. Keep the direct
-                URL and configuration snippet handy for setup and debugging.
+                Configure Storybook 11 before installing stories.{" "}
+                <a
+                  className="underline"
+                  href="https://github.com/lloydrichards/shadcn-storybook-registry#prepare-your-storybook-project"
+                >
+                  Setup instructions
+                </a>
               </p>
             </div>
             <div className="mt-3 grid min-w-0 gap-3">

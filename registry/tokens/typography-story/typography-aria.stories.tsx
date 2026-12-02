@@ -1,3 +1,4 @@
+import preview from "@/.storybook/preview";
 import {
   Table,
   TableBody,
@@ -6,7 +7,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/bases/aria/components/ui/table";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import type { CSSProperties, ReactNode } from "react";
 
 type Typography = {
@@ -47,50 +47,50 @@ const TypographyRow = ({
 /**
  * Typography tokens for the design system.
  */
-const meta: Meta<{
-  children: string;
-  key: keyof CSSProperties;
-  property: Typography[];
-}> = {
-  id: "design-aria-typography",
-  title: "design/Typography",
-  argTypes: {},
-  args: {
-    children: "Typeface",
-  },
-  render: (args) => (
-    <Table aria-label="Typography tokens">
-      <TableHeader>
-        <TableHead isRowHeader>Name</TableHead>
-        <TableHead>Property</TableHead>
-        <TableHead>
-          <span className="sr-only">Preview</span>
-        </TableHead>
-      </TableHeader>
-      <TableBody>
-        {args.property.map(({ name, value }) => (
-          <TypographyRow
-            key={name}
-            name={name}
-            value={value}
-            styleKey={args.key}
-          >
-            {args.children}
-          </TypographyRow>
-        ))}
-      </TableBody>
-    </Table>
-  ),
-};
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+const meta = preview
+  .type<{
+    args: {
+      children: string;
+      key: keyof CSSProperties;
+      property: Typography[];
+    };
+  }>()
+  .meta({
+    id: "design-aria-typography",
+    title: "design/Typography",
+    argTypes: {},
+    args: {
+      children: "Typeface",
+    },
+    render: (args) => (
+      <Table aria-label="Typography tokens">
+        <TableHeader>
+          <TableHead isRowHeader>Name</TableHead>
+          <TableHead>Property</TableHead>
+          <TableHead>
+            <span className="sr-only">Preview</span>
+          </TableHead>
+        </TableHeader>
+        <TableBody>
+          {args.property.map(({ name, value }) => (
+            <TypographyRow
+              key={name}
+              name={name}
+              value={value}
+              styleKey={args.key}
+            >
+              {args.children}
+            </TypographyRow>
+          ))}
+        </TableBody>
+      </Table>
+    ),
+  });
 
 /**
  * Font family tokens for the design system.
  */
-export const FontFamily: Story = {
+export const FontFamily = meta.story({
   args: {
     key: "fontFamily",
     property: [
@@ -99,12 +99,12 @@ export const FontFamily: Story = {
       { name: "mono", value: "--font-mono" },
     ],
   },
-};
+});
 
 /**
  * Font size tokens for the design system.
  */
-export const FontSize: Story = {
+export const FontSize = meta.story({
   args: {
     key: "fontSize",
     property: [
@@ -120,12 +120,12 @@ export const FontSize: Story = {
       { name: "6xl", value: "--text-6xl" },
     ],
   },
-};
+});
 
 /**
  * Font weight tokens for the design system.
  */
-export const FontWeight: Story = {
+export const FontWeight = meta.story({
   args: {
     key: "fontWeight",
     property: [
@@ -140,12 +140,12 @@ export const FontWeight: Story = {
       { name: "black", value: "--font-weight-black" },
     ],
   },
-};
+});
 
 /**
  * Letter Spacing tokens for the design system.
  */
-export const LetterSpacing: Story = {
+export const LetterSpacing = meta.story({
   args: {
     key: "letterSpacing",
     property: [
@@ -157,4 +157,4 @@ export const LetterSpacing: Story = {
       { name: "widest", value: "--tracking-widest" },
     ],
   },
-};
+});

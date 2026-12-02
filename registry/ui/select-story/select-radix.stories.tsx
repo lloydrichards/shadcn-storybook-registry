@@ -1,6 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, fn, userEvent, within } from "storybook/test";
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import {
   Select,
@@ -16,7 +15,7 @@ import {
 /**
  * Displays a list of options for the user to pick from—triggered by a button.
  */
-const meta: Meta<typeof Select> = {
+const meta = preview.meta({
   id: "ui-radix-select",
   title: "ui/Select",
   component: Select,
@@ -64,18 +63,14 @@ const meta: Meta<typeof Select> = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Select>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the select.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldSelectOption: Story = {
+export const ShouldSelectOption = meta.story({
   name: "when an option is selected, should be checked",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -97,4 +92,4 @@ export const ShouldSelectOption: Story = {
       ).toHaveAttribute("data-state", "checked");
     });
   },
-};
+});

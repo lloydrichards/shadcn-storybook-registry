@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { expect, userEvent } from "storybook/test";
 
 import { DirectionProvider } from "@/bases/radix/components/ui/direction";
@@ -37,7 +37,7 @@ function DirectionDemo({ direction = "ltr" }: { direction?: "ltr" | "rtl" }) {
 }
 
 /** Direction controls the reading order and horizontal navigation of components. */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-direction",
   title: "ui/Direction",
   component: DirectionDemo,
@@ -47,21 +47,18 @@ const meta = {
   argTypes: {
     direction: { control: "radio", options: ["ltr", "rtl"] },
   },
-} satisfies Meta<typeof DirectionDemo>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Read and navigate tabs from left to right. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Reverse the tab order and arrow-key navigation for right-to-left interfaces. */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
   args: { direction: "rtl" },
-};
+});
 
 /** Move between tabs with the arrow key that follows the reading direction. */
-export const ShouldNavigateLeftToRight: Story = {
+export const ShouldNavigateLeftToRight = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const account = canvas.getByRole("tab", { name: "Account" });
@@ -79,10 +76,10 @@ export const ShouldNavigateLeftToRight: Story = {
     await userEvent.keyboard("{Enter}");
     await expect(account).toHaveAttribute("aria-selected", "true");
   },
-};
+});
 
 /** Keep keyboard navigation aligned with the reversed visual tab order. */
-export const ShouldNavigateRightToLeft: Story = {
+export const ShouldNavigateRightToLeft = meta.story({
   args: { direction: "rtl" },
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
@@ -104,4 +101,4 @@ export const ShouldNavigateRightToLeft: Story = {
     await userEvent.keyboard("{Enter}");
     await expect(account).toHaveAttribute("aria-selected", "true");
   },
-};
+});

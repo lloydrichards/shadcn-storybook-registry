@@ -1,10 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import type { ComponentProps } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { action } from "storybook/actions";
 import { expect, userEvent } from "storybook/test";
 import * as z from "zod";
+import preview from "@/.storybook/preview";
 
 import { Button } from "@/bases/base/components/ui/button";
 import {
@@ -69,24 +69,20 @@ function ReactHookFormProfileForm(props: ComponentProps<"form">) {
 /**
  * Building forms with React Hook Form and Zod.
  */
-const meta: Meta<typeof ReactHookFormProfileForm> = {
+const meta = preview.meta({
   id: "ui-base-form-react-hook-form",
   title: "ui/Form (React Hook Form)",
   component: ReactHookFormProfileForm,
   tags: ["autodocs"],
   argTypes: {},
-} satisfies Meta<typeof ReactHookFormProfileForm>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the form.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
-export const ShouldSucceedWhenValidInput: Story = {
+export const ShouldSucceedWhenValidInput = meta.story({
   name: "when typing a valid username, should not show an error message",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, step }) => {
@@ -108,9 +104,9 @@ export const ShouldSucceedWhenValidInput: Story = {
       ).toBeNull();
     });
   },
-};
+});
 
-export const ShouldShowErrorWhenInvalidInput: Story = {
+export const ShouldShowErrorWhenInvalidInput = meta.story({
   name: "when typing a short username, should show an error message",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas, step }) => {
@@ -132,4 +128,4 @@ export const ShouldShowErrorWhenInvalidInput: Story = {
       ).toBeVisible();
     });
   },
-};
+});

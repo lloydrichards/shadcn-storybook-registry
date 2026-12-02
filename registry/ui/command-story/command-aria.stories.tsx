@@ -1,5 +1,5 @@
+import preview from "@/.storybook/preview";
 import { expect, userEvent } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Card, CardContent } from "@/bases/aria/components/ui/card";
 import {
   Command,
@@ -71,7 +71,7 @@ function CommandInline() {
 }
 
 /** Filter commands and navigate the results with the keyboard. */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-command",
   title: "ui/Command",
   component: Command,
@@ -79,15 +79,13 @@ const meta = {
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   render: () => <CommandInline />,
-} satisfies Meta<typeof Command>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Filter commands and navigate the results with the keyboard. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Typing narrows the command list and displays an empty state for unmatched text. */
-export const TypingInCombobox: Story = {
+export const TypingInCombobox = meta.story({
   tags: ["!dev", "!autodocs"],
   play: async ({ canvas }) => {
     const input = canvas.getByPlaceholderText("Type a command or search...");
@@ -101,4 +99,4 @@ export const TypingInCombobox: Story = {
     await userEvent.type(input, "zzz");
     await expect(await canvas.findByText("No results found.")).toBeVisible();
   },
-};
+});

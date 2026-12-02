@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { useEffect, useState } from "react";
 import { expect, userEvent, waitFor } from "storybook/test";
 
@@ -19,7 +19,7 @@ import "./typeset.css";
  * `--typeset-leading`, and `--typeset-flow` to control its rhythm; the
  * surrounding layout owns its measure.
  */
-const meta = {
+const meta = preview.meta({
   id: "design-radix-typeset",
   title: "design/Typeset",
   tags: ["autodocs"],
@@ -31,11 +31,7 @@ const meta = {
       <Story />
     </div>
   ),
-} satisfies Meta;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const getPresentation = (element: HTMLElement) => {
   const style = window.getComputedStyle(element);
@@ -64,7 +60,7 @@ const getPresentation = (element: HTMLElement) => {
  * Shows headings, lists, quotes, code, and tables under one reading rhythm.
  * This complements the Typography stories, which document raw tokens.
  */
-export const Documentation: Story = {
+export const Documentation = meta.story({
   render: () => (
     <article className="typeset typeset-docs">
       <h1>Build a registry people can trust</h1>
@@ -110,10 +106,10 @@ export const Documentation: Story = {
       </table>
     </article>
   ),
-};
+});
 
 /** Keep wide semantic tables readable with an opt-in horizontal scroller. */
-export const ResponsiveTable: Story = {
+export const ResponsiveTable = meta.story({
   render: () => (
     <article className="typeset typeset-docs">
       <h2>Release compatibility</h2>
@@ -152,7 +148,7 @@ export const ResponsiveTable: Story = {
     await expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth);
     await expect(canvas.getByRole("table")).toBeVisible();
   },
-};
+});
 
 function ChatExample() {
   const [continued, setContinued] = useState(false);
@@ -185,9 +181,9 @@ function ChatExample() {
 }
 
 /** Manually append another response block to the conversation. */
-export const Chat: Story = {
+export const Chat = meta.story({
   render: () => <ChatExample />,
-};
+});
 
 const streamedResponse =
   "New text arrives a few characters at a time while the completed paragraph above stays visually stable.";
@@ -274,12 +270,12 @@ function StreamingExample({
 }
 
 /** Preview a response arriving over time with story-only timing. */
-export const Streaming: Story = {
+export const Streaming = meta.story({
   render: () => <StreamingExample />,
-};
+});
 
 /** Verify appending a response does not restyle completed content. */
-export const ShouldPreserveExistingContentWhenAppendingResponse: Story = {
+export const ShouldPreserveExistingContentWhenAppendingResponse = meta.story({
   name: "should preserve existing chat content when appending a response",
   tags: ["!dev", "!autodocs"],
   render: () => <ChatExample />,
@@ -294,10 +290,10 @@ export const ShouldPreserveExistingContentWhenAppendingResponse: Story = {
 
     await expect(getPresentation(existingBlock)).toEqual(presentation);
   },
-};
+});
 
 /** Verify timed content completes and restarts when replayed. */
-export const ShouldRestartStreamingWhenReplayed: Story = {
+export const ShouldRestartStreamingWhenReplayed = meta.story({
   name: "should restart streaming when replayed",
   tags: ["!dev", "!autodocs"],
   render: () => <StreamingExample intervalMs={1} startDelay={50} />,
@@ -318,10 +314,10 @@ export const ShouldRestartStreamingWhenReplayed: Story = {
       { timeout: 2_000 },
     );
   },
-};
+});
 
 /** Opt a component subtree out with a class or data attribute. */
-export const EscapeHatch: Story = {
+export const EscapeHatch = meta.story({
   render: () => (
     <article className="typeset typeset-docs">
       <h2>Mix prose with application UI</h2>
@@ -341,4 +337,4 @@ export const EscapeHatch: Story = {
       </div>
     </article>
   ),
-};
+});

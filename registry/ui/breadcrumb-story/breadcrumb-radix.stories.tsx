@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { ArrowRightSquare } from "lucide-react";
 
 import {
@@ -14,7 +13,7 @@ import {
 /**
  * Displays the path to the current resource using a hierarchy of links.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-breadcrumb",
   title: "ui/Breadcrumb",
   component: Breadcrumb,
@@ -41,21 +40,17 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Breadcrumb>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Displays the path of links to the current resource.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Displays the path with a custom icon for the separator.
  */
-export const WithCustomSeparator: Story = {
+export const WithCustomSeparator = meta.story({
   render: (args) => (
     <Breadcrumb {...args}>
       <BreadcrumbList>
@@ -77,4 +72,4 @@ export const WithCustomSeparator: Story = {
       </BreadcrumbList>
     </Breadcrumb>
   ),
-};
+});

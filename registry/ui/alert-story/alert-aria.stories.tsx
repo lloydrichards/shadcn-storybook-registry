@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 import { AlertCircle } from "lucide-react";
 
 import {
@@ -10,7 +10,7 @@ import {
 /**
  * Displays a callout for user attention.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-aria-alert",
   title: "ui/Alert",
   component: Alert,
@@ -32,20 +32,16 @@ const meta = {
       </AlertDescription>
     </Alert>
   ),
-} satisfies Meta<typeof Alert>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 /**
  * The default form of the alert.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * Use the `destructive` alert to indicate a destructive action.
  */
-export const Destructive: Story = {
+export const Destructive = meta.story({
   render: (args) => (
     <Alert {...args}>
       <AlertCircle className="h-4 w-4" />
@@ -58,4 +54,4 @@ export const Destructive: Story = {
   args: {
     variant: "destructive",
   },
-};
+});

@@ -1,5 +1,4 @@
-// Replace nextjs-vite with the name of your framework
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "@/.storybook/preview";
 
 import {
   Menubar,
@@ -24,7 +23,7 @@ import { expect, userEvent, within } from "storybook/test";
  * A visually persistent menu common in desktop applications that provides
  * quick access to a consistent set of commands.
  */
-const meta = {
+const meta = preview.meta({
   id: "ui-radix-menubar",
   title: "ui/Menubar",
   component: Menubar,
@@ -51,21 +50,17 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof Menubar>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The default form of the menubar.
  */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * A menubar with a submenu.
  */
-export const WithSubmenu: Story = {
+export const WithSubmenu = meta.story({
   render: (args) => (
     <Menubar {...args}>
       <MenubarMenu>
@@ -84,12 +79,12 @@ export const WithSubmenu: Story = {
       </MenubarMenu>
     </Menubar>
   ),
-};
+});
 
 /**
  * A menubar with radio items.
  */
-export const WithRadioItems: Story = {
+export const WithRadioItems = meta.story({
   render: (args) => (
     <Menubar {...args}>
       <MenubarMenu>
@@ -105,12 +100,12 @@ export const WithRadioItems: Story = {
       </MenubarMenu>
     </Menubar>
   ),
-};
+});
 
 /**
  * A menubar with checkbox items.
  */
-export const WithCheckboxItems: Story = {
+export const WithCheckboxItems = meta.story({
   render: (args) => (
     <Menubar {...args}>
       <MenubarMenu>
@@ -126,9 +121,9 @@ export const WithCheckboxItems: Story = {
       </MenubarMenu>
     </Menubar>
   ),
-};
+});
 
-export const ShouldOpenClose: Story = {
+export const ShouldOpenClose = meta.story({
   name: "when clicking an item, should close the menubar",
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
@@ -148,4 +143,4 @@ export const ShouldOpenClose: Story = {
       await userEvent.click(items[0], { delay: 100 });
     });
   },
-};
+});
