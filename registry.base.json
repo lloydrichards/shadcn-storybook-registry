@@ -350,6 +350,11 @@
           "path": "registry/ui/data-table-story/data-table-base.stories.tsx",
           "type": "registry:component",
           "target": "@ui/data-table.stories.tsx"
+        },
+        {
+          "path": "registry/ui/data-table-story/payments-table.tsx",
+          "type": "registry:component",
+          "target": "@ui/payments-table.tsx"
         }
       ]
     },
@@ -504,6 +509,11 @@
           "path": "registry/ui/form-story/form-react-hook-base.stories.tsx",
           "type": "registry:component",
           "target": "@ui/form-react-hook.stories.tsx"
+        },
+        {
+          "path": "registry/ui/form-story/form-react-hook-example.tsx",
+          "type": "registry:component",
+          "target": "@ui/form-react-hook-example.tsx"
         }
       ]
     },
@@ -521,6 +531,11 @@
           "path": "registry/ui/form-story/form-tanstack-base.stories.tsx",
           "type": "registry:component",
           "target": "@ui/form-tanstack.stories.tsx"
+        },
+        {
+          "path": "registry/ui/form-story/form-tanstack-example.tsx",
+          "type": "registry:component",
+          "target": "@ui/form-tanstack-example.tsx"
         }
       ]
     },
@@ -1198,6 +1213,7 @@
         "command",
         "context-menu",
         "drawer",
+        "field",
         "dropdown-menu",
         "label",
         "hover-card",
@@ -1352,9 +1368,19 @@
           "target": "@ui/form-react-hook.stories.tsx"
         },
         {
+          "path": "registry/ui/form-story/form-react-hook-example.tsx",
+          "type": "registry:component",
+          "target": "@ui/form-react-hook-example.tsx"
+        },
+        {
           "path": "registry/ui/form-story/form-tanstack-base.stories.tsx",
           "type": "registry:component",
           "target": "@ui/form-tanstack.stories.tsx"
+        },
+        {
+          "path": "registry/ui/form-story/form-tanstack-example.tsx",
+          "type": "registry:component",
+          "target": "@ui/form-tanstack-example.tsx"
         },
         {
           "path": "registry/ui/hover-card-story/hover-card-base.stories.tsx",
@@ -1557,6 +1583,11 @@
           "target": "@ui/data-table.stories.tsx"
         },
         {
+          "path": "registry/ui/data-table-story/payments-table.tsx",
+          "type": "registry:component",
+          "target": "@ui/payments-table.tsx"
+        },
+        {
           "path": "registry/ui/combobox-story/combobox-base.stories.tsx",
           "type": "registry:component",
           "target": "@ui/combobox.stories.tsx"
@@ -1584,6 +1615,10 @@
       ],
       "dependencies": [
         "@tanstack/react-table@^9.3.1",
+        "@tanstack/react-form",
+        "@hookform/resolvers",
+        "react-hook-form",
+        "zod",
         "@base-ui/react",
         "shiki@^4.6.0",
         "lucide-react"

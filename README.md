@@ -132,6 +132,26 @@ npx shadcn@latest add https://registry.lloydrichards.dev/v4/radix/button-story.j
 You can visit the [storybook registry](https://registry.lloydrichards.dev/) to
 browse available components and copy installation commands.
 
+### Use Base UI examples from Storybook MCP
+
+The Data Table and form stories ship their example components alongside the
+stories. Install an item to get the table configuration, form schema, and
+validation code used in its MCP examples.
+
+```bash
+npx shadcn@latest add @storybook/data-table-story @storybook/form-react-hook-story @storybook/form-tanstack-story
+```
+
+Use the Base UI registry URL in `components.json` for this command. The example
+modules land in your configured `ui` directory alongside the stories and can
+also be imported from app code. For example, with the default shadcn aliases,
+import `PaymentsTable` from `@/components/ui/payments-table`. Pass an
+`onSubmit` callback to either form to receive its validated values.
+
+Other snippets from the registry's live MCP can show imports such as
+`@/bases/base/components/ui/button`. In your app, use the installed component
+path, such as `@/components/ui/button`.
+
 ### Troubleshoot installed stories
 
 - **Stories do not appear:** Check the `stories` glob against the installed file
