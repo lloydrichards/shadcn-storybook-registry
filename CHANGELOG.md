@@ -1,3 +1,19 @@
+# [0.16.0](https://github.com/lloydrichards/shadcn-storybook-registry/compare/v0.15.0...v0.16.0) (2026-12-03)
+
+
+### ✨ Feature
+
+* migrate the story registries to Storybook 11 ([824e881](https://github.com/lloydrichards/shadcn-storybook-registry/commit/824e881c3ad4d678462cd06346c36f46d900f1c7))
+
+
+### 🐛 Bug Fix
+
+* finish accessible Storybook example markup ([b7ad8ba](https://github.com/lloydrichards/shadcn-storybook-registry/commit/b7ad8ba3d5476c71d3196921c30c8f5a26097b4b))
+* improve Storybook example accessibility across registries ([6e9af80](https://github.com/lloydrichards/shadcn-storybook-registry/commit/6e9af802a8d9f4d0f636a831e676f89d0b533c4a))
+* make Base story controls keyboard and screen-reader accessible ([ed39cdd](https://github.com/lloydrichards/shadcn-storybook-registry/commit/ed39cdd870f8a897b6c4f6ec42a34cb3e47ac8c7))
+* ship runnable Base Data Table and form examples for MCP ([49592e0](https://github.com/lloydrichards/shadcn-storybook-registry/commit/49592e028f0f731d3f00469c716c1066869b9d82))
+* ship runnable Radix and React Aria MCP examples ([1026b59](https://github.com/lloydrichards/shadcn-storybook-registry/commit/1026b5954e0fb7c09fe54a9c4ff98d5266ebf49b))
+
 # [0.15.0](https://github.com/lloydrichards/shadcn-storybook-registry/compare/v0.14.0...v0.15.0) (2026-11-15)
 
 
